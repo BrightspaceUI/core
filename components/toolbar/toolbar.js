@@ -21,7 +21,12 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 		 * ACCESSIBILITY: REQUIRED: Accessible label for the toolbar
 		 * @type {string}
 		 */
-		label: { type: String, required: true }
+		label: { type: String, required: true },
+		/**
+		 * Hides the border
+		 * @type {boolean}
+		 */
+		noBorder: { type: Boolean, reflect: true, attribute: 'no-border' }
 	};
 
 	static styles = css`
@@ -38,11 +43,16 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 			gap: 4px;
 			padding-block-end: 4px;
 		}
+		:host([no-border]) .container {
+			border: none;
+			padding-block-end: 0;
+		}
 	`;
 
 	constructor() {
 		super();
 		this.label = '';
+		this.noBorder = false;
 	}
 
 	render() {

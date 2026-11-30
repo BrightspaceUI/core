@@ -46,6 +46,7 @@ describe('d2l-toolbar', () => {
 	[
 		{ name: 'normal', allColorModes: true, template: createToolbar() },
 		{ name: 'wrapping', template: createToolbar({ template: createToolbarItems({ count: 16 }) }) },
+		{ name: 'no-border', template: createToolbar({ noBorder: true }) },
 		{ name: 'rtl', rtl: true, template: createToolbar() },
 		{ name: 'separators', template: createToolbar({ template: createToolbarItems({ separators: true }) }) }
 	].forEach(({ action, allColorModes, name, rtl, template }) => {
