@@ -171,7 +171,9 @@ The localized value of [these common terms](https://github.com/BrightspaceUI/int
 Example:
 
 ```javascript
-const value = localizer.localizeCommon('actions:copy'); // -> Copy in en-US
+render() {
+  return html`<button>${this.localizeCommon('actions:save')}</button>`;
+}
 ```
 
 #### localizeCharacter
