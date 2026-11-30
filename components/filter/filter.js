@@ -23,6 +23,7 @@ import '../selection/selection-summary.js';
 import '../tooltip/tooltip.js';
 
 import { bodyCompactStyles, bodySmallStyles, bodyStandardStyles, heading4Styles } from '../typography/styles.js';
+import { createRef, ref } from 'lit/directives/ref.js';
 import { css, html, LitElement, nothing } from 'lit';
 import { getNextFocusable, getPreviousFocusable } from '../../helpers/focus.js';
 import { getOverflowDeclarations, overflowEllipsisDeclarations } from '../../helpers/overflow.js';
@@ -404,6 +405,7 @@ class Filter extends FocusMixin(LocalizeCoreElement(LitElement)) {
 	}
 
 	#resizeObserver;
+	#searchRef = createRef();
 
 	_buildDimension(dimension, singleDimension) {
 		let dimensionHTML;
@@ -486,7 +488,8 @@ class Filter extends FocusMixin(LocalizeCoreElement(LitElement)) {
 				@d2l-input-search-layout-updated="${this.#handleSearchLayoutUpdated}"
 				?disabled="${this._isDimensionEmpty(dimension)}"
 				label="${this.localize('components.input-search.search')}"
-				value="${ifDefined(dimension.searchValue)}">
+				value="${ifDefined(dimension.searchValue)}"
+				${ref(this.#searchRef)}>
 			</d2l-input-search>
 		`;
 
@@ -859,7 +862,8 @@ class Filter extends FocusMixin(LocalizeCoreElement(LitElement)) {
 	}
 
 	_handleDimensionHideKeyDown(e) {
-		if (this._activeDimensionKey && (e.keyCode === ARROWLEFT_KEY_CODE || e.keyCode === ESCAPE_KEY_CODE)) {
+		if (!this._activeDimensionKey) return;
+		if ((e.keyCode === ARROWLEFT_KEY_CODE && e.target !== this.#searchRef.value) || e.keyCode === ESCAPE_KEY_CODE) {
 			e.stopPropagation();
 			this._handleDimensionHide();
 		}
