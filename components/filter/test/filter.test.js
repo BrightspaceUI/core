@@ -4,7 +4,7 @@ import '../filter-dimension-set-empty-state.js';
 import '../filter-dimension-set-date-text-value.js';
 import '../filter-dimension-set-date-time-range-value.js';
 import '../filter-dimension-set-value.js';
-import { expect, fixture, html, nextFrame, oneEvent, runConstructor, waitUntil } from '@brightspace-ui/testing';
+import { expect, fixture, html, nextFrame, oneEvent, runConstructor, sendKeysElem, waitUntil } from '@brightspace-ui/testing';
 import { spy, stub, useFakeTimers } from 'sinon';
 import { getDocumentLocaleSettings } from '@brightspace-ui/intl/lib/common.js';
 
@@ -1633,6 +1633,25 @@ describe('d2l-filter', () => {
 				expect(dropdownContent.opened).to.be.true;
 				expect(elem.opened).to.be.true;
 			});
+		});
+
+		it('clicking ArrowLeft in the search does not goes back to the dimension list', async() => {
+			const elem = await fixture(multiDimensionFixture);
+			const dropdown = elem.shadowRoot.querySelector('d2l-dropdown');
+			const menu = elem.shadowRoot.querySelector('d2l-menu');
+			const dimension = elem.shadowRoot.querySelector('d2l-menu-item');
+
+			elem.opened = true;
+			await oneEvent(dropdown, 'd2l-dropdown-open');
+
+			setTimeout(() => dimension.click());
+			await oneEvent(menu, 'd2l-hierarchical-view-show-complete');
+			const activeDimension = elem._activeDimensionKey;
+
+			const search = elem.shadowRoot.querySelector('d2l-input-search');
+			await sendKeysElem(search, 'press', 'ArrowLeft');
+
+			expect(elem._activeDimensionKey).to.equal(activeDimension);
 		});
 	});
 
