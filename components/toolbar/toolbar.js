@@ -52,6 +52,7 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 	constructor() {
 		super();
 		this.label = '';
+		this.noBorder = false;
 	}
 
 	render() {
