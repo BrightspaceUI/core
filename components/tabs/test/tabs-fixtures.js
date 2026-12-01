@@ -122,5 +122,17 @@ export const tabsFixtures = {
 			<d2l-tab id="chemistry" text="Chemistry" slot="tabs" skeleton></d2l-tab>
 			<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
 		</d2l-tabs>
-	`
+	`,
+	sticky: html`
+		<d2l-tabs sticky>
+			<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
+			<d2l-tab-panel labelled-by="all" slot="panels">
+				${Array.from({ length: 20 }, (_, index) => html`<p id="p${index}">Paragraph ${index + 1}</p>`)}
+			</d2l-tab-panel>
+			<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
+			<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
+			<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
+			<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
+		</d2l-tabs>
+	`,
 };

@@ -57,6 +57,42 @@
 				</template>
 			</d2l-demo-snippet>
 
+			<h2>Tabs (with sticky header)</h2>
+
+			<d2l-demo-snippet>
+				<template>
+					<d2l-tabs text="Courses" sticky>
+						<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
+						<d2l-tab id="biology" text="Biology" slot="tabs" selected></d2l-tab>
+						<d2l-tab-panel labelled-by="all" slot="panels" id="all-panel">Tab content for All</d2l-tab-panel>
+						<d2l-tab-panel labelled-by="biology" slot="panels" id="biology-panel">
+							<p>Tab content for Biology</p>
+							<p>Line 2</p>
+							<p>Line 3</p>
+							<p>Line 4</p>
+							<p>Line 5</p>
+							<p>Line 6</p>
+							<p>Line 7</p>
+							<p>Line 8</p>
+							<p>Line 9</p>
+							<p>Line 10</p>
+							<p>Line 11</p>
+							<p>Line 12</p>
+							<p>Line 13</p>
+							<p>Line 14</p>
+							<p>Line 15</p>
+							<p>Line 16</p>
+							<p>Line 17</p>
+							<p>Line 18</p>
+							<p>Line 19</p>
+							<p>Line 20</p>
+							<p>Line 21</p>
+							<p>Line 22</p>
+						</d2l-tab-panel>
+					</d2l-tabs>
+				</template>
+			</d2l-demo-snippet>
+
 			<h2>Tabs (with before and after slot content)</h2>
 
 			<d2l-demo-snippet>
