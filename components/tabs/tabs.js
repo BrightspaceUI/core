@@ -36,6 +36,11 @@ class Tabs extends LocalizeCoreElement(ArrowKeysMixin(SkeletonMixin(LitElement))
 		 */
 		maxToShow: { type: Number, attribute: 'max-to-show' },
 		/**
+		 * ADVANCED: Whether the header is sticky
+		 * @type {boolean}
+		 */
+		sticky: { reflect: true, type: Boolean },
+		/**
 		 * REQUIRED: ACCESSIBILITY: Accessible text for the tablist
 		 * @type {string}
 		 */
@@ -64,6 +69,12 @@ class Tabs extends LocalizeCoreElement(ArrowKeysMixin(SkeletonMixin(LitElement))
 			-webkit-transition: max-height 200ms ease-out, transform 200ms ease-out, opacity 200ms ease-out;
 			transition: max-height 200ms ease-out, transform 200ms ease-out, opacity 200ms ease-out;
 			width: 100%;
+		}
+		:host([sticky]) .d2l-tabs-layout {
+			background-color: var(--d2l-tabs-background-color);
+			position: sticky;
+			top: 0;
+			z-index: 12; /* must be greater greater than collapsible panel */
 		}
 		.d2l-tabs-layout-anim {
 			display: flex;
@@ -215,6 +226,7 @@ class Tabs extends LocalizeCoreElement(ArrowKeysMixin(SkeletonMixin(LitElement))
 	constructor() {
 		super();
 		this.maxToShow = -1;
+		this.sticky = false;
 		this._allowScrollNext = false;
 		this._allowScrollPrevious = false;
 		this.#loadingCompleteResolve = undefined;

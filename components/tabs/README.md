@@ -79,6 +79,7 @@ The `d2l-tabs` element is a web component for tabbed content, providing layout a
 
 | Property | Type | Description |
 |--|--|--|
+| `sticky` | Boolean | ADVANCED: Whether the header is sticky |
 | `text` | String, required | ACCESSIBILITY: Accessible text for the tablist |
 | `max-to-show` | Number | Used to limit the max-width/number of tabs to initially display |
 
