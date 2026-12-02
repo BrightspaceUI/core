@@ -1,140 +1,7 @@
-import '../../button/button.js';
 import '../../count-badge/count-badge.js';
 import '../../icons/icon.js';
-import '../tab.js';
-import '../tabs.js';
-import '../tab-panel.js';
 import { clickElem, expect, fixture, focusElem, hoverElem, html, nextFrame, sendKeysElem, waitUntil } from '@brightspace-ui/testing';
-
-const noPanelSelectedFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const hiddenFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs" hidden></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const allHiddenFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs" hidden></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs" hidden></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs" hidden></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const panelSelectedFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs" selected></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const oneTabFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const skeletonSetOnEachTabFixture = html`
-	<d2l-tabs skeleton>
-		<d2l-tab id="all" text="All" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="physics" text="Physics" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="physics" slot="panels">Tab content for Physics</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const skeletonSetOnEachTabNoTextFixture = html`
-	<d2l-tabs skeleton>
-		<d2l-tab id="all" text="All" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="physics" text="Physics" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="physics" slot="panels">Tab content for Physics</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs" skeleton></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const ellipsisFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="earth" text="Earth &amp; Planetary Sciences" slot="tabs" selected></d2l-tab>
-		<d2l-tab-panel labelled-by="earth" slot="panels">Tab content for Earth &amp; Planetary Sciences</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const actionSlotBasicFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-button slot="ext">Search</d2l-button>
-	</d2l-tabs>
-`;
-
-const actionSlotOverflowFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-		<d2l-button slot="ext">Search</d2l-button>
-	</d2l-tabs>
-`;
-
-const noPaddingFixture = html`
-	<d2l-tabs>
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels" no-padding style="background-color: orange;">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-	</d2l-tabs>
-`;
-
-const maxToShowFixture = html`
-	<d2l-tabs max-to-show="2">
-		<d2l-tab id="all" text="All" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-		<d2l-tab id="biology" text="Biology" slot="tabs" selected></d2l-tab>
-		<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-		<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-		<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-	</d2l-tabs>
-`;
+import { tabsFixtures } from './tabs-fixtures.js';
 
 const getMaxWidthFixture = (firstTabText) => {
 	return html`
@@ -183,65 +50,65 @@ describe('d2l-tabs', () => {
 	describe('basic', () => {
 
 		it('no panel selected', async() => {
-			const elem = await fixture(noPanelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelectedNone, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('panel selected', async() => {
-			const elem = await fixture(panelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			await expect(elem).to.be.golden({ allColorModes: true });
 		});
 
 		it('one tab', async() => {
-			const elem = await fixture(oneTabFixture, { viewport });
+			const elem = await fixture(tabsFixtures.oneTab, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('skeleton', async() => {
-			const elem = await fixture(skeletonSetOnEachTabFixture, { viewport });
+			const elem = await fixture(tabsFixtures.skeletonSetOnEachTab, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('skeleton no text', async() => {
-			const elem = await fixture(skeletonSetOnEachTabNoTextFixture, { viewport });
+			const elem = await fixture(tabsFixtures.skeletonSetOnEachTabNoText, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('ellipsis', async() => {
-			const elem = await fixture(ellipsisFixture, { viewport });
+			const elem = await fixture(tabsFixtures.ellipsis, { viewport });
 			await waitForScrollNext(elem);
 			await expect(elem).to.be.golden();
 		});
 
 		it('non-selected tab focus', async() => {
-			const elem = await fixture(noPanelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelectedNone, { viewport });
 			await sendKeysElem(elem, 'press', 'ArrowRight');
 			await expect(elem).to.be.golden({ allColorModes: true });
 		});
 
 		it('selected tab focus', async() => {
-			const elem = await fixture(panelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			await focusElem(elem);
 			await expect(elem).to.be.golden({ allColorModes: true });
 		});
 
 		it('action slot', async() => {
-			const elem = await fixture(actionSlotBasicFixture, { viewport });
+			const elem = await fixture(tabsFixtures.actionSlotBasic, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('no padding', async() => {
-			const elem = await fixture(noPaddingFixture, { viewport });
+			const elem = await fixture(tabsFixtures.noPadding, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('hidden tab', async() => {
-			const elem = await fixture(hiddenFixture, { viewport });
+			const elem = await fixture(tabsFixtures.hiddenOne, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('unhide hidden tab', async() => {
-			const elem = await fixture(hiddenFixture, { viewport });
+			const elem = await fixture(tabsFixtures.hiddenOne, { viewport });
 			const hiddenTab = elem.querySelector('d2l-tab[hidden]');
 			hiddenTab.hidden = false;
 			await nextFrame();
@@ -249,7 +116,7 @@ describe('d2l-tabs', () => {
 		});
 
 		it('hide another tab', async() => {
-			const elem = await fixture(hiddenFixture, { viewport });
+			const elem = await fixture(tabsFixtures.hiddenOne, { viewport });
 			const visibleTab = elem.querySelector('d2l-tab:not([hidden])');
 			visibleTab.hidden = true;
 			await nextFrame();
@@ -257,12 +124,12 @@ describe('d2l-tabs', () => {
 		});
 
 		it('all tabs hidden', async() => {
-			const elem = await fixture(allHiddenFixture, { viewport });
+			const elem = await fixture(tabsFixtures.hiddenAll, { viewport });
 			await expect(elem).to.be.golden();
 		});
 
 		it('unhide all tabs', async() => {
-			const elem = await fixture(allHiddenFixture, { viewport });
+			const elem = await fixture(tabsFixtures.hiddenAll, { viewport });
 			elem.querySelectorAll('d2l-tab').forEach((tab) => {
 				tab.hidden = false;
 			});
@@ -271,7 +138,7 @@ describe('d2l-tabs', () => {
 		});
 
 		it('clicked with state managed by consumer', async() => {
-			const elem = await fixture(panelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			elem.addEventListener('d2l-tab-before-selected', (e) => {
 				e.preventDefault();
 			});
@@ -281,7 +148,7 @@ describe('d2l-tabs', () => {
 		});
 
 		it('clicked with state managed by consumer then selected', async() => {
-			const elem = await fixture(panelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			elem.addEventListener('d2l-tab-before-selected', (e) => {
 				e.preventDefault();
 				e.detail.select();
@@ -291,7 +158,7 @@ describe('d2l-tabs', () => {
 		});
 
 		it('clicked with state managed by consumer then reset', async() => {
-			const elem = await fixture(panelSelectedFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			elem.addEventListener('d2l-tab-before-selected', (e) => {
 				e.preventDefault();
 				e.detail.reset();
@@ -379,7 +246,7 @@ describe('d2l-tabs', () => {
 				});
 
 				it('action slot', async() => {
-					const elem = await fixture(actionSlotOverflowFixture, { viewport, rtl });
+					const elem = await fixture(tabsFixtures.actionSlotOverflow, { viewport, rtl });
 					await waitForScrollNext(elem);
 					await expect(elem).to.be.golden();
 				});
@@ -407,7 +274,7 @@ describe('d2l-tabs', () => {
 
 		let elem;
 		beforeEach(async() => {
-			elem = await fixture(maxToShowFixture, { viewport });
+			elem = await fixture(tabsFixtures.maxToShow, { viewport });
 		});
 
 		it('initial', async() => {
@@ -429,52 +296,33 @@ describe('d2l-tabs', () => {
 
 	describe('keyboard', () => {
 
-		const keyboardFixture = html`
-			<d2l-tabs>
-				<d2l-tab id="all" text="All Courses" slot="tabs"></d2l-tab>
-				<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-				<d2l-tab id="biology" text="Biology" slot="tabs" selected></d2l-tab>
-				<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-				<d2l-tab id="chemistry" text="Chemistry" slot="tabs"></d2l-tab>
-				<d2l-tab-panel labelled-by="chemistry" slot="panels">Tab content for Chemistry</d2l-tab-panel>
-			</d2l-tabs>
-		`;
-
 		it('focuses next on right arrow', async() => {
-			const elem = await fixture(keyboardFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			await sendKeysElem(elem, 'press', 'ArrowRight');
 			await expect(elem).to.be.golden();
 		});
 
 		it('focuses previous on left arrow', async() => {
-			const elem = await fixture(keyboardFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			await sendKeysElem(elem, 'press', 'ArrowLeft');
 			await expect(elem).to.be.golden();
 		});
 
 		it('focuses first on right arrow from last', async() => {
-			const elem = await fixture(keyboardFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			await sendKeysElem(elem, 'press', 'ArrowRight+ArrowRight');
 			await expect(elem).to.be.golden();
 		});
 
 		it('focuses last on left arrow from first', async() => {
-			const elem = await fixture(keyboardFixture, { viewport });
+			const elem = await fixture(tabsFixtures.panelSelected, { viewport });
 			await sendKeysElem(elem, 'press', 'ArrowLeft+ArrowLeft');
 			await expect(elem).to.be.golden();
 		});
 
 		['Space', 'Enter'].forEach((key) => {
-			const keyboardSelectionFixture = html`
-				<d2l-tabs>
-					<d2l-tab id="all" text="All Courses" slot="tabs"></d2l-tab>
-					<d2l-tab-panel labelled-by="all" slot="panels">Tab content for All</d2l-tab-panel>
-					<d2l-tab id="biology" text="Biology" slot="tabs"></d2l-tab>
-					<d2l-tab-panel labelled-by="biology" slot="panels">Tab content for Biology</d2l-tab-panel>
-				</d2l-tabs>
-			`;
 			it(`selects on ${key}`, async() => {
-				const elem = await fixture(keyboardSelectionFixture, { viewport });
+				const elem = await fixture(tabsFixtures.panelSelectedNone, { viewport });
 				await sendKeysElem(elem, 'press', `ArrowRight+${key}`);
 				await expect(elem).to.be.golden();
 			});
