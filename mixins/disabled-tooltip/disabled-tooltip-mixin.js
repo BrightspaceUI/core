@@ -48,7 +48,7 @@ export const DisabledTooltipMixin = superclass => class extends superclass {
 	}
 
 	_renderDisabledTooltip(controlId, { align = undefined, forceShow = false, position = undefined } = {}) {
-		if (!this.disabled || !this.disabledTooltip) return nothing;
+		if (!this._hasDisabledTooltip) return nothing;
 		return html`<d2l-tooltip
 			align=${ifDefined(align)}
 			class="vdiff-target"
