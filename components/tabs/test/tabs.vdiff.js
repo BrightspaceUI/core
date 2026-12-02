@@ -497,4 +497,17 @@ describe('d2l-tabs', () => {
 		});
 	});
 
+	describe('sticky', () => {
+		it('default', async() => {
+			const elem = await fixture(tabsFixtures.sticky);
+			await expect(elem).to.be.golden();
+		});
+
+		it('scrolled', async() => {
+			const elem = await fixture(tabsFixtures.sticky);
+			elem.querySelector('#p8').scrollIntoView();
+			await expect(elem).to.be.golden();
+		});
+	});
+
 });
