@@ -23,6 +23,16 @@ describe('d2l-tabs', () => {
 
 	describe('events', () => {
 
+		let tabSelectedEventFired = false;
+		const tabSelectedEventHandler = () => tabSelectedEventFired = true;
+		beforeEach(() => {
+			tabSelectedEventFired = false;
+			document.addEventListener('d2l-tab-selected', tabSelectedEventHandler);
+		});
+		afterEach(() => {
+			document.removeEventListener('d2l-tab-selected', tabSelectedEventHandler);
+		});
+
 		it('dispatches d2l-tab-selected', async() => {
 			const el = await fixture(tabsFixtures.panelSelectedNone);
 			const tab = el.querySelectorAll('d2l-tab')[1];
@@ -31,21 +41,13 @@ describe('d2l-tabs', () => {
 		});
 
 		it('dispatches d2l-tab-selected on initial render when no tab selected by consumer', async() => {
-			let eventFired = false;
-			document.addEventListener('d2l-tab-selected', () => eventFired = true);
-
 			await fixture(tabsFixtures.panelSelectedNone);
-
-			expect(eventFired).to.equal(true);
+			expect(tabSelectedEventFired).to.equal(true);
 		});
 
 		it('does not dispatch d2l-tab-selected on initial render when consumer has selected tab (flag enabled)', async() => {
-			let eventFired = false;
-			document.addEventListener('d2l-tab-selected', () => eventFired = true);
-
 			await fixture(tabsFixtures.panelSelected);
-
-			expect(eventFired).to.equal(false);
+			expect(tabSelectedEventFired).to.equal(false);
 		});
 
 		it('does not dispatch d2l-tab-selected if already selected', async() => {
