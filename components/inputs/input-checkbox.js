@@ -2,7 +2,7 @@ import '../expand-collapse/expand-collapse-content.js';
 import '../tooltip/tooltip.js';
 import { _generateInputCheckboxStyles, cssSizes } from './input-checkbox-styles.js';
 import { css, html, LitElement, nothing } from 'lit';
-import { disabledTooltipTargetStyles, DisabledTooltipMixin } from '../../mixins/disabled-tooltip/disabled-tooltip-mixin.js';
+import { DisabledTooltipMixin, disabledTooltipTargetStyles } from '../../mixins/disabled-tooltip/disabled-tooltip-mixin.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { FocusMixin } from '../../mixins/focus/focus-mixin.js';
 import { FormElementMixin } from '../form/form-element-mixin.js';
