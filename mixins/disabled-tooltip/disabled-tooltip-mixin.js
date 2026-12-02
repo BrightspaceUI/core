@@ -1,13 +1,13 @@
 import { css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-export const disabledTooltipMaskStyles = css`
-	:host([disabled]) .d2l-disabled-tooltip {
+export const disabledTooltipTargetStyles = css`
+	:host([disabled]) .d2l-disabled-tooltip-target {
 		cursor: default;
 		opacity: 1;
 		position: relative;
 	}
-	:host([disabled]) .d2l-disabled-tooltip::before {
+	:host([disabled]) .d2l-disabled-tooltip-target::before {
 		background-color: var(--d2l-theme-background-color-base);
 		border-radius: inherit;
 		content: "";

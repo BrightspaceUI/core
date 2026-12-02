@@ -1,6 +1,6 @@
 import { css, unsafeCSS } from 'lit';
 import { _isValidCssSelector } from '../../helpers/internal/css.js';
-import { disabledTooltipMaskStyles } from '../../mixins/disabled-tooltip/disabled-tooltip-mixin.js';
+import { disabledTooltipTargetStyles } from '../../mixins/disabled-tooltip/disabled-tooltip-mixin.js';
 import { registerSemanticVariableForSvgImageUrl } from '../colors/colors.js';
 
 registerSemanticVariableForSvgImageUrl(
@@ -52,7 +52,7 @@ export function _generateRadioStyles(selector, containerSelector) {
 	const selectors = _getRadioStyleSelectors(inputSelectors);
 
 	return css`
-		${disabledTooltipMaskStyles}
+		${disabledTooltipTargetStyles}
 		${selectors.simple} {
 			-webkit-appearance: none;
 			-moz-appearance: none;
