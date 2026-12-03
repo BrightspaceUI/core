@@ -24,10 +24,10 @@ function _getRadioStyleSelectors(inputSelectors) {
 		`)),
 		hoverFocus: parseAndJoin(inputSelectors.map(s => `
 			${s}.d2l-hovering,
-			${s}:not(.d2l-input-radio-disabled-tooltip):not(:disabled):not(.d2l-disabled):hover,
-			${s}:not(.d2l-input-radio-disabled-tooltip):not(:disabled):not(.d2l-disabled):focus,
-			${s}.d2l-input-radio-disabled-tooltip:hover,
-			${s}.d2l-input-radio-disabled-tooltip:focus
+			${s}:not(.d2l-disabled-tooltip-target):not(:disabled):not(.d2l-disabled):hover,
+			${s}:not(.d2l-disabled-tooltip-target):not(:disabled):not(.d2l-disabled):focus,
+			${s}.d2l-disabled-tooltip-target:hover,
+			${s}.d2l-disabled-tooltip-target:focus
 		`)),
 		invalid: parseAndJoin(inputSelectors.map(s => `
 			${s}[aria-invalid="true"]
