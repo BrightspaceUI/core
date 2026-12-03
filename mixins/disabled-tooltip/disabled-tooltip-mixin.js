@@ -8,7 +8,7 @@ export const disabledTooltipTargetStyles = css`
 		position: relative;
 	}
 	:host([disabled]) .d2l-disabled-tooltip-target::before {
-		background-color: var(--d2l-theme-background-color-base);
+		background-color: var(--d2l-disabled-tooltip-mask-color, var(--d2l-theme-background-color-base));
 		border-radius: inherit;
 		content: "";
 		inset: var(--d2l-disabled-tooltip-mask-inset, 0);

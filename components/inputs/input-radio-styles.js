@@ -85,8 +85,8 @@ export function _generateRadioStyles(selector, containerSelector) {
 		${selectors.disabled} {
 			opacity: var(--d2l-theme-opacity-disabled-control);
 		}
-		.d2l-input-radio-disabled-tooltip {
-			border-color: var(--d2l-theme-border-color-disabled);
+		.d2l-input-radio-disabled-tooltip-target {
+			--d2l-disabled-tooltip-mask-inset: -1px;
 		}
 		@media (prefers-contrast: more) {
 			${selectors.simple} {

@@ -162,8 +162,7 @@ class Link extends DisabledTooltipMixin(LocalizeCoreElement(FocusMixin(LitElemen
 				target="${ifDefined(this.target)}"
 				><span
 					class="d2l-link-content"
-					style="${styles ?? nothing}"><slot></slot></span>${newWindowElements}</a>
-					${this._renderDisabledTooltip(this.#linkId)}`;
+					style="${styles ?? nothing}"><slot></slot></span>${newWindowElements}</a>${this._renderDisabledTooltip(this.#linkId)}`;
 	}
 
 	#linkId = getUniqueId();

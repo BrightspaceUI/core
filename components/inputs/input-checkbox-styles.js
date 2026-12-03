@@ -31,6 +31,8 @@ export const _generateInputCheckboxStyles = (selector) => {
 	return css`
 		${selectorCSS} {
 			--d2l-input-checkbox-background-color: var(--d2l-theme-background-color-interactive-faint-default);
+			--d2l-disabled-tooltip-mask-color: var(--d2l-input-checkbox-background-color);
+			--d2l-disabled-tooltip-mask-inset: 1px; /* prevent weird opacity collisions with border */
 			-webkit-appearance: none;
 			-moz-appearance: none;
 			appearance: none;
@@ -73,7 +75,6 @@ export const _generateInputCheckboxStyles = (selector) => {
 		}
 		${selectorCSS}:disabled,
 		${selectorCSS}:where([aria-disabled="true"]) {
-			--d2l-disabled-tooltip-mask-inset: 2px;
 			border-color: var(--d2l-theme-border-color-disabled);
 		}
 		@media (forced-colors: active) {

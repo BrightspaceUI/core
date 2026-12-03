@@ -5,6 +5,8 @@ import { css, html, LitElement } from 'lit';
 import { VisibleOnAncestorMixin, visibleOnAncestorStyles } from '../../mixins/visible-on-ancestor/visible-on-ancestor-mixin.js';
 import { ButtonMixin } from './button-mixin.js';
 import { buttonStyles } from './button-styles.js';
+import { classMap } from 'lit/directives/class-map.js';
+import { disabledTooltipTargetStyles } from '../../mixins/disabled-tooltip/disabled-tooltip-mixin.js';
 import { getUniqueId } from '../../helpers/uniqueId.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { PropertyRequiredMixin } from '../../mixins/property-required/property-required-mixin.js';
@@ -43,7 +45,7 @@ class ButtonIcon extends SlottedIconMixin(PropertyRequiredMixin(ThemeMixin(Butto
 		translucent: { type: Boolean, reflect: true }
 	};
 
-	static styles = [super.styles, buttonStyles, visibleOnAncestorStyles,
+	static styles = [super.styles, buttonStyles, disabledTooltipTargetStyles, visibleOnAncestorStyles,
 		css`
 			:host {
 				--d2l-button-icon-background-color-default: var(--d2l-theme-background-color-interactive-tertiary-default);
@@ -139,6 +141,9 @@ class ButtonIcon extends SlottedIconMixin(PropertyRequiredMixin(ThemeMixin(Butto
 	}
 
 	render() {
+		const buttonClasses = {
+			'd2l-disabled-tooltip-target': this._hasDisabledTooltip
+		};
 		return html`
 			<button
 				aria-describedby="${ifDefined(this.description ? this._describedById : undefined)}"
@@ -147,6 +152,7 @@ class ButtonIcon extends SlottedIconMixin(PropertyRequiredMixin(ThemeMixin(Butto
 				aria-haspopup="${ifDefined(this.ariaHaspopup)}"
 				aria-label="${this.ariaLabel ? this.ariaLabel : ifDefined(this.text)}"
 				?autofocus="${this.autofocus}"
+				class="${classMap(buttonClasses)}"
 				?disabled="${this._disabled}"
 				form="${ifDefined(this.form)}"
 				formaction="${ifDefined(this.formaction)}"

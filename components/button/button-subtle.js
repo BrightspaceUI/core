@@ -155,6 +155,11 @@ class ButtonSubtle extends SlottedIconMixin(ButtonMixin(LitElement)) {
 			.d2l-button-subtle-content-wrapper slot {
 				color: var(--d2l-theme-text-color-static-standard);
 			}
+
+			:host([disabled]) button {
+				cursor: default;
+				opacity: var(--d2l-theme-opacity-disabled-control);
+			}
 		`
 	];
 
@@ -169,7 +174,7 @@ class ButtonSubtle extends SlottedIconMixin(ButtonMixin(LitElement)) {
 		const buttonClasses = {
 			'd2l-button-subtle-has-icon': this.hasIcon(),
 			'd2l-label-text': true,
-			'd2l-disabled-tooltip-target': true
+			'd2l-disabled-tooltip-target': this._hasDisabledTooltip
 		};
 		return html`
 			<button
