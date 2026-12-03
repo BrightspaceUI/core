@@ -120,12 +120,13 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 		return html`
 			<div class="d2l-label-text" id="${id}">${this.localize(`components.emoji-selector.${groupKey}`)}</div>
 			<div aria-labelledby="${id}" class="emoji-group" data-key="${groupKey}" @keydown="${this.#handleEmojiKeyDown}" role="group">
-				${Object.keys(emojis).map((emoji, index) => {
+				${Object.entries(emojis).map(([emoji, props], index) => {
 					return html`<button
 						class="emoji"
 						@click="${this.#handleEmojiClick}"
 						data-key="${emoji}"
 						tabindex="${activeFocusable === emoji || (!activeFocusable && index === 0) ? 0 : -1}"
+						title="${props.desc}"
 						type="button">
 						${emoji}
 					</button>`;
