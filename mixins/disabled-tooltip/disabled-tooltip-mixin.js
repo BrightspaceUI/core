@@ -11,7 +11,7 @@ export const disabledTooltipTargetStyles = css`
 		background-color: var(--d2l-disabled-tooltip-mask-color, var(--d2l-theme-background-color-base));
 		border-radius: inherit;
 		content: "";
-		inset: var(--d2l-disabled-tooltip-mask-inset, 0);
+		inset: 0;
 		opacity: var(--d2l-theme-opacity-disabled-control);
 		position: absolute;
 	}

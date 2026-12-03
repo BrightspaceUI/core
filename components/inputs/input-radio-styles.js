@@ -54,6 +54,7 @@ export function _generateRadioStyles(selector, containerSelector) {
 	return css`
 		${disabledTooltipTargetStyles}
 		${selectors.simple} {
+			--d2l-disabled-tooltip-mask-inset: -1px;
 			-webkit-appearance: none;
 			-moz-appearance: none;
 			appearance: none;
@@ -86,7 +87,7 @@ export function _generateRadioStyles(selector, containerSelector) {
 			opacity: var(--d2l-theme-opacity-disabled-control);
 		}
 		.d2l-input-radio-disabled-tooltip-target {
-			--d2l-disabled-tooltip-mask-inset: -1px;
+			border-color: var(--d2l-theme-border-color-disabled);
 		}
 		@media (prefers-contrast: more) {
 			${selectors.simple} {

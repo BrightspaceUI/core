@@ -30,13 +30,12 @@ export const _generateInputCheckboxStyles = (selector) => {
 	const selectorCSS = unsafeCSS(selector);
 	return css`
 		${selectorCSS} {
+			--d2l-input-checkbox-background-image: none;
 			--d2l-input-checkbox-background-color: var(--d2l-theme-background-color-interactive-faint-default);
-			--d2l-disabled-tooltip-mask-color: var(--d2l-input-checkbox-background-color);
-			--d2l-disabled-tooltip-mask-inset: 1px; /* prevent weird opacity collisions with border */
 			-webkit-appearance: none;
 			-moz-appearance: none;
 			appearance: none;
-			background-image: none;
+			background-image: var(--d2l-input-checkbox-background-image);
 			background-position: center center;
 			background-repeat: no-repeat;
 			background-size: ${cssSizes.inputBoxSize}rem ${cssSizes.inputBoxSize}rem;
@@ -51,10 +50,10 @@ export const _generateInputCheckboxStyles = (selector) => {
 			width: ${cssSizes.inputBoxSize}rem;
 		}
 		${selectorCSS}:checked {
-			background-image: var(--d2l-input-checkbox-check-image);
+			--d2l-input-checkbox-background-image: var(--d2l-input-checkbox-check-image);
 		}
 		${selectorCSS}:indeterminate {
-			background-image: var(--d2l-input-checkbox-indeterminate-image);
+			--d2l-input-checkbox-background-image: var(--d2l-input-checkbox-indeterminate-image);
 		}
 		${selectorCSS},
 		${selectorCSS}:hover:disabled {
@@ -75,6 +74,11 @@ export const _generateInputCheckboxStyles = (selector) => {
 		}
 		${selectorCSS}:disabled,
 		${selectorCSS}:where([aria-disabled="true"]) {
+			background-image: linear-gradient(
+					var(--d2l-theme-background-color-interactive-faint-disabled),
+					var(--d2l-theme-background-color-interactive-faint-disabled)
+				),
+				var(--d2l-input-checkbox-background-image);
 			border-color: var(--d2l-theme-border-color-disabled);
 		}
 		@media (forced-colors: active) {
