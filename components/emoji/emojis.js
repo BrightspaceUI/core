@@ -438,7 +438,6 @@ export const emojis = {
 		'🏃‍➡️': { desc: 'person running facing right', skinTone: 1 },
 		'🏃‍♀️‍➡️': { desc: 'woman running facing right', skinTone: 1 },
 		'🏃‍♂️‍➡️': { desc: 'man running facing right', skinTone: 1 },
-		'🧑‍🩰': { desc: 'ballet dancer', skinTone: 1 },
 		'💃': { desc: 'woman dancing', skinTone: 1 },
 		'🕺': { desc: 'man dancing', skinTone: 1 },
 		'🕴️': { desc: 'person in suit levitating', skinTone: 1 },
