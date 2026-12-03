@@ -54,7 +54,6 @@ export function _generateRadioStyles(selector, containerSelector) {
 	return css`
 		${disabledTooltipTargetStyles}
 		${selectors.simple} {
-			--d2l-disabled-tooltip-mask-inset: -1px;
 			-webkit-appearance: none;
 			-moz-appearance: none;
 			appearance: none;
