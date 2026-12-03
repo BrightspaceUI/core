@@ -34,7 +34,7 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 			--d2l-focus-ring-offset: 0;
 			align-items: center;
 			background-color: transparent;
-			border: 1px solid transparent;
+			border: none;
 			border-radius: 0.3rem;
 			box-sizing: border-box;
 			display: flex;
@@ -42,6 +42,7 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 			font-size: 0.95rem;
 			height: 1.7rem;
 			justify-content: center;
+			line-height: 0;
 			padding: 0;
 			width: 1.7rem;
 		}
