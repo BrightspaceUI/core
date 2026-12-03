@@ -38,6 +38,7 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 			border-radius: 0.3rem;
 			box-sizing: border-box;
 			display: flex;
+			font-family: inherit;
 			font-size: 0.95rem;
 			height: 1.7rem;
 			justify-content: center;
