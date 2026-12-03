@@ -74,7 +74,8 @@ export const _generateInputCheckboxStyles = (selector) => {
 		}
 		${selectorCSS}:disabled,
 		${selectorCSS}:where([aria-disabled="true"]) {
-			background-image: linear-gradient(
+			background-image:
+				linear-gradient(
 					var(--d2l-theme-background-color-interactive-faint-disabled),
 					var(--d2l-theme-background-color-interactive-faint-disabled)
 				),
