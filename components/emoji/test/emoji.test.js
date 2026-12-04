@@ -91,7 +91,7 @@ describe('d2l-emoji-selector', () => {
 			const initialElem = groupElem.children[2];
 
 			await setActiveFocusable(emojiSelector, groupKey, initialElem.dataset.key);
-			initialElem.focus();
+			await focusElem(initialElem);
 
 			await sendKeysElem(initialElem, 'press', 'Tab');
 			expect(emojiSelector._activeFocusables[groupKey]).to.equal(initialElem.dataset.key);
