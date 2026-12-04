@@ -32,12 +32,6 @@ export const _generateInputCheckboxStyles = (selector) => {
 		${selectorCSS} {
 			--d2l-input-checkbox-background-image: none;
 			--d2l-input-checkbox-background-color: var(--d2l-theme-background-color-interactive-faint-default);
-			--d2l-input-checkbox-background-image-disabled:
-				linear-gradient(
-					var(--d2l-theme-background-color-interactive-faint-disabled),
-					var(--d2l-theme-background-color-interactive-faint-disabled)
-				),
-				var(--d2l-input-checkbox-background-image);
 			-webkit-appearance: none;
 			-moz-appearance: none;
 			appearance: none;
@@ -80,7 +74,12 @@ export const _generateInputCheckboxStyles = (selector) => {
 		}
 		${selectorCSS}:disabled,
 		${selectorCSS}:where([aria-disabled="true"]) {
-			background-image: var(--d2l-input-checkbox-background-image-disabled);
+			background-image:
+				linear-gradient(
+					var(--d2l-theme-background-color-interactive-faint-disabled),
+					var(--d2l-theme-background-color-interactive-faint-disabled)
+				),
+				var(--d2l-input-checkbox-background-image);
 			border-color: var(--d2l-theme-border-color-disabled);
 		}
 		@media (forced-colors: active) {
