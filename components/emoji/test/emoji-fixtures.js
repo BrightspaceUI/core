@@ -6,3 +6,16 @@ export function createEmojiSelector() {
 		<d2l-emoji-selector></d2l-emoji-selector>
 	`;
 }
+
+export function getEmojiElem(elem, emoji) {
+	return [...elem.shadowRoot.querySelectorAll('.emoji')].find(emojiElem => emojiElem.dataset.key === emoji);
+}
+
+export function getEmojiGroupElem(elem, groupKey) {
+	return elem.shadowRoot.querySelector(`.emoji-group[data-key="${groupKey}"]`);
+}
+
+export function getEmojiElemByIndex(elem, groupKey, index) {
+	const groupElem = getEmojiGroupElem(elem, groupKey);
+	return [...groupElem.querySelectorAll('.emoji')][index];
+}

@@ -16,32 +16,31 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 
 	static styles = [labelStyles, css`
 		:host {
-			display: inline-block;
+			display: block;
 		}
 		:host([hidden]) {
 			display: none;
 		}
 
+		.emoji-groups {
+			display: flex;
+			flex-direction: column;
+			gap: 0.6rem;
+		}
 		.emoji-group {
 			display: flex;
 			flex-wrap: wrap;
 			gap: 0.2rem;
-			margin-block: 0.6rem;
-			margin-inline: 0;
-			padding: 0;
 		}
 		.emoji {
 			--d2l-focus-ring-offset: 0;
-			align-items: center;
 			background-color: transparent;
 			border: none;
 			border-radius: 0.3rem;
 			box-sizing: border-box;
-			display: flex;
 			font-family: inherit;
 			font-size: 0.95rem;
 			height: 1.7rem;
-			justify-content: center;
 			line-height: 0;
 			padding: 0;
 			width: 1.7rem;
