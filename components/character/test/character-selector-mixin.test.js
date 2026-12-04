@@ -1,21 +1,13 @@
-import { clickElem, expect, fixture, focusElem, html, nextFrame, oneEvent, runConstructor, sendKeysElem } from '@brightspace-ui/testing';
-import { createEmojiSelector, getEmojiElemByIndex, getEmojiGroupElem } from './emoji-fixtures.js';
+import { clickElem, expect, fixture, focusElem, nextFrame, oneEvent, sendKeysElem } from '@brightspace-ui/testing';
+import { createTestSelector, getCharElemByIndex, getCharGroupElem } from './character-fixtures.js';
 
-describe('d2l-emoji-selector', () => {
-
-	describe('constructor', () => {
-
-		it('should construct', () => {
-			runConstructor('d2l-emoji-selector');
-		});
-
-	});
+describe('CharacterSelectorMixin', () => {
 
 	describe('general', () => {
 
 		it('renders labelled groups ', async() => {
-			const elem = await fixture(createEmojiSelector());
-			const groupElems = elem.shadowRoot.querySelectorAll('.emoji-group');
+			const elem = await fixture(createTestSelector());
+			const groupElems = elem.shadowRoot.querySelectorAll('.char-group');
 			[...groupElems].forEach(groupElem => {
 				const labelId = groupElem.getAttribute('aria-labelledby');
 				const labelElem = elem.shadowRoot.querySelector(`#${labelId}`);
@@ -24,75 +16,75 @@ describe('d2l-emoji-selector', () => {
 			});
 		});
 
-		it('dispatches the d2l-emoji-selector-click event when emoji is clicked', async() => {
-			const elem = await fixture(createEmojiSelector());
-			const emojiToClick = getEmojiElemByIndex(elem, 'smileysAndEmotion', 0);
-			clickElem(emojiToClick);
-			const e = await oneEvent(elem, 'd2l-emoji-selector-click');
-			expect(e.detail.emoji).to.equal(emojiToClick.dataset.key);
+		it('dispatches the d2l-test-selector-click event when character is clicked', async() => {
+			const elem = await fixture(createTestSelector());
+			const charToClick = getCharElemByIndex(elem, 'smileysAndEmotion', 0);
+			clickElem(charToClick);
+			const e = await oneEvent(elem, 'd2l-test-selector-click');
+			expect(e.detail.char).to.equal(charToClick.dataset.key);
 		});
 
 	});
 
 	describe('focus management', () => {
 
-		const setActiveFocusable = (elem, groupKey, emoji) => {
-			elem._activeFocusables[groupKey] = emoji;
+		const setActiveFocusable = (elem, groupKey, char) => {
+			elem._activeFocusables[groupKey] = char;
 			elem.requestUpdate();
 			return elem.updateComplete;
 		};
 
-		it('initializes first emoji in each group as focusable', async() => {
-			const elem = await fixture(createEmojiSelector());
-			const groupElems = elem.shadowRoot.querySelectorAll('.emoji-group');
+		it('initializes first character in each group as focusable', async() => {
+			const elem = await fixture(createTestSelector());
+			const groupElems = elem.shadowRoot.querySelectorAll('.char-group');
 			expect(groupElems.length).to.be.greaterThan(0);
 
 			[...groupElems].forEach(groupElem => {
-				const emojiElems = groupElem.querySelectorAll('.emoji');
-				expect(emojiElems.length).to.be.greaterThan(0);
-				[...emojiElems].forEach((emojiElem, index) => {
-					expect(emojiElem.getAttribute('tabindex')).to.equal(index === 0 ? '0' : '-1');
+				const charElems = groupElem.querySelectorAll('.char');
+				expect(charElems.length).to.be.greaterThan(0);
+				[...charElems].forEach((charElem, index) => {
+					expect(charElem.getAttribute('tabindex')).to.equal(index === 0 ? '0' : '-1');
 				});
 			});
 		});
 
-		it('focuses the active focusable when moving focus into the emoji selector', async() => {
-			const elem = await fixture(html`
+		it('focuses the active focusable when moving focus into the character selector', async() => {
+			const elem = await fixture(`
 				<div>
 					<div tabindex="0">before</div>
-					${createEmojiSelector()}
+					${createTestSelector()}
 				</div>
 			`);
 			const initialElem = elem.querySelector('div[tabindex]');
-			const emojiSelector = elem.querySelector('d2l-emoji-selector');
+			const selectorElem = elem.querySelector(':last-child');
 			const groupKey = 'smileysAndEmotion';
-			const expectedElem = getEmojiElemByIndex(emojiSelector, groupKey, 1);
+			const expectedElem = getCharElemByIndex(selectorElem, groupKey, 1);
 
-			await setActiveFocusable(emojiSelector, groupKey, expectedElem.dataset.key);
+			await setActiveFocusable(selectorElem, groupKey, expectedElem.dataset.key);
 			await focusElem(initialElem);
 
 			await sendKeysElem(initialElem, 'press', 'Tab');
-			expect(emojiSelector.shadowRoot.activeElement).to.equal(expectedElem);
+			expect(selectorElem.shadowRoot.activeElement).to.equal(expectedElem);
 		});
 
-		it('does not change the active focsuable when focus moves out of the emoji selector', async() => {
-			const elem = await fixture(html`
+		it('does not change the active focsuable when focus moves out of the character selector', async() => {
+			const elem = await fixture(`
 				<div>
-					${createEmojiSelector()}
+					${createTestSelector()}
 					<div tabindex="0">after</div>
 				</div>
 			`);
 
 			const expectedElem = elem.querySelector('div[tabindex]');
-			const emojiSelector = elem.querySelector('d2l-emoji-selector');
-			const groupKey = 'flags';
-			const initialElem = getEmojiElemByIndex(emojiSelector, groupKey, 2);
+			const selectorElem = elem.querySelector(':first-child');
+			const groupKey = 'peopleAndBody';
+			const initialElem = getCharElemByIndex(selectorElem, groupKey, 2);
 
-			await setActiveFocusable(emojiSelector, groupKey, initialElem.dataset.key);
+			await setActiveFocusable(selectorElem, groupKey, initialElem.dataset.key);
 			await focusElem(initialElem);
 
 			await sendKeysElem(initialElem, 'press', 'Tab');
-			expect(emojiSelector._activeFocusables[groupKey]).to.equal(initialElem.dataset.key);
+			expect(selectorElem._activeFocusables[groupKey]).to.equal(initialElem.dataset.key);
 			expect(document.activeElement).to.equal(expectedElem);
 		});
 
@@ -111,9 +103,9 @@ describe('d2l-emoji-selector', () => {
 			{ name: 'end moves focus last when rtl', rtl: true, initialIndex: 1, key: 'End', expectedIndex: Number.POSITIVE_INFINITY }
 		].forEach(({ name, rtl, initialIndex, key, expectedIndex }) => {
 			it(name, async() => {
-				const elem = await fixture(createEmojiSelector(), { rtl });
+				const elem = await fixture(createTestSelector(), { rtl });
 				const groupKey = 'smileysAndEmotion';
-				const groupElem = getEmojiGroupElem(elem, groupKey);
+				const groupElem = getCharGroupElem(elem, groupKey);
 				const initialElem = initialIndex === Number.POSITIVE_INFINITY ? groupElem.lastElementChild : groupElem.children[initialIndex];
 				const expectedElem = expectedIndex === Number.POSITIVE_INFINITY ? groupElem.lastElementChild : groupElem.children[expectedIndex];
 

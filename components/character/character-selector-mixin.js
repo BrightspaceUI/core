@@ -1,14 +1,9 @@
-import '../colors/colors.js';
-import { css, html, LitElement } from 'lit';
-import { emojis } from './emojis.js';
+import { css, html } from 'lit';
 import { getFocusRingStyles } from '../../helpers/focus.js';
 import { labelStyles } from '../typography/styles.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
 
-/**
- * A component for selecting an emoji.
- */
-class EmojiSelector extends LocalizeCoreElement(LitElement) {
+export const CharacterSelectorMixin = superclass => class extends LocalizeCoreElement(superclass) {
 
 	static properties = {
 		_activeFocusables: { state: true }
@@ -22,17 +17,17 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 			display: none;
 		}
 
-		.emoji-groups {
+		.char-groups {
 			display: flex;
 			flex-direction: column;
 			gap: 0.6rem;
 		}
-		.emoji-group {
+		.char-group {
 			display: flex;
 			flex-wrap: wrap;
 			gap: 0.2rem;
 		}
-		.emoji {
+		.char {
 			--d2l-focus-ring-offset: 0;
 			background-color: transparent;
 			border: none;
@@ -45,46 +40,42 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 			padding: 0;
 			width: 1.7rem;
 		}
-		.emoji:hover {
+		.char:hover {
 			cursor: pointer;
 		}
-		${getFocusRingStyles('.emoji')}
+		${getFocusRingStyles('.char')}
 	`];
 
-	constructor() {
-		super();
-		this._activeFocusables = Object.fromEntries(Object.keys(emojis).map(groupKey => [groupKey, null]));
-	}
-
-	render() {
+	_renderSelector(chars) {
+		this._activeFocusables ??= Object.fromEntries(Object.keys(chars).map(groupKey => [groupKey, null]));
 		return html`
-			<div class="emoji-groups">
-				${Object.entries(emojis).map(([groupKey, emojis]) => this.#renderGroup(groupKey, emojis))}
+			<div class="char-groups">
+				${Object.entries(chars).map(([groupKey, chars]) => this.#renderGroup(groupKey, chars))}
 			</div>
 		`;
 	}
 
-	#handleEmojiClick(e) {
+	#handleCharClick(e) {
 		const groupKey = e.target.parentNode.dataset.key;
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
-		/** Dispatched with the emoji when clicked */
+		/** @ignore */
 		this.dispatchEvent(new CustomEvent(
-			'd2l-emoji-selector-click', {
-				detail: { emoji: e.target.dataset.key }
+			this.eventName, {
+				detail: { char: e.target.dataset.key }
 			}
 		));
 	}
 
-	async #handleEmojiKeyDown(e) {
+	async #handleCharKeyDown(e) {
 
 		if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
 
 		const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
 		const groupElem = e.target.parentNode;
 
-		const focusables = [...groupElem.querySelectorAll('.emoji')];
+		const focusables = [...groupElem.querySelectorAll('.char')];
 		const index = focusables.findIndex(item => item === e.target);
 
 		let focusable;
@@ -113,29 +104,28 @@ class EmojiSelector extends LocalizeCoreElement(LitElement) {
 		this.requestUpdate();
 		await focusable.updateComplete;
 		requestAnimationFrame(() => focusable.focus());
+
 	}
 
-	#renderGroup(groupKey, emojis) {
-		const id = `eg-${groupKey}`;
+	#renderGroup(groupKey, chars) {
+		const id = `char-group-${groupKey}`;
 		const activeFocusable = this._activeFocusables[groupKey];
 		return html`
-			<div class="d2l-label-text" id="${id}">${this.localize(`components.emoji-selector.${groupKey}`)}</div>
-			<div aria-labelledby="${id}" class="emoji-group" data-key="${groupKey}" @keydown="${this.#handleEmojiKeyDown}" role="group">
-				${Object.entries(emojis).map(([emoji, props], index) => {
+			<div class="d2l-label-text" id="${id}">${this.localize(`components.char-selector.${groupKey}`)}</div>
+			<div aria-labelledby="${id}" class="char-group" data-key="${groupKey}" @keydown="${this.#handleCharKeyDown}" role="group">
+				${Object.entries(chars).map(([char, props], index) => {
 					return html`<button
-						class="emoji"
-						@click="${this.#handleEmojiClick}"
-						data-key="${emoji}"
-						tabindex="${activeFocusable === emoji || (!activeFocusable && index === 0) ? 0 : -1}"
+						class="char"
+						@click="${this.#handleCharClick}"
+						data-key="${char}"
+						tabindex="${activeFocusable === char || (!activeFocusable && index === 0) ? 0 : -1}"
 						title="${props.desc}"
 						type="button">
-						${emoji}
+						${char}
 					</button>`;
 				})}
 			</div>
 		`;
 	}
 
-}
-
-customElements.define('d2l-emoji-selector', EmojiSelector);
+};
