@@ -27,12 +27,18 @@ export const DisabledTooltipMixin = superclass => class extends superclass {
 		 * Tooltip text when disabled
 		 * @type {string}
 		 */
-		disabledTooltip: { type: String, attribute: 'disabled-tooltip' }
+		disabledTooltip: { type: String, attribute: 'disabled-tooltip' },
+		/**
+		 * Let the disabled tooltip adjust to the content width
+		 * @type {boolean}
+		 */
+		disabledTooltipAutoWidth: { type: Boolean, attribute: 'disabled-tooltip-auto-width' },
 	};
 
 	constructor() {
 		super();
 		this.disabled = false;
+		this.disabledTooltipAutoWidth = false;
 	}
 
 	get _ariaDisabledAttribute() {
@@ -51,6 +57,7 @@ export const DisabledTooltipMixin = superclass => class extends superclass {
 		if (!this._hasDisabledTooltip) return nothing;
 		return html`<d2l-tooltip
 			align=${ifDefined(align)}
+			?auto-width=${this.disabledTooltipAutoWidth}
 			class="vdiff-target"
 			for="${controlId}"
 			?force-show=${forceShow}
