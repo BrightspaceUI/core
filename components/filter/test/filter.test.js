@@ -4,7 +4,7 @@ import '../filter-dimension-set-empty-state.js';
 import '../filter-dimension-set-date-text-value.js';
 import '../filter-dimension-set-date-time-range-value.js';
 import '../filter-dimension-set-value.js';
-import { expect, fixture, html, nextFrame, oneEvent, runConstructor, sendKeysElem, waitUntil } from '@brightspace-ui/testing';
+import { expect, fixture, focusElem, html, nextFrame, oneEvent, runConstructor, sendKeysElem, waitUntil } from '@brightspace-ui/testing';
 import { spy, stub, useFakeTimers } from 'sinon';
 import { getDocumentLocaleSettings } from '@brightspace-ui/intl/lib/common.js';
 
@@ -392,6 +392,48 @@ describe('d2l-filter', () => {
 			expect(elem._dimensions[2].appliedCount).to.equal(1);
 			expect(elem._totalAppliedCount).to.equal(2);
 			expect(elem._changeEventsToDispatch.size).to.equal(0);
+		});
+
+		describe('focus management', () => {
+			async function clearWithKeyboard(elem) {
+				elem.opened = true;
+				await oneEvent(elem, 'd2l-filter-dimension-first-open');
+				await nextFrame();
+				const clear = elem.shadowRoot.querySelector('[text="Clear"]');
+				await focusElem(clear);
+				await sendKeysElem(clear, 'press', 'Enter');
+			}
+
+			it('focus moves to search when cleared', async() => {
+				const elem = await fixture(html`<d2l-filter>
+					<d2l-filter-dimension-set key="semester" text="Semester" selection-single>
+						<d2l-filter-dimension-set-value key="fall" text="Fall"></d2l-filter-dimension-set-value>
+						<d2l-filter-dimension-set-value key="winter" text="Winter" selected></d2l-filter-dimension-set-value>
+						<d2l-filter-dimension-set-value key="spring" text="Spring" disabled></d2l-filter-dimension-set-value>
+						<d2l-filter-dimension-set-value key="summer" text="Summer"></d2l-filter-dimension-set-value>
+					</d2l-filter-dimension-set>
+				</d2l-filter>`);
+				await clearWithKeyboard(elem);
+				expect(elem.shadowRoot.activeElement).to.equal(elem.shadowRoot.querySelector('d2l-input-search'));
+			});
+
+			[true, false].forEach(singleSelection => {
+				it(`focus moves to selection(${singleSelection ? 'single' : 'multi'}) when cleared with no search`, async() => {
+					const elem = await fixture(html`<d2l-filter>
+						<d2l-filter-dimension-set key="semester" text="Semester" ?selection-single=${singleSelection} search-type="none">
+							<d2l-filter-dimension-set-value key="fall" text="Fall"></d2l-filter-dimension-set-value>
+							<d2l-filter-dimension-set-value key="winter" text="Winter" selected></d2l-filter-dimension-set-value>
+							<d2l-filter-dimension-set-value key="spring" text="Spring" disabled></d2l-filter-dimension-set-value>
+							<d2l-filter-dimension-set-value key="summer" text="Summer"></d2l-filter-dimension-set-value>
+						</d2l-filter-dimension-set>
+					</d2l-filter>`);
+					await clearWithKeyboard(elem);
+					const listItem = elem.shadowRoot.querySelector('d2l-list-item');
+					expect(elem.shadowRoot.activeElement).to.equal(listItem);
+					const selectionInput = listItem.shadowRoot.querySelector('d2l-selection-input');
+					expect(listItem.shadowRoot.activeElement).to.equal(selectionInput);
+				});
+			});
 		});
 	});
 
