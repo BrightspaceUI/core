@@ -1,0 +1,27 @@
+import './emoji-selector.js';
+import { html, LitElement, nothing } from 'lit';
+import { CharacterDropdownMixin } from './character-dropdown-mixin.js';
+
+/**
+ * A dropdown content component for selecting an emoji.
+ * @fires d2l-dropdown-emoji-select - Dispatched when an emoji is selected. The `detail` contains the emoji selected.
+ */
+class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
+
+	render() {
+		const selector = html`<d2l-emoji-selector @d2l-emoji-selector-click="${this.#handleEmojiSelectorClick}"></d2l-emoji-selector>`;
+		return super.render(nothing, selector);
+	}
+
+	#handleEmojiSelectorClick(e) {
+		this.dispatchEvent(new CustomEvent(
+			'd2l-dropdown-emoji-select', {
+				detail: { char: e.detail.char }
+			}
+		));
+		this.close();
+	}
+
+}
+
+customElements.define('d2l-dropdown-emoji', EmojiDropdown);

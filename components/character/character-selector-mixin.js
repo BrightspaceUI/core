@@ -46,6 +46,11 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		${getFocusRingStyles('.char')}
 	`];
 
+	resetActiveFocusables() {
+		Object.keys(this._activeFocusables).forEach(groupKey => this._activeFocusables[groupKey] = null);
+		this.requestUpdate();
+	}
+
 	_renderSelector(chars) {
 		this._activeFocusables ??= Object.fromEntries(Object.keys(chars).map(groupKey => [groupKey, null]));
 		return html`
