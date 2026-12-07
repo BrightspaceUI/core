@@ -46,6 +46,10 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		${getFocusRingStyles('.char')}
 	`];
 
+	static get eventName() {
+		return null;
+	}
+
 	resetActiveFocusables() {
 		Object.keys(this._activeFocusables).forEach(groupKey => this._activeFocusables[groupKey] = null);
 		this.requestUpdate();
@@ -65,12 +69,11 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
+		const eventName = this.constructor.eventName;
+		if (!eventName) return;
+
 		/** @ignore */
-		this.dispatchEvent(new CustomEvent(
-			this.eventName, {
-				detail: { char: e.target.dataset.key }
-			}
-		));
+		this.dispatchEvent(new CustomEvent(eventName, { detail: { char: e.target.dataset.key } }));
 	}
 
 	async #handleCharKeyDown(e) {
