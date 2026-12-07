@@ -8,6 +8,10 @@ import { CharacterDropdownMixin } from './character-dropdown-mixin.js';
  */
 class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 
+	static get selectorElementSelector() {
+		return 'd2l-emoji-selector';
+	}
+
 	render() {
 		const selector = html`<d2l-emoji-selector @d2l-emoji-selector-click="${this.#handleEmojiSelectorClick}"></d2l-emoji-selector>`;
 		return super.render(nothing, selector);

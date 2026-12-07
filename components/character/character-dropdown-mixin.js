@@ -7,10 +7,16 @@ export const CharacterDropdownMixin = superclass => class extends DropdownPopove
 		this.maxWidth = 395;
 	}
 
+	static get selectorElementSelector() {
+		return null;
+	}
+
 	firstUpdated(changedProperties) {
 		super.firstUpdated(changedProperties);
 		this.addEventListener('d2l-dropdown-close', () => {
-			this.shadowRoot.querySelector('d2l-emoji-selector').resetActiveFocusables();
+			const selector = this.constructor.selectorElementSelector;
+			if (!selector) return;
+			this.shadowRoot.querySelector(selector).resetActiveFocusables();
 		});
 	}
 
