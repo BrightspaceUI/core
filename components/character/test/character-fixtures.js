@@ -57,7 +57,7 @@ const testChars = {
 };
 
 const tagName = defineCE(class extends CharacterSelectorMixin(LitElement) {
-	get eventName() {
+	static get eventName() {
 		return 'd2l-test-selector-click';
 	}
 	render() {
