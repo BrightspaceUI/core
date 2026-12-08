@@ -2,9 +2,6 @@ import { css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 export const disabledTooltipTargetStyles = css`
-	:host([disabled]) .d2l-disabled-tooltip-target {
-		opacity: 0.5;
-	}
 	:host([disabled]) .d2l-disabled-tooltip-target.d2l-hovering,
 	:host([disabled]) .d2l-disabled-tooltip-target:hover,
 	:host([disabled]) .d2l-disabled-tooltip-target:focus {

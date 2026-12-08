@@ -3,6 +3,7 @@ import '../tooltip/tooltip.js';
 import { css, html, LitElement } from 'lit';
 import { ButtonMixin } from './button-mixin.js';
 import { buttonStyles } from './button-styles.js';
+import { classMap } from 'lit/directives/class-map.js';
 import { disabledTooltipTargetStyles } from '../../mixins/disabled-tooltip/disabled-tooltip-mixin.js';
 import { getUniqueId } from '../../helpers/uniqueId.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
@@ -67,7 +68,7 @@ class Button extends ButtonMixin(LitElement) {
 
 			:host([disabled]) button {
 				cursor: default;
-				position: relative;
+				opacity: var(--d2l-theme-opacity-disabled-control);
 			}
 			:host([primary]) button,
 			:host([primary]) button[disabled]:hover,
@@ -93,6 +94,10 @@ class Button extends ButtonMixin(LitElement) {
 	}
 
 	render() {
+		const buttonClasses = {
+			'd2l-label-text': true,
+			'd2l-disabled-tooltip-target': this._hasDisabledTooltip
+		};
 		return html`
 			<button
 				aria-describedby="${ifDefined(this.description ? this._describedById : undefined)}"
@@ -101,7 +106,7 @@ class Button extends ButtonMixin(LitElement) {
 				aria-haspopup="${ifDefined(this.ariaHaspopup)}"
 				aria-label="${ifDefined(this.ariaLabel)}"
 				?autofocus="${this.autofocus}"
-				class="d2l-label-text d2l-disabled-tooltip-target"
+				class=${classMap(buttonClasses)}
 				?disabled="${this._disabled}"
 				form="${ifDefined(this.form)}"
 				formaction="${ifDefined(this.formaction)}"
