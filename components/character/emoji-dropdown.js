@@ -13,17 +13,14 @@ class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 	}
 
 	render() {
-		const selector = html`<d2l-emoji-selector @d2l-emoji-selector-click="${this.#handleEmojiSelectorClick}"></d2l-emoji-selector>`;
+		const selector = html`<d2l-emoji-selector
+			@d2l-emoji-selector-click="${this.#handleEmojiSelectorClick}">
+		</d2l-emoji-selector>`;
 		return super.render(nothing, selector);
 	}
 
 	#handleEmojiSelectorClick(e) {
-		this.dispatchEvent(new CustomEvent(
-			'd2l-dropdown-emoji-select', {
-				detail: { char: e.detail.char }
-			}
-		));
-		this.close();
+		this._handleSelectorClick(e, 'd2l-dropdown-emoji-select');
 	}
 
 }

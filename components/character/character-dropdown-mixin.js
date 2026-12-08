@@ -20,4 +20,9 @@ export const CharacterDropdownMixin = superclass => class extends DropdownPopove
 		});
 	}
 
+	_handleSelectorClick(e, eventName) {
+		this.dispatchEvent(new CustomEvent(eventName, { detail: { char: e.detail.char } }));
+		this.close();
+	}
+
 };

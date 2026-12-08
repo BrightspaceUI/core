@@ -1,5 +1,5 @@
-import { clickElem, expect, fixture, focusElem, nextFrame, oneEvent, sendKeysElem } from '@brightspace-ui/testing';
-import { createTestSelector, getCharElemByIndex, getCharGroupElem } from './character-fixtures.js';
+import { clickElem, expect, fixture, focusElem, html, nextFrame, oneEvent, sendKeysElem } from '@brightspace-ui/testing';
+import { createTestSelector, getActiveFocusable, getCharElemByIndex, getCharGroupElem, setActiveFocusable } from './character-fixtures.js';
 
 describe('CharacterSelectorMixin', () => {
 
@@ -28,12 +28,6 @@ describe('CharacterSelectorMixin', () => {
 
 	describe('focus management', () => {
 
-		const setActiveFocusable = (elem, groupKey, char) => {
-			elem._activeFocusables[groupKey] = char;
-			elem.requestUpdate();
-			return elem.updateComplete;
-		};
-
 		it('initializes first character in each group as focusable', async() => {
 			const elem = await fixture(createTestSelector());
 			const groupElems = elem.shadowRoot.querySelectorAll('.char-group');
@@ -49,7 +43,7 @@ describe('CharacterSelectorMixin', () => {
 		});
 
 		it('focuses the active focusable when moving focus into the character selector', async() => {
-			const elem = await fixture(`
+			const elem = await fixture(html`
 				<div>
 					<div tabindex="0">before</div>
 					${createTestSelector()}
@@ -68,7 +62,7 @@ describe('CharacterSelectorMixin', () => {
 		});
 
 		it('does not change the active focsuable when focus moves out of the character selector', async() => {
-			const elem = await fixture(`
+			const elem = await fixture(html`
 				<div>
 					${createTestSelector()}
 					<div tabindex="0">after</div>
@@ -84,7 +78,7 @@ describe('CharacterSelectorMixin', () => {
 			await focusElem(initialElem);
 
 			await sendKeysElem(initialElem, 'press', 'Tab');
-			expect(selectorElem._activeFocusables[groupKey]).to.equal(initialElem.dataset.key);
+			expect(getActiveFocusable(selectorElem, groupKey)).to.equal(initialElem.dataset.key);
 			expect(document.activeElement).to.equal(expectedElem);
 		});
 

@@ -10,11 +10,9 @@ function runItemTest({ action, name, template }) {
 }
 
 describe('CharacterSelectorMixin', () => {
-
 	[
 		{ name: 'normal', template: createTestSelector() },
 		{ name: 'hover', template: createTestSelector(), action: elem => hoverElem(getCharElem(elem, '😀')) },
 		{ name: 'focus', template: createTestSelector(), action: elem => focusElem(getCharElem(elem, '😀')) }
 	].forEach(runItemTest);
-
 });
