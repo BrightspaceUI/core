@@ -2,12 +2,16 @@ import { css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 export const disabledTooltipTargetStyles = css`
-	:host([disabled]) .d2l-disabled-tooltip-target {
+	:host([disabled]) .d2l-disabled-tooltip-target.d2l-hovering,
+	:host([disabled]) .d2l-disabled-tooltip-target:hover,
+	:host([disabled]) .d2l-disabled-tooltip-target:focus {
 		cursor: default;
 		opacity: 1;
 		position: relative;
 	}
-	:host([disabled]) .d2l-disabled-tooltip-target::before {
+	:host([disabled]) .d2l-disabled-tooltip-target.d2l-hovering::before,
+	:host([disabled]) .d2l-disabled-tooltip-target:hover::before,
+	:host([disabled]) .d2l-disabled-tooltip-target:focus::before {
 		background-color: var(--d2l-disabled-tooltip-mask-color, var(--d2l-theme-background-color-base));
 		border-radius: inherit;
 		content: "";
