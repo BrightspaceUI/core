@@ -8,6 +8,13 @@ import { CharacterDropdownMixin } from './character-dropdown-mixin.js';
  */
 class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 
+	constructor() {
+		super();
+		// override popover default max width 370px
+		this.minWidth = 398;
+		this.maxWidth = 398;
+	}
+
 	static get selectorElementSelector() {
 		return 'd2l-emoji-selector';
 	}

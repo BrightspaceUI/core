@@ -2,11 +2,6 @@ import { DropdownPopoverMixin } from '../dropdown/dropdown-popover-mixin.js';
 
 export const CharacterDropdownMixin = superclass => class extends DropdownPopoverMixin(superclass) {
 
-	constructor() {
-		super();
-		this.maxWidth = 395;
-	}
-
 	static get selectorElementSelector() {
 		return null;
 	}
