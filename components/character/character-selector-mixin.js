@@ -46,29 +46,37 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		${getFocusRingStyles('.char')}
 	`];
 
-	_renderSelector(chars) {
+	static get characterSelectorClickEventName() {
+		throw new Error('CharacterSelectorMixin requires characterSelectorClickEventName');
+	}
+
+	characterSelectorResetActiveFocusables() {
+		Object.keys(this._activeFocusables).forEach(groupKey => this._activeFocusables[groupKey] = null);
+		this.requestUpdate();
+	}
+
+	_characterSelectorRender(chars) {
 		this._activeFocusables ??= Object.fromEntries(Object.keys(chars).map(groupKey => [groupKey, null]));
 		return html`
 			<div class="char-groups">
-				${Object.entries(chars).map(([groupKey, chars]) => this.#renderGroup(groupKey, chars))}
+				${Object.entries(chars).map(([groupKey, chars]) => this.#renderCharacterGroup(groupKey, chars))}
 			</div>
 		`;
 	}
 
-	#handleCharClick(e) {
+	#handleCharacterClick(e) {
 		const groupKey = e.target.parentNode.dataset.key;
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
+		const eventName = this.constructor.characterSelectorClickEventName;
+		if (!eventName) return;
+
 		/** @ignore */
-		this.dispatchEvent(new CustomEvent(
-			this.eventName, {
-				detail: { char: e.target.dataset.key }
-			}
-		));
+		this.dispatchEvent(new CustomEvent(eventName, { detail: { char: e.target.dataset.key } }));
 	}
 
-	async #handleCharKeyDown(e) {
+	async #handleCharacterKeyDown(e) {
 
 		if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
 
@@ -107,16 +115,16 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 
 	}
 
-	#renderGroup(groupKey, chars) {
+	#renderCharacterGroup(groupKey, chars) {
 		const id = `char-group-${groupKey}`;
 		const activeFocusable = this._activeFocusables[groupKey];
 		return html`
 			<div class="d2l-label-text" id="${id}">${this.localize(`components.char-selector.${groupKey}`)}</div>
-			<div aria-labelledby="${id}" class="char-group" data-key="${groupKey}" @keydown="${this.#handleCharKeyDown}" role="group">
+			<div aria-labelledby="${id}" class="char-group" data-key="${groupKey}" @keydown="${this.#handleCharacterKeyDown}" role="group">
 				${Object.entries(chars).map(([char, props], index) => {
 					return html`<button
 						class="char"
-						@click="${this.#handleCharClick}"
+						@click="${this.#handleCharacterClick}"
 						data-key="${char}"
 						tabindex="${activeFocusable === char || (!activeFocusable && index === 0) ? 0 : -1}"
 						title="${props.desc}"

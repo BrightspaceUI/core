@@ -215,7 +215,7 @@ export const DropdownPopoverMixin = superclass => class extends LocalizeCoreElem
 		this.addEventListener('d2l-popover-focus-enter', this.#handlePopoverFocusEnter);
 	}
 
-	render() {
+	render(headerSlotDefault, contentSlotDefault, footerSlotDefault) {
 
 		const contentLayoutStyles = {};
 		if (this._mobile && this._mobileTrayLocation === 'block-end') {
@@ -249,13 +249,13 @@ export const DropdownPopoverMixin = superclass => class extends LocalizeCoreElem
 		const content = html`
 			<div class="dropdown-content-layout" style="${styleMap(contentLayoutStyles)}">
 				<div class="${classMap(headerClasses)}">
-					<slot name="header" @slotchange="${this.#handleHeaderSlotChange}"></slot>
+					<slot name="header" @slotchange="${this.#handleHeaderSlotChange}">${headerSlotDefault}</slot>
 				</div>
 				<div class="${classMap(contentClasses)}" @scroll="${this.#toggleScrollStyles}">
-					<slot>${loading}</slot>
+					<slot>${contentSlotDefault || loading}</slot>
 				</div>
 				<div class="${classMap(footerClasses)}">
-					<slot name="footer" @slotchange="${this.#handleFooterSlotChange}"></slot>
+					<slot name="footer" @slotchange="${this.#handleFooterSlotChange}">${footerSlotDefault}</slot>
 					<d2l-button style=${styleMap(closeButtonStyles)} @click=${this.close}>
 						${this.localize('components.dropdown.close')}
 					</d2l-button>
