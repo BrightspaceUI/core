@@ -64,7 +64,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		`;
 	}
 
-	#handleCharClick(e) {
+	#handleCharacterClick(e) {
 		const groupKey = e.target.parentNode.dataset.key;
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
@@ -76,7 +76,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		this.dispatchEvent(new CustomEvent(eventName, { detail: { char: e.target.dataset.key } }));
 	}
 
-	async #handleCharKeyDown(e) {
+	async #handleCharacterKeyDown(e) {
 
 		if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
 
@@ -120,11 +120,11 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		const activeFocusable = this._activeFocusables[groupKey];
 		return html`
 			<div class="d2l-label-text" id="${id}">${this.localize(`components.char-selector.${groupKey}`)}</div>
-			<div aria-labelledby="${id}" class="char-group" data-key="${groupKey}" @keydown="${this.#handleCharKeyDown}" role="group">
+			<div aria-labelledby="${id}" class="char-group" data-key="${groupKey}" @keydown="${this.#handleCharacterKeyDown}" role="group">
 				${Object.entries(chars).map(([char, props], index) => {
 					return html`<button
 						class="char"
-						@click="${this.#handleCharClick}"
+						@click="${this.#handleCharacterClick}"
 						data-key="${char}"
 						tabindex="${activeFocusable === char || (!activeFocusable && index === 0) ? 0 : -1}"
 						title="${props.desc}"
