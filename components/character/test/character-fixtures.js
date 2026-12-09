@@ -86,7 +86,7 @@ export function createEmojiDropdown({ opened = false } = {}) {
 	return html`
 		<d2l-dropdown>
 			<d2l-button-subtle text="Select!" class="d2l-dropdown-opener"></d2l-button-subtle>
-			<d2l-dropdown-emoji ?opened="${opened}"></d2l-dropdown-emoji>
+			<d2l-dropdown-emoji ?opened="${opened}" class="vdiff-include"></d2l-dropdown-emoji>
 		</d2l-dropdown>
 	`;
 }
