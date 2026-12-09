@@ -46,20 +46,20 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		${getFocusRingStyles('.char')}
 	`];
 
-	static get selectorClickEventName() {
-		throw new Error('CharacterSelectorMixin requires selectorClickEventName');
+	static get characterSelectorClickEventName() {
+		throw new Error('CharacterSelectorMixin requires characterSelectorClickEventName');
 	}
 
-	resetActiveFocusables() {
+	characterSelectorResetActiveFocusables() {
 		Object.keys(this._activeFocusables).forEach(groupKey => this._activeFocusables[groupKey] = null);
 		this.requestUpdate();
 	}
 
-	_renderSelector(chars) {
+	_characterSelectorRender(chars) {
 		this._activeFocusables ??= Object.fromEntries(Object.keys(chars).map(groupKey => [groupKey, null]));
 		return html`
 			<div class="char-groups">
-				${Object.entries(chars).map(([groupKey, chars]) => this.#renderGroup(groupKey, chars))}
+				${Object.entries(chars).map(([groupKey, chars]) => this.#renderCharacterGroup(groupKey, chars))}
 			</div>
 		`;
 	}
@@ -69,7 +69,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
-		const eventName = this.constructor.selectorClickEventName;
+		const eventName = this.constructor.characterSelectorClickEventName;
 		if (!eventName) return;
 
 		/** @ignore */
@@ -115,7 +115,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 
 	}
 
-	#renderGroup(groupKey, chars) {
+	#renderCharacterGroup(groupKey, chars) {
 		const id = `char-group-${groupKey}`;
 		const activeFocusable = this._activeFocusables[groupKey];
 		return html`

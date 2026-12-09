@@ -8,7 +8,7 @@ import { CharacterDropdownMixin } from './character-dropdown-mixin.js';
  */
 class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 
-	static get selectorElementSelector() {
+	static get characterDropdownSelectorElementSelector() {
 		return 'd2l-emoji-selector';
 	}
 
@@ -20,7 +20,7 @@ class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 	}
 
 	#handleEmojiSelectorClick(e) {
-		this._selectCharacter(e.detail.char, 'd2l-dropdown-emoji-select');
+		this._characterDropdownSelectCharacter(e.detail.char, 'd2l-dropdown-emoji-select');
 	}
 
 }

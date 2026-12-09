@@ -62,21 +62,21 @@ const testChars = {
 };
 
 const selectorTagName = defineCE(class extends CharacterSelectorMixin(LitElement) {
-	static get selectorClickEventName() {
+	static get characterSelectorClickEventName() {
 		return 'd2l-test-selector-click';
 	}
 	render() {
-		return this._renderSelector(testChars);
+		return this._characterSelectorRender(testChars);
 	}
 });
 
 const dropdownTagName = defineCE(class extends CharacterDropdownMixin(LitElement) {
-	static get selectorElementSelector() {
+	static get characterDropdownSelectorElementSelector() {
 		return selectorTagName;
 	}
 	render() {
 		const selector = staticHtml`<${unsafeStatic(selectorTagName)}
-			@d2l-test-selector-click="${e => this._selectCharacter(e.detail.char, 'd2l-test-dropdown-select')}">
+			@d2l-test-selector-click="${e => this._characterDropdownSelectCharacter(e.detail.char, 'd2l-test-dropdown-select')}">
 		</${unsafeStatic(selectorTagName)}>`;
 		return super.render(nothing, selector);
 	}
@@ -126,7 +126,7 @@ export function getCharGroupElem(elem, groupKey) {
 }
 
 export function getDropdownSelector(elem) {
-	const selectorTagName = elem.constructor.selectorElementSelector;
+	const selectorTagName = elem.constructor.characterDropdownSelectorElementSelector;
 	return elem.shadowRoot.querySelector(selectorTagName);
 }
 

@@ -9,20 +9,20 @@ export const CharacterDropdownMixin = superclass => class extends DropdownPopove
 		this.maxWidth = 398;
 	}
 
-	static get selectorElementSelector() {
-		throw new Error('CharacterDropdownMixin requires selectorElementSelector');
+	static get characterDropdownSelectorElementSelector() {
+		throw new Error('CharacterDropdownMixin requires characterDropdownSelectorElementSelector');
 	}
 
 	firstUpdated(changedProperties) {
 		super.firstUpdated(changedProperties);
 		this.addEventListener('d2l-dropdown-close', () => {
-			const selector = this.constructor.selectorElementSelector;
+			const selector = this.constructor.characterDropdownSelectorElementSelector;
 			if (!selector) return;
-			this.shadowRoot.querySelector(selector).resetActiveFocusables();
+			this.shadowRoot.querySelector(selector).characterSelectorResetActiveFocusables();
 		});
 	}
 
-	_selectCharacter(char, eventName) {
+	_characterDropdownSelectCharacter(char, eventName) {
 		this.dispatchEvent(new CustomEvent(eventName, { detail: { char } }));
 		this.close();
 	}
