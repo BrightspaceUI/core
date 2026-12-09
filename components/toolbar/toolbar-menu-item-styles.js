@@ -7,7 +7,6 @@ export const toolbarMenuItemStyles = css`
 		border-radius: 3px;
 		display: flex;
 		gap: 12px;
-		margin: 0;
 		padding: 7px 12px;
 		width: 100%;
 	}
