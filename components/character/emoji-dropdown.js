@@ -8,13 +8,6 @@ import { CharacterDropdownMixin } from './character-dropdown-mixin.js';
  */
 class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 
-	constructor() {
-		super();
-		// override popover default max width 370px
-		this.minWidth = 398;
-		this.maxWidth = 398;
-	}
-
 	static get selectorElementSelector() {
 		return 'd2l-emoji-selector';
 	}
@@ -27,7 +20,7 @@ class EmojiDropdown extends CharacterDropdownMixin(LitElement) {
 	}
 
 	#handleEmojiSelectorClick(e) {
-		this._handleSelectorClick(e, 'd2l-dropdown-emoji-select');
+		this._selectCharacter(e.detail.char, 'd2l-dropdown-emoji-select');
 	}
 
 }

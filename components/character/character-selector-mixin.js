@@ -46,8 +46,8 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		${getFocusRingStyles('.char')}
 	`];
 
-	static get eventName() {
-		return null;
+	static get selectorClickEventName() {
+		throw new Error('CharacterSelectorMixin requires selectorClickEventName');
 	}
 
 	resetActiveFocusables() {
@@ -69,7 +69,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
-		const eventName = this.constructor.eventName;
+		const eventName = this.constructor.selectorClickEventName;
 		if (!eventName) return;
 
 		/** @ignore */

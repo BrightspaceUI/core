@@ -2,8 +2,15 @@ import { DropdownPopoverMixin } from '../dropdown/dropdown-popover-mixin.js';
 
 export const CharacterDropdownMixin = superclass => class extends DropdownPopoverMixin(superclass) {
 
+	constructor() {
+		super();
+		// override popover default max width 370px
+		this.minWidth = 398;
+		this.maxWidth = 398;
+	}
+
 	static get selectorElementSelector() {
-		return null;
+		throw new Error('CharacterDropdownMixin requires selectorElementSelector');
 	}
 
 	firstUpdated(changedProperties) {
@@ -15,8 +22,8 @@ export const CharacterDropdownMixin = superclass => class extends DropdownPopove
 		});
 	}
 
-	_handleSelectorClick(e, eventName) {
-		this.dispatchEvent(new CustomEvent(eventName, { detail: { char: e.detail.char } }));
+	_selectCharacter(char, eventName) {
+		this.dispatchEvent(new CustomEvent(eventName, { detail: { char } }));
 		this.close();
 	}
 

@@ -62,7 +62,7 @@ const testChars = {
 };
 
 const selectorTagName = defineCE(class extends CharacterSelectorMixin(LitElement) {
-	static get eventName() {
+	static get selectorClickEventName() {
 		return 'd2l-test-selector-click';
 	}
 	render() {
@@ -76,7 +76,7 @@ const dropdownTagName = defineCE(class extends CharacterDropdownMixin(LitElement
 	}
 	render() {
 		const selector = staticHtml`<${unsafeStatic(selectorTagName)}
-			@d2l-test-selector-click="${e => this._handleSelectorClick(e, 'd2l-test-dropdown-select')}">
+			@d2l-test-selector-click="${e => this._selectCharacter(e.detail.char, 'd2l-test-dropdown-select')}">
 		</${unsafeStatic(selectorTagName)}>`;
 		return super.render(nothing, selector);
 	}

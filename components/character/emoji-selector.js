@@ -8,7 +8,7 @@ import { LitElement } from 'lit';
  */
 class EmojiSelector extends CharacterSelectorMixin(LitElement) {
 
-	static get eventName() {
+	static get selectorClickEventName() {
 		return 'd2l-emoji-selector-click';
 	}
 
