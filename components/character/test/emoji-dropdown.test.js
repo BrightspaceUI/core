@@ -20,10 +20,13 @@ describe('d2l-dropdown-emoji', () => {
 
 			const emojiToClick = getCharElemByIndex(emojiSelectorElem, 'smileysAndEmotion', 0);
 			clickElem(emojiToClick);
-			const e = await oneEvent(emojiDropdownElem, 'd2l-dropdown-emoji-select');
-			expect(e.detail.char).to.equal(emojiToClick.dataset.key);
 
-			await oneEvent(emojiDropdownElem, 'd2l-dropdown-close');
+			const events = await Promise.all([
+				oneEvent(emojiDropdownElem, 'd2l-dropdown-emoji-select'),
+				oneEvent(emojiDropdownElem, 'd2l-dropdown-close')
+			]);
+
+			expect(events[0].detail.char).to.equal(emojiToClick.dataset.key);
 			expect(emojiDropdownElem.opened).to.equal(false);
 		});
 
