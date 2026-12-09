@@ -95,10 +95,6 @@ export function createEmojiSelector() {
 	return html`<d2l-emoji-selector></d2l-emoji-selector>`;
 }
 
-export function createTestSelector() {
-	return staticHtml`<${unsafeStatic(selectorTagName)}></${unsafeStatic(selectorTagName)}>`;
-}
-
 export function createTestDropdown({ opened = false } = {}) {
 	return staticHtml`
 		<d2l-dropdown>
@@ -106,6 +102,10 @@ export function createTestDropdown({ opened = false } = {}) {
 			<${unsafeStatic(dropdownTagName)} ?opened="${opened}"></${unsafeStatic(dropdownTagName)}>
 		</d2l-dropdown>
 	`;
+}
+
+export function createTestSelector() {
+	return staticHtml`<${unsafeStatic(selectorTagName)}></${unsafeStatic(selectorTagName)}>`;
 }
 
 export function getActiveFocusable(elem, groupKey) {
