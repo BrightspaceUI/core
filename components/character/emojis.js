@@ -1,6 +1,6 @@
 // auto-generated
 export const emojis = {
-	'smileysAndEmotion': {
+	'smileysEmotion': {
 		'😀': { desc: 'grinning face' },
 		'😃': { desc: 'grinning face with big eyes' },
 		'😄': { desc: 'grinning face with smiling eyes' },
@@ -171,7 +171,7 @@ export const emojis = {
 		'💭': { desc: 'thought balloon' },
 		'💤': { desc: 'ZZZ' }
 	},
-	'peopleAndBody': {
+	'peopleBody': {
 		'👋': { desc: 'waving hand', skinTone: 1 },
 		'🤚': { desc: 'raised back of hand', skinTone: 1 },
 		'🖐️': { desc: 'hand with fingers splayed', skinTone: 1 },
@@ -547,7 +547,7 @@ export const emojis = {
 		'👣': { desc: 'footprints' },
 		'🫆': { desc: 'fingerprint' }
 	},
-	'animalsAndNature': {
+	'animalsNature': {
 		'🐵': { desc: 'monkey face' },
 		'🐒': { desc: 'monkey' },
 		'🦍': { desc: 'gorilla' },
@@ -708,7 +708,7 @@ export const emojis = {
 		'🍄': { desc: 'mushroom' },
 		'🪾': { desc: 'leafless tree' }
 	},
-	'foodAndDrink': {
+	'foodDrink': {
 		'🍇': { desc: 'grapes' },
 		'🍈': { desc: 'melon' },
 		'🍉': { desc: 'watermelon' },
@@ -841,7 +841,7 @@ export const emojis = {
 		'🫙': { desc: 'jar' },
 		'🏺': { desc: 'amphora' }
 	},
-	'travelAndPlaces': {
+	'travelPlaces': {
 		'🌍': { desc: 'globe showing Europe-Africa' },
 		'🌎': { desc: 'globe showing Americas' },
 		'🌏': { desc: 'globe showing Asia-Australia' },

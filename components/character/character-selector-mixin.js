@@ -1,7 +1,56 @@
-import { css, html } from 'lit';
+import { css, html, nothing } from 'lit';
 import { getFocusRingStyles } from '../../helpers/focus.js';
 import { labelStyles } from '../typography/styles.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
+
+const recentlyUsedChangeListeners = {};
+
+function addRecentlyUsedChangeListener(key, listener) {
+	(recentlyUsedChangeListeners[key] ??= []).push(listener);
+}
+function removeRecentlyUsedChangeListener(key, listener) {
+	const listeners = recentlyUsedChangeListeners[key];
+	if (!listeners) return;
+
+	const index = listeners.indexOf(listener);
+	if (index === -1) return;
+
+	listeners.splice(index, 1);
+	if (listeners.length === 0) delete recentlyUsedChangeListeners[key];
+}
+
+function notifyRecentlyUsedChangeListeners(key) {
+	const listeners = recentlyUsedChangeListeners[key] ?? [];
+	if (!listeners) return;
+	listeners.forEach(listener => listener());
+}
+
+function getRecentlyUsedCharacters(key) {
+	try {
+		const chars = JSON.parse(localStorage.getItem(key));
+		return chars || [];
+	} catch {
+		// return empty array if local storage isn't available or has bad data
+		return [];
+	}
+}
+function addRecentlyUsedCharacter(key, char) {
+	const chars = getRecentlyUsedCharacters(key);
+
+	// remove if existing char so we effectively move it to the beginning
+	const existingIndex = chars.findIndex(tempChar => tempChar === char);
+	if (existingIndex > -1) chars.splice(existingIndex, 1);
+
+	chars.unshift(char); // insert at the beginning
+
+	try {
+		localStorage.setItem(key, JSON.stringify(chars.slice(0, 28)));
+		notifyRecentlyUsedChangeListeners(key);
+	} catch {
+		// do nothing if storage quota exceeded or using private browsing mode of an old Safari version
+		// todo: if QuotaExceededError, log this to our logging framework
+	}
+}
 
 export const CharacterSelectorMixin = superclass => class extends LocalizeCoreElement(superclass) {
 
@@ -50,15 +99,52 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		throw new Error('CharacterSelectorMixin requires characterSelectorClickEventName');
 	}
 
+	static get characterSelectorStorageKey() {
+		throw new Error('CharacterSelectorMixin requires characterSelectorStorageKey');
+	}
+
+	connectedCallback() {
+		super.connectedCallback();
+		addRecentlyUsedChangeListener(this.constructor.characterSelectorStorageKey, this.#handleRecentlyUsedChange);
+	}
+
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		removeRecentlyUsedChangeListener(this.constructor.characterSelectorStorageKey, this.#handleRecentlyUsedChange);
+	}
+
 	characterSelectorResetActiveFocusables() {
 		Object.keys(this._activeFocusables).forEach(groupKey => this._activeFocusables[groupKey] = null);
 		this.requestUpdate();
 	}
 
+	characterSelectorResetRecentlyUsedCharacters() {
+		try {
+			localStorage.removeItem(this.constructor.characterSelectorStorageKey);
+			notifyRecentlyUsedChangeListeners(this.constructor.characterSelectorStorageKey);
+		} catch {
+			// do nothing if storage quota exceeded or using private browsing mode of an old Safari version
+		}
+	}
+
+	#handleRecentlyUsedChange = () => {
+		this.requestUpdate();
+	};
+
 	_characterSelectorRender(chars) {
 		this._activeFocusables ??= Object.fromEntries(Object.keys(chars).map(groupKey => [groupKey, null]));
+
+		// todo: optimize once we integrate localization data
+		const allChars = Object.assign({}, ...Object.values(chars));
+		const recentlyUsedChars = Object.fromEntries(
+			getRecentlyUsedCharacters(this.constructor.characterSelectorStorageKey)
+				.filter(char => allChars[char])
+				.map(char => [char, allChars[char]])
+		);
+
 		return html`
 			<div class="char-groups">
+				${Object.keys(recentlyUsedChars).length > 0 ? this.#renderCharacterGroup('recentlyUsed', recentlyUsedChars) : nothing }
 				${Object.entries(chars).map(([groupKey, chars]) => this.#renderCharacterGroup(groupKey, chars))}
 			</div>
 		`;
@@ -66,14 +152,16 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 
 	#handleCharacterClick(e) {
 		const groupKey = e.target.parentNode.dataset.key;
+		const char = e.target.dataset.key;
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
+		addRecentlyUsedCharacter(this.constructor.characterSelectorStorageKey, char);
+
 		const eventName = this.constructor.characterSelectorClickEventName;
-		if (!eventName) return;
 
 		/** @ignore */
-		this.dispatchEvent(new CustomEvent(eventName, { detail: { char: e.target.dataset.key } }));
+		this.dispatchEvent(new CustomEvent(eventName, { detail: { char } }));
 	}
 
 	async #handleCharacterKeyDown(e) {

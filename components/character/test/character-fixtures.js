@@ -65,6 +65,9 @@ const selectorTagName = defineCE(class extends CharacterSelectorMixin(LitElement
 	static get characterSelectorClickEventName() {
 		return 'd2l-test-selector-click';
 	}
+	static get characterSelectorStorageKey() {
+		return 'd2l-test-selector';
+	}
 	render() {
 		return this._characterSelectorRender(testChars);
 	}
