@@ -2,16 +2,22 @@ import { css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 export const disabledTooltipTargetStyles = css`
-	:host([disabled]) .d2l-disabled-tooltip-target.d2l-hovering,
-	:host([disabled]) .d2l-disabled-tooltip-target:hover,
-	:host([disabled]) .d2l-disabled-tooltip-target:focus {
+	.d2l-disabled-tooltip-target[disabled].d2l-hovering,
+	.d2l-disabled-tooltip-target[disabled]:hover,
+	.d2l-disabled-tooltip-target[disabled]:focus,
+	.d2l-disabled-tooltip-target[aria-disabled="true"].d2l-hovering,
+	.d2l-disabled-tooltip-target[aria-disabled="true"]:hover,
+	.d2l-disabled-tooltip-target[aria-disabled="true"]:focus {
 		cursor: default;
 		opacity: 1;
 		position: relative;
 	}
-	:host([disabled]) .d2l-disabled-tooltip-target.d2l-hovering::before,
-	:host([disabled]) .d2l-disabled-tooltip-target:hover::before,
-	:host([disabled]) .d2l-disabled-tooltip-target:focus::before {
+	.d2l-disabled-tooltip-target[disabled].d2l-hovering::before,
+	.d2l-disabled-tooltip-target[disabled]:hover::before,
+	.d2l-disabled-tooltip-target[disabled]:focus::before,
+	.d2l-disabled-tooltip-target[aria-disabled="true"].d2l-hovering::before,
+	.d2l-disabled-tooltip-target[aria-disabled="true"]:hover::before,
+	.d2l-disabled-tooltip-target[aria-disabled="true"]:focus::before {
 		background-color: var(--d2l-disabled-tooltip-mask-color, var(--d2l-theme-background-color-base));
 		border-radius: inherit;
 		content: "";
