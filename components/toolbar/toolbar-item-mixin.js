@@ -1,7 +1,8 @@
 export const ToolbarItemMixin = superclass => class extends superclass {
 
 	static properties = {
-		_activeFocusable: { state: true }
+		_activeFocusable: { state: true },
+		_disabledByToolbar: { state: true }
 	};
 
 	constructor() {

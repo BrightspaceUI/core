@@ -17,6 +17,18 @@ describe('d2l-toolbar', () => {
 		await expect(elem).to.be.accessible();
 	});
 
+	it('disabled', async() => {
+		const elem = await fixture(html`
+			<d2l-toolbar disabled label="Fancy Toolbar">
+				${createToolbarButton()}
+				${createToolbarLink()}
+				${createToolbarToggle()}
+				${createToolbarDropdown()}
+			</d2l-toolbar>
+		`);
+		await expect(elem).to.be.accessible();
+	});
+
 });
 
 function runItemTest({ action, name, template }) {

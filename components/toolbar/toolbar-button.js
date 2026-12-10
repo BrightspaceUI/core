@@ -40,8 +40,9 @@ class ToolbarButton extends SlottedIconMixin(FocusMixin(ToolbarItemMixin(ThemeMi
 	render() {
 		return html`
 			<button
-				aria-disabled="${this.disabled ? 'true' : 'false'}"
+				aria-disabled="${this.disabled || this._disabledByToolbar ? 'true' : 'false'}"
 				class="item"
+				?disabled="${Boolean(this._disabledByToolbar)}"
 				@click="${this.#handleClick}"
 				id="action-button"
 				tabindex="${this._activeFocusable ? 0 : -1}"
@@ -55,7 +56,7 @@ class ToolbarButton extends SlottedIconMixin(FocusMixin(ToolbarItemMixin(ThemeMi
 
 	#handleClick(e) {
 		e.stopPropagation();
-		if (this.disabled) return;
+		if (this.disabled || this._disabledByToolbar) return;
 
 		/** Dispatched when the toggle is clicked. */
 		this.dispatchEvent(new CustomEvent('click'));

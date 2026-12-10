@@ -38,18 +38,19 @@ class ToolbarLink extends LocalizeCoreElement(SlottedIconMixin(FocusMixin(Toolba
 	}
 
 	render() {
-		const opensInNewWindow = !this.disabled && this.target === '_blank';
+		const disabled = this.disabled || this._disabledByToolbar;
+		const opensInNewWindow = !disabled && this.target === '_blank';
 		return html`
 			<a
 				aria-description="${ifDefined(opensInNewWindow ? this.localize('components.link.open-in-new-window') : undefined)}"
-				aria-disabled="${ifDefined(this.disabled ? 'true' : undefined)}"
+				aria-disabled="${ifDefined(disabled ? 'true' : undefined)}"
 				class="item"
 				@click="${this.#handleClick}"
-				href="${ifDefined(this.disabled ? undefined : this.href)}"
+				href="${ifDefined(disabled ? undefined : this.href)}"
 				id="action-link"
 				rel="${ifDefined(opensInNewWindow ? 'noopener noreferrer' : undefined)}"
-				role="${ifDefined(this.disabled ? 'link' : undefined)}"
-				tabindex="${this._activeFocusable ? 0 : -1}"
+				role="${ifDefined(disabled ? 'link' : undefined)}"
+				tabindex="${ifDefined(this._disabledByToolbar ? undefined : (this._activeFocusable ? 0 : -1))}"
 				target="${ifDefined(this.target)}">
 				<span class="background"></span>
 				${this._renderIcon()}
@@ -59,7 +60,7 @@ class ToolbarLink extends LocalizeCoreElement(SlottedIconMixin(FocusMixin(Toolba
 	}
 
 	#handleClick(event) {
-		if (!this.disabled) return;
+		if (!this.disabled && !this._disabledByToolbar) return;
 		event.preventDefault();
 		event.stopPropagation();
 	}

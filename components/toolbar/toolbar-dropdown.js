@@ -89,8 +89,9 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 		};
 		return html`
 			<button
-				aria-disabled="${this.disabled ? 'true' : 'false'}"
+				aria-disabled="${this.disabled || this._disabledByToolbar ? 'true' : 'false'}"
 				class="item"
+				?disabled="${Boolean(this._disabledByToolbar)}"
 				id="opener"
 				@keydown="${this.#handleKeyDown}"
 				tabindex="${this._activeFocusable ? 0 : -1}"
@@ -109,7 +110,7 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 	}
 
 	updated(changedProperties) {
-		if (changedProperties.has('disabled') && this.disabled && this.opened) {
+		if ((changedProperties.has('disabled') || changedProperties.has('_disabledByToolbar')) && (this.disabled || this._disabledByToolbar) && this.opened) {
 			this.closeDropdown(false);
 		}
 	}
@@ -120,6 +121,16 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 	 */
 	getOpenerElement() {
 		return this.shadowRoot?.querySelector('button');
+	}
+
+	async openDropdown(applyFocus) {
+		if (this._disabledByToolbar) return;
+		return super.openDropdown(applyFocus);
+	}
+
+	toggleOpen(applyFocus) {
+		if (this._disabledByToolbar) return;
+		super.toggleOpen(applyFocus);
 	}
 
 	#handleKeyDown(e) {

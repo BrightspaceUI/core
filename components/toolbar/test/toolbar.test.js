@@ -60,6 +60,48 @@ describe('d2l-toolbar', () => {
 			expect(document.activeElement).to.equal(expectedFocusable);
 		});
 
+		it('skips the toolbar when disabled and tabs into it when re-enabled', async() => {
+			const elem = await fixture(html`
+				<div>
+					<input aria-label="Before">
+					<d2l-toolbar disabled label="Fancy Toolbar">
+						${createToolbarButton()}
+					</d2l-toolbar>
+					<input aria-label="After">
+				</div>
+			`);
+			const [before, after] = elem.querySelectorAll('input');
+			const toolbar = elem.querySelector('d2l-toolbar');
+			const button = toolbar.querySelector('d2l-toolbar-button');
+			const toolbarRole = toolbar.shadowRoot.querySelector('[role="toolbar"]');
+			expect(toolbarRole.getAttribute('aria-disabled')).to.equal('true');
+
+			await sendKeysElem(before, 'press', 'Tab');
+
+			expect(document.activeElement === after).to.be.true;
+
+			toolbar.disabled = false;
+			await toolbar.updateComplete;
+			await button.updateComplete;
+
+			await sendKeysElem(before, 'press', 'Tab');
+
+			expect(document.activeElement === button).to.be.true;
+		});
+
+		it('closes an open dropdown when the toolbar is disabled', async() => {
+			const elem = await fixture(createToolbar({ template: createToolbarDropdown() }));
+			const toolbar = elem.querySelector('d2l-toolbar');
+			const dropdown = toolbar.querySelector('d2l-toolbar-dropdown');
+			await openDropdown(dropdown);
+
+			const closed = oneEvent(dropdown, 'd2l-dropdown-close');
+			toolbar.disabled = true;
+			await closed;
+			await dropdown.openDropdown(true);
+			expect(dropdown.opened).to.be.false;
+		});
+
 		it('does not change the active focsuable when focus moves out of the toolbar', async() => {
 			const elem = await fixture(html`
 				<div>

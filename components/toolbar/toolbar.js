@@ -18,6 +18,11 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 
 	static properties = {
 		/**
+		 * Disables interaction with the toolbar and removes it from the tab order
+		 * @type {boolean}
+		 */
+		disabled: { type: Boolean, reflect: true },
+		/**
 		 * ACCESSIBILITY: REQUIRED: Accessible label for the toolbar
 		 * @type {string}
 		 */
@@ -51,6 +56,7 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 
 	constructor() {
 		super();
+		this.disabled = false;
 		this.label = '';
 		this.noBorder = false;
 	}
@@ -58,6 +64,7 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 	render() {
 		return html`
 			<div
+				aria-disabled="${this.disabled ? 'true' : 'false'}"
 				aria-label="${this.label}"
 				class="container"
 				@keydown="${this.#handleKeyDown}"
@@ -67,7 +74,13 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 		`;
 	}
 
+	willUpdate(changedProperties) {
+		super.willUpdate(changedProperties);
+		if (changedProperties.has('disabled')) this.#updateDisabledItems(this.#getFocusables());
+	}
+
 	focus() {
+		if (this.disabled) return;
 		const focusables = this.#getFocusables();
 		const item = focusables.find(item => item._activeFocusable);
 		if (!item) return;
@@ -95,6 +108,7 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 	}
 
 	async #handleKeyDown(e) {
+		if (this.disabled) return;
 
 		// todo: don't steal focus if arrow key originated from inside a dropdown
 
@@ -137,6 +151,7 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 	#handleSlotChange() {
 		const focusables = this.#getFocusables();
 		this.#resetActiveFocusable(focusables);
+		this.#updateDisabledItems(focusables);
 	}
 
 	#resetActiveFocusable(focusables) {
@@ -146,6 +161,10 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 		if (item) item._activeFocusable = false;
 
 		focusables[0]._activeFocusable = true;
+	}
+
+	#updateDisabledItems(focusables) {
+		for (const item of focusables) item._disabledByToolbar = this.disabled;
 	}
 
 }
