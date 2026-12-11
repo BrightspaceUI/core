@@ -83,14 +83,17 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 	}
 
 	render() {
+		const label = this.valueText ? `${this.text} ${this.valueText}` : this.text;
 		const tooltipClasses = {
 			'tooltip-hidden': this.opened,
 			'vdiff-target': true
 		};
 		return html`
 			<button
-				aria-disabled="${this.disabled ? 'true' : 'false'}"
-				class="item"
+				aria-disabled="${this.disabled || this._disabledByToolbar ? 'true' : 'false'}"
+				aria-label="${label}"
+				class="${classMap(this._itemClasses)}"
+				?disabled="${Boolean(this._disabledByToolbar)}"
 				id="opener"
 				@keydown="${this.#handleKeyDown}"
 				tabindex="${this._activeFocusable ? 0 : -1}"
@@ -100,16 +103,18 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 				${this.valueText ? html`<div aria-hidden="true" class="value-text">${this.valueText}</div>` : nothing}
 				<d2l-icon icon="tier1:chevron-down-small"></d2l-icon>
 			</button>
-			<d2l-tooltip class="${classMap(tooltipClasses)}" for="opener" for-type="label">
-				<span>${this.text}</span>
-				<d2l-offscreen>${this.valueText}</d2l-offscreen>
-			</d2l-tooltip>
+			${this._disabledByToolbar ? nothing : html`
+				<d2l-tooltip class="${classMap(tooltipClasses)}" for="opener" for-type="label">
+					<span>${this.text}</span>
+					<d2l-offscreen>${this.valueText}</d2l-offscreen>
+				</d2l-tooltip>
+			`}
 			<slot></slot>
 		`;
 	}
 
 	updated(changedProperties) {
-		if (changedProperties.has('disabled') && this.disabled && this.opened) {
+		if ((changedProperties.has('disabled') || changedProperties.has('_disabledByToolbar')) && (this.disabled || this._disabledByToolbar) && this.opened) {
 			this.closeDropdown(false);
 		}
 	}
@@ -120,6 +125,16 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 	 */
 	getOpenerElement() {
 		return this.shadowRoot?.querySelector('button');
+	}
+
+	async openDropdown(applyFocus) {
+		if (this._disabledByToolbar) return;
+		return super.openDropdown(applyFocus);
+	}
+
+	toggleOpen(applyFocus) {
+		if (this._disabledByToolbar) return;
+		super.toggleOpen(applyFocus);
 	}
 
 	#handleKeyDown(e) {

@@ -1,5 +1,6 @@
 import '../tooltip/tooltip.js';
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import { FocusMixin } from '../../mixins/focus/focus-mixin.js';
 import { PropertyRequiredMixin } from '../../mixins/property-required/property-required-mixin.js';
 import { SlottedIconMixin } from '../icons/slotted-icon-mixin.js';
@@ -40,8 +41,10 @@ class ToolbarButton extends SlottedIconMixin(FocusMixin(ToolbarItemMixin(ThemeMi
 	render() {
 		return html`
 			<button
-				aria-disabled="${this.disabled ? 'true' : 'false'}"
-				class="item"
+				aria-disabled="${this.disabled || this._disabledByToolbar ? 'true' : 'false'}"
+				aria-label="${this.text}"
+				class="${classMap(this._itemClasses)}"
+				?disabled="${Boolean(this._disabledByToolbar)}"
 				@click="${this.#handleClick}"
 				id="action-button"
 				tabindex="${this._activeFocusable ? 0 : -1}"
@@ -49,13 +52,13 @@ class ToolbarButton extends SlottedIconMixin(FocusMixin(ToolbarItemMixin(ThemeMi
 				<div class="background"></div>
 				${this._renderIcon()}
 			</button>
-			<d2l-tooltip class="vdiff-target" for="action-button" for-type="label">${this.text}</d2l-tooltip>
+			${this._disabledByToolbar ? nothing : html`<d2l-tooltip class="vdiff-target" for="action-button" for-type="label">${this.text}</d2l-tooltip>`}
 		`;
 	}
 
 	#handleClick(e) {
 		e.stopPropagation();
-		if (this.disabled) return;
+		if (this.disabled || this._disabledByToolbar) return;
 
 		/** Dispatched when the toggle is clicked. */
 		this.dispatchEvent(new CustomEvent('click'));
