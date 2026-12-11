@@ -52,15 +52,15 @@ export const toolbarButtonStyles = css`
 	}
 	${getFocusRingStyles('.item')}
 	@supports not selector(:focus-visible) {
-		.item:hover > .background,
-		.item:focus > .background {
+		.item-interactive:hover > .background,
+		.item-interactive:focus > .background {
 			background-color: var(--d2l-theme-background-color-interactive-secondary-default);
 			transform: scale(1, 1);
 		}
 	}
 	@supports selector(:focus-visible) {
-		.item:hover > .background,
-		.item:focus-visible > .background {
+		.item-interactive:hover > .background,
+		.item-interactive:focus-visible > .background {
 			background-color: var(--d2l-theme-background-color-interactive-secondary-default);
 			transform: scale(1, 1);
 		}
@@ -70,8 +70,8 @@ export const toolbarButtonStyles = css`
 		cursor: default;
 		opacity: var(--d2l-theme-opacity-disabled-control);
 	}
-	.item[disabled]:hover,
-	.item[disabled]:focus {
+	.item-interactive[disabled]:hover,
+	.item-interactive[disabled]:focus {
 		background-color: transparent;
 		fill: var(--d2l-theme-text-color-static-standard);
 	}
@@ -82,14 +82,14 @@ export const toolbarButtonStyles = css`
 	}
 
 	@supports not selector(:focus-visible) {
-		:host([theme="dark"]) .item:hover > .background,
-		:host([theme="dark"]) .item:focus > .background {
+		:host([theme="dark"]) .item-interactive:hover > .background,
+		:host([theme="dark"]) .item-interactive:focus > .background {
 			background-color: var(--d2l-color-tungsten);
 		}
 	}
 	@supports selector(:focus-visible) {
-		:host([theme="dark"]) .item:hover > .background,
-		:host([theme="dark"]) .item:focus-visible > .background {
+		:host([theme="dark"]) .item-interactive:hover > .background,
+		:host([theme="dark"]) .item-interactive:focus-visible > .background {
 			background-color: var(--d2l-color-tungsten);
 		}
 	}

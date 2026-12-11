@@ -460,10 +460,10 @@ describe('d2l-toolbar-dropdown', () => {
 			expect(button.getAttribute('type')).to.equal('button');
 		});
 
-		it('renders button with no aria-label', async() => {
+		it('uses text as the accessible label when value-text is omitted', async() => {
 			const elem = await fixture(createToolbarDropdown());
 			const button = elem.shadowRoot.querySelector('button');
-			expect(button.getAttribute('aria-label')).to.be.null;
+			expect(button.getAttribute('aria-label')).to.equal('Fancy Dropdown');
 		});
 
 		it('renders button with tooltip type="label" using the text and value-text', async() => {

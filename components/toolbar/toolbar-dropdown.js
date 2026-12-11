@@ -83,6 +83,7 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 	}
 
 	render() {
+		const label = this.valueText ? `${this.text} ${this.valueText}` : this.text;
 		const tooltipClasses = {
 			'tooltip-hidden': this.opened,
 			'vdiff-target': true
@@ -90,7 +91,8 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 		return html`
 			<button
 				aria-disabled="${this.disabled || this._disabledByToolbar ? 'true' : 'false'}"
-				class="item"
+				aria-label="${label}"
+				class="${classMap(this._itemClasses)}"
 				?disabled="${Boolean(this._disabledByToolbar)}"
 				id="opener"
 				@keydown="${this.#handleKeyDown}"
@@ -101,10 +103,12 @@ class ToolbarDropdown extends FocusMixin(DropdownOpenerMixin(SlottedIconMixin(To
 				${this.valueText ? html`<div aria-hidden="true" class="value-text">${this.valueText}</div>` : nothing}
 				<d2l-icon icon="tier1:chevron-down-small"></d2l-icon>
 			</button>
-			<d2l-tooltip class="${classMap(tooltipClasses)}" for="opener" for-type="label">
-				<span>${this.text}</span>
-				<d2l-offscreen>${this.valueText}</d2l-offscreen>
-			</d2l-tooltip>
+			${this._disabledByToolbar ? nothing : html`
+				<d2l-tooltip class="${classMap(tooltipClasses)}" for="opener" for-type="label">
+					<span>${this.text}</span>
+					<d2l-offscreen>${this.valueText}</d2l-offscreen>
+				</d2l-tooltip>
+			`}
 			<slot></slot>
 		`;
 	}

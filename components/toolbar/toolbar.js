@@ -18,7 +18,7 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 
 	static properties = {
 		/**
-		 * Disables interaction with the toolbar and removes it from the tab order
+		 * Disables interaction with the toolbar and toolbar items
 		 * @type {boolean}
 		 */
 		disabled: { type: Boolean, reflect: true },

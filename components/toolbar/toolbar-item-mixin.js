@@ -14,4 +14,8 @@ export const ToolbarItemMixin = superclass => class extends superclass {
 		return true;
 	}
 
+	get _itemClasses() {
+		return { 'item': true, 'item-interactive': !this._disabledByToolbar };
+	}
+
 };

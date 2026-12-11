@@ -1,5 +1,6 @@
 import '../tooltip/tooltip.js';
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import { FocusMixin } from '../../mixins/focus/focus-mixin.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
@@ -44,7 +45,8 @@ class ToolbarLink extends LocalizeCoreElement(SlottedIconMixin(FocusMixin(Toolba
 			<a
 				aria-description="${ifDefined(opensInNewWindow ? this.localize('components.link.open-in-new-window') : undefined)}"
 				aria-disabled="${ifDefined(disabled ? 'true' : undefined)}"
-				class="item"
+				aria-label="${this.text}"
+				class="${classMap(this._itemClasses)}"
 				@click="${this.#handleClick}"
 				href="${ifDefined(disabled ? undefined : this.href)}"
 				id="action-link"
@@ -55,7 +57,7 @@ class ToolbarLink extends LocalizeCoreElement(SlottedIconMixin(FocusMixin(Toolba
 				<span class="background"></span>
 				${this._renderIcon()}
 			</a>
-			<d2l-tooltip class="vdiff-target" for="action-link" for-type="label">${this.text}</d2l-tooltip>
+			${this._disabledByToolbar ? nothing : html`<d2l-tooltip class="vdiff-target" for="action-link" for-type="label">${this.text}</d2l-tooltip>`}
 		`;
 	}
 
