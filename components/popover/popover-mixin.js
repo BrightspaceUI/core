@@ -415,8 +415,6 @@ export const PopoverMixin = superclass => class extends superclass {
 		// don't let popover content horizontally overflow viewport
 		this._width = null;
 
-		await this.updateComplete;
-
 		const getSpaceRequired = (height, contentRect) => {
 			return {
 				height: height + 10,
@@ -424,33 +422,54 @@ export const PopoverMixin = superclass => class extends superclass {
 			};
 		};
 
+		const scrollHeight = document.documentElement.scrollHeight;
+		const openerRect = this._opener.getBoundingClientRect();
+		contentRect = contentRect ?? content.getBoundingClientRect();
+
+		const height = this._minHeight ?? Math.min(this._maxHeight ?? Number.MAX_VALUE, contentRect.height);
+		let spaceRequired = getSpaceRequired(height, contentRect);
+
+		// space in viewport
+		const prefersInline = this._preferredPosition.location === positionLocations.inlineStart || this._preferredPosition.location === positionLocations.inlineEnd;
+		const spaceAround = this.#constrainSpaceAround({
+			// allow for opener offset + outer margin
+			above: openerRect.top - (prefersInline ? 0 : this._offset) - this._margin,
+			// allow for opener offset + outer margin
+			below: window.innerHeight - openerRect.bottom - (prefersInline ? 0 : this._offset) - this._margin,
+			// allow for outer margin
+			left: openerRect.left - 20,
+			// allow for outer margin
+			right: document.documentElement.clientWidth - openerRect.right - 15
+		}, spaceRequired, openerRect);
+
+		// space in document
+		const spaceAroundScroll = this.#constrainSpaceAround({
+			above: openerRect.top + document.documentElement.scrollTop,
+			below: scrollHeight - openerRect.bottom - document.documentElement.scrollTop
+		}, spaceRequired, openerRect);
+
+		if (options.updateLocation) {
+			this._location = this.#getLocation(spaceAround, spaceAroundScroll, spaceRequired);
+		}
+
+		if (options.updateHeight) {
+
+			// calculate height available to the popover contents for overflow because that is the only area capable of scrolling
+			const availableHeight = (this._location === positionLocations.inlineStart || this._location === positionLocations.inlineEnd)
+				? (spaceAround.above + spaceAround.below + openerRect.height)
+				: (this._location === positionLocations.blockStart ? spaceAround.above : spaceAround.below);
+
+			if (!this._noAutoFit && availableHeight && availableHeight > 0) {
+				// only apply maximum if it's less than space available and the header/footer alone won't exceed it (content must be visible)
+				this._contentHeight = this._maxHeight !== null && availableHeight > this._maxHeight
+					? this._maxHeight - 2 : availableHeight;
+			}
+
+		}
+
+		await this.updateComplete;
+
 		const adjustPosition = async() => {
-
-			const scrollHeight = document.documentElement.scrollHeight;
-			const openerRect = this._opener.getBoundingClientRect();
-			contentRect = contentRect ?? content.getBoundingClientRect();
-
-			const height = this._minHeight ?? Math.min(this._maxHeight ?? Number.MAX_VALUE, contentRect.height);
-			let spaceRequired = getSpaceRequired(height, contentRect);
-
-			// space in viewport
-			const prefersInline = this._preferredPosition.location === positionLocations.inlineStart || this._preferredPosition.location === positionLocations.inlineEnd;
-			const spaceAround = this.#constrainSpaceAround({
-				// allow for opener offset + outer margin
-				above: openerRect.top - (prefersInline ? 0 : this._offset) - this._margin,
-				// allow for opener offset + outer margin
-				below: window.innerHeight - openerRect.bottom - (prefersInline ? 0 : this._offset) - this._margin,
-				// allow for outer margin
-				left: openerRect.left - 20,
-				// allow for outer margin
-				right: document.documentElement.clientWidth - openerRect.right - 15
-			}, spaceRequired, openerRect);
-
-			// space in document
-			const spaceAroundScroll = this.#constrainSpaceAround({
-				above: openerRect.top + document.documentElement.scrollTop,
-				below: scrollHeight - openerRect.bottom - document.documentElement.scrollTop
-			}, spaceRequired, openerRect);
 
 			if (prefersInline) {
 				const minWidth = this.minWidth || defaultMinWidth;
@@ -486,28 +505,6 @@ export const PopoverMixin = superclass => class extends superclass {
 
 			this._position = this.#getPosition(spaceAround, openerRect, contentRect);
 			if (!this._noPointer) this._pointerPosition = this.#getPointerPosition(openerRect);
-
-			if (options.updateHeight) {
-
-				// calculate height available to the popover contents for overflow because that is the only area capable of scrolling
-				const availableHeight = (this._location === positionLocations.inlineStart || this._location === positionLocations.inlineEnd)
-					? (spaceAround.above + spaceAround.below + openerRect.height)
-					: (this._location === positionLocations.blockStart ? spaceAround.above : spaceAround.below);
-
-				if (!this._noAutoFit && availableHeight && availableHeight > 0) {
-					// only apply maximum if it's less than space available and the header/footer alone won't exceed it (content must be visible)
-					this._contentHeight = this._maxHeight !== null && availableHeight > this._maxHeight
-						? this._maxHeight - 2 : availableHeight;
-
-					if (height === (this._maxHeight ?? 0) || content.clientHeight >= availableHeight) {
-						this._width = this._width + SCROLLBAR_WIDTH;
-					}
-
-					// ensure the content height has updated when the __toggleScrollStyles event handler runs
-					await this.updateComplete;
-				}
-
-			}
 
 			/** @ignore */
 			this.dispatchEvent(new CustomEvent('d2l-popover-position', { bubbles: true, composed: true }));
