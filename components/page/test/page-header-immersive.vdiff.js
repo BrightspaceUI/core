@@ -47,6 +47,19 @@ describe('d2l-page-header-immersive', () => {
 		});
 	});
 
+	describe('iterator', () => {
+		[
+			{ name: 'title', template: pageHeaderImmersiveFixtures.iteratorTitle },
+			{ name: 'title-rtl', template: pageHeaderImmersiveFixtures.iteratorTitle, rtl: true },
+			{ name: 'no-title', template: pageHeaderImmersiveFixtures.iteratorNoTitle }
+		].forEach(({ name, template, rtl = false }) => {
+			it(name, async() => {
+				const elem = await fixture(template, { rtl });
+				await expect(elem).to.be.golden();
+			});
+		});
+	});
+
 	describe('title', () => {
 		[
 			{ name: 'subtitle-only', template: pageHeaderImmersiveFixtures.subtitleOnly },
