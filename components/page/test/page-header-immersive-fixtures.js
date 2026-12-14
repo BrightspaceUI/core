@@ -22,17 +22,22 @@ export const pageHeaderImmersiveActionsDemo = html`
 		<d2l-button-icon icon="tier1:edit" text="Edit"></d2l-button-icon>
 		<d2l-button-icon icon="tier1:delete" text="Delete"></d2l-button-icon>
 	</d2l-overflow-group>
-	<d2l-button-iterator slot="actions"></d2l-button-iterator>
 `;
+
+const pageHeaderImmersiveIteratorDemo = html`<d2l-button-iterator slot="iterator"></d2l-button-iterator>`;
 
 export const pageHeaderImmersiveCustomTitleDemo = html`<h1 slot="title" style="align-items: center; display: flex; height: 100%; margin: 0;">Custom Title</h1>`;
 
 export const pageHeaderImmersiveFixtures = {
 	actionsTitle: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1" subtitle-text="Introduction to Economics">${pageHeaderImmersiveActionsDemo}</d2l-page-header-immersive>`),
 	actionsNoTitle: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveActionsDemo}</d2l-page-header-immersive>`),
+	actionsIteratorTitle: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1" subtitle-text="Introduction to Economics">${pageHeaderImmersiveActionsDemo}${pageHeaderImmersiveIteratorDemo}</d2l-page-header-immersive>`),
+	actionsIteratorNoTitle: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveActionsDemo}${pageHeaderImmersiveIteratorDemo}</d2l-page-header-immersive>`),
 	backCustomText: wrap(html`<d2l-page-header-immersive slot="header" back-custom-text="Back to Course"></d2l-page-header-immersive>`),
 	backHref: wrap(html`<d2l-page-header-immersive slot="header" back-href="/go/back"></d2l-page-header-immersive>`),
 	backOnly: wrap(html`<d2l-page-header-immersive slot="header"></d2l-page-header-immersive>`),
+	iteratorTitle: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1" subtitle-text="Introduction to Economics">${pageHeaderImmersiveIteratorDemo}</d2l-page-header-immersive>`),
+	iteratorNoTitle: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveIteratorDemo}</d2l-page-header-immersive>`),
 	subtitleOnly: wrap(html`<d2l-page-header-immersive slot="header" subtitle-text="Introduction to Economics"></d2l-page-header-immersive>`),
 	titleCustom: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveCustomTitleDemo}</d2l-page-header-immersive>`),
 	titleOnly: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1"></d2l-page-header-immersive>`),

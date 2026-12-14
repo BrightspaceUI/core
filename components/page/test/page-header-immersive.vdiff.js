@@ -5,9 +5,25 @@ describe('d2l-page-header-immersive', () => {
 
 	describe('actions', () => {
 		[
+			{ name: 'iterator-title', template: pageHeaderImmersiveFixtures.actionsIteratorTitle },
+			{ name: 'iterator-title-rtl', template: pageHeaderImmersiveFixtures.actionsIteratorTitle, rtl: true },
+			{ name: 'iterator-no-title', template: pageHeaderImmersiveFixtures.actionsIteratorNoTitle },
 			{ name: 'title', template: pageHeaderImmersiveFixtures.actionsTitle },
 			{ name: 'title-rtl', template: pageHeaderImmersiveFixtures.actionsTitle, rtl: true },
 			{ name: 'no-title', template: pageHeaderImmersiveFixtures.actionsNoTitle }
+		].forEach(({ name, template, rtl = false }) => {
+			it(name, async() => {
+				const elem = await fixture(template, { rtl });
+				await expect(elem).to.be.golden();
+			});
+		});
+	});
+
+	describe('iterator', () => {
+		[
+			{ name: 'title', template: pageHeaderImmersiveFixtures.iteratorTitle },
+			{ name: 'title-rtl', template: pageHeaderImmersiveFixtures.iteratorTitle, rtl: true },
+			{ name: 'no-title', template: pageHeaderImmersiveFixtures.iteratorNoTitle }
 		].forEach(({ name, template, rtl = false }) => {
 			it(name, async() => {
 				const elem = await fixture(template, { rtl });
@@ -70,7 +86,7 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'fullscreen' },
 		].forEach(({ name }) => {
 			it(name, async() => {
-				const elem = await fixture(pageHeaderImmersiveFixtures.actionsTitle, { viewport: { width: 1700 } });
+				const elem = await fixture(pageHeaderImmersiveFixtures.actionsIteratorTitle, { viewport: { width: 1700 } });
 				elem.setAttribute('width-type', name);
 				await expect(elem).to.be.golden();
 			});
