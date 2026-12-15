@@ -64,7 +64,6 @@ class Toolbar extends PropertyRequiredMixin(LitElement) {
 	render() {
 		return html`
 			<div
-				aria-disabled="${this.disabled ? 'true' : 'false'}"
 				aria-label="${this.label}"
 				class="container"
 				@keydown="${this.#handleKeyDown}"

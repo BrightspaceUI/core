@@ -73,8 +73,6 @@ describe('d2l-toolbar', () => {
 			const [before, after] = elem.querySelectorAll('input');
 			const toolbar = elem.querySelector('d2l-toolbar');
 			const button = toolbar.querySelector('d2l-toolbar-button');
-			const toolbarRole = toolbar.shadowRoot.querySelector('[role="toolbar"]');
-			expect(toolbarRole.getAttribute('aria-disabled')).to.equal('true');
 
 			await sendKeysElem(before, 'press', 'Tab');
 
