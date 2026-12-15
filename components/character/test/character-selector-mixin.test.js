@@ -1,10 +1,8 @@
 import { addRecentlyUsedChangeListener, addRecentlyUsedCharacter, getRecentlyUsedCharacters, notifyRecentlyUsedChangeListeners, removeRecentlyUsedChangeListener } from '../character-selector-mixin.js';
 import { clickElem, expect, fixture, focusElem, html, nextFrame, oneEvent, sendKeysElem } from '@brightspace-ui/testing';
-import { createTestSelector, getActiveFocusable, getCharElemByIndex, getCharGroupElem, setActiveFocusable } from './character-fixtures.js';
+import { createTestSelector, getActiveFocusable, getCharElemByIndex, getCharGroupElem, setActiveFocusable, storageKey } from './character-fixtures.js';
 
 describe('CharacterSelectorMixin', () => {
-
-	const storageKey = 'd2l-test-selector';
 
 	beforeEach(() => {
 		localStorage.removeItem(storageKey);

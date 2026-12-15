@@ -1,10 +1,10 @@
 import { clickElem, expect, fixture, focusElem } from '@brightspace-ui/testing';
-import { createTestSelector, getCharElem } from './character-fixtures.js';
+import { createTestSelector, getCharElem, storageKey } from './character-fixtures.js';
 
 describe('character-selector-mixin', () => {
 
 	beforeEach(() => {
-		localStorage.removeItem('d2l-test-selector');
+		localStorage.removeItem(storageKey);
 	});
 
 	[

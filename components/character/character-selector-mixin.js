@@ -21,7 +21,7 @@ export function removeRecentlyUsedChangeListener(key, listener) {
 	if (listeners.length === 0) delete recentlyUsedChangeListeners[key];
 }
 export function notifyRecentlyUsedChangeListeners(key) {
-	const listeners = recentlyUsedChangeListeners[key] ?? [];
+	const listeners = recentlyUsedChangeListeners[key];
 	if (!listeners) return;
 	listeners.forEach(listener => listener());
 }
