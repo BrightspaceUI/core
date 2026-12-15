@@ -46,10 +46,10 @@ export function createDropdownContent() {
 	`;
 }
 
-export function createToolbar({ noBorder = false, template = createToolbarItems() } = {}) {
+export function createToolbar({ disabled = false, noBorder = false, template = createToolbarItems() } = {}) {
 	return html`
 		<div style="width: 400px;">
-			<d2l-toolbar label="Fancy Toolbar" ?no-border="${noBorder}">
+			<d2l-toolbar ?disabled="${disabled}" label="Fancy Toolbar" ?no-border="${noBorder}">
 				${template}
 			</d2l-toolbar>
 		</div>
