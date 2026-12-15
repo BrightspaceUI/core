@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "انتباہ بند کریں",
-	"components.backdrop-loading.loadingAnnouncement": "لوڈ ہو رہا ہے۔",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "لوڈنگ مکمل ہو گئی۔",
 	"components.backdrop-stale-overlay.message": "یہ ڈیٹا پرانا ہے۔",
 	"components.breadcrumbs.breadcrumb": "بریڈ کرمب",

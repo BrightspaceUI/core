@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "경보 닫기",
-	"components.backdrop-loading.loadingAnnouncement": "로드 중.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "로드 완료.",
 	"components.backdrop-stale-overlay.message": "이 데이터는 최신 버전이 아닙니다.",
 	"components.breadcrumbs.breadcrumb": "이동 경로",

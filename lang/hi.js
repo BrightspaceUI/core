@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "अलर्ट बंद करें",
-	"components.backdrop-loading.loadingAnnouncement": "लोड हो रही है।",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "लोड करना पूरा हुआ।",
 	"components.backdrop-stale-overlay.message": "यह डेटा पुराना है।",
 	"components.breadcrumbs.breadcrumb": "ब्रेडक्रंब",

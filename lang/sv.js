@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Stängningsvarning",
-	"components.backdrop-loading.loadingAnnouncement": "Läser in.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Inläsning slutförd.",
 	"components.backdrop-stale-overlay.message": "Dessa data är för gamla.",
 	"components.breadcrumbs.breadcrumb": "Sökväg",

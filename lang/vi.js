@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Đóng Cảnh Báo",
-	"components.backdrop-loading.loadingAnnouncement": "Đang tải.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Quá trình tải hoàn tất.",
 	"components.backdrop-stale-overlay.message": "Dữ liệu này đã lỗi thời.",
 	"components.breadcrumbs.breadcrumb": "Đường dẫn",

@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "关闭提醒",
-	"components.backdrop-loading.loadingAnnouncement": "正在加载。",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "加载完成。",
 	"components.backdrop-stale-overlay.message": "此数据已过期。",
 	"components.breadcrumbs.breadcrumb": "痕迹导航",

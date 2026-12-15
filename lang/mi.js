@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Kati Matohi",
-	"components.backdrop-loading.loadingAnnouncement": "Kei te uta.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Kua Oti te Utaina.",
 	"components.backdrop-stale-overlay.message": "Kua tawhito tēnei raraunga.",
 	"components.breadcrumbs.breadcrumb": "Pānui",

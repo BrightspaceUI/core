@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Tanca l’alerta",
-	"components.backdrop-loading.loadingAnnouncement": "Carregant.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Càrrega completa.",
 	"components.backdrop-stale-overlay.message": "Aquestes dades estan desactualitzades.",
 	"components.breadcrumbs.breadcrumb": "Breadcrumb",

@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "إغلاق التنبيه",
-	"components.backdrop-loading.loadingAnnouncement": "جارٍ التحميل",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "اكتمل التحميل.",
 	"components.backdrop-stale-overlay.message": "هذه البيانات قديمة.",
 	"components.breadcrumbs.breadcrumb": "مسار التنقل",

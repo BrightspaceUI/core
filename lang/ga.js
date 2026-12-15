@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Dún an foláireamh",
-	"components.backdrop-loading.loadingAnnouncement": "Ag luchtú.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Luchtú Críochnaithe.",
 	"components.backdrop-stale-overlay.message": "Tá an t-eolas seo as dáta.",
 	"components.breadcrumbs.breadcrumb": "Rian Loirg",

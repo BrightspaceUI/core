@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Kapatma Uyarısı",
-	"components.backdrop-loading.loadingAnnouncement": "Yükleniyor.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Yükleme Tamamlandı.",
 	"components.backdrop-stale-overlay.message": "Bu veriler güncel değil.",
 	"components.breadcrumbs.breadcrumb": "İçerik Haritası",

@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Pani i ka makaʻala",
-	"components.backdrop-loading.loadingAnnouncement": "Ke hoʻouka nei.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Ua pau ka hoʻouka ʻana.",
 	"components.backdrop-stale-overlay.message": "Ua pau kēia ʻikepili i ka lā.",
 	"components.breadcrumbs.breadcrumb": "Palapalapala",

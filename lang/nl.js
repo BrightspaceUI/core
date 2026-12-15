@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Waarschuwing sluiten",
-	"components.backdrop-loading.loadingAnnouncement": "Laden.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Laden voltooid.",
 	"components.backdrop-stale-overlay.message": "Deze gegevens zijn verouderd.",
 	"components.breadcrumbs.breadcrumb": "Kruimelpad",

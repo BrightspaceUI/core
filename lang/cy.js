@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Cau Hysbysiad",
-	"components.backdrop-loading.loadingAnnouncement": "Wrthi’n llwytho.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Llwytho wedi Gorffen.",
 	"components.backdrop-stale-overlay.message": "Mae’r data hwn yn hen.",
 	"components.breadcrumbs.breadcrumb": "Briwsionyn Bara",

@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Fechar alerta",
-	"components.backdrop-loading.loadingAnnouncement": "Carregando.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Carregamento concluído.",
 	"components.backdrop-stale-overlay.message": "Estes dados estão desatualizados.",
 	"components.breadcrumbs.breadcrumb": "Auxiliar de navegação",

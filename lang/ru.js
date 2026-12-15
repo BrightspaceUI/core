@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "Закрыть предупреждение",
-	"components.backdrop-loading.loadingAnnouncement": "Загрузка.",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Загрузка завершена.",
 	"components.backdrop-stale-overlay.message": "Эти данные устарели.",
 	"components.breadcrumbs.breadcrumb": "Хлебная крошка",

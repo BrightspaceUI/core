@@ -1,6 +1,6 @@
 export default {
 	"components.alert.close": "ปิดการแจ้งเตือน",
-	"components.backdrop-loading.loadingAnnouncement": "กำลังโหลด",
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "การโหลดเสร็จสิ้น",
 	"components.backdrop-stale-overlay.message": "ข้อมูลนี้ล้าสมัยแล้ว",
 	"components.breadcrumbs.breadcrumb": "แถบนำทาง",
