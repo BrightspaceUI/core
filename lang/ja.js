@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "アラートを閉じる",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "読み込みが完了しました。",
 	"components.backdrop-stale-overlay.message": "このデータは最新ではありません。",
 	"components.breadcrumbs.breadcrumb": "階層",
@@ -251,6 +250,7 @@ export default {
 			=0 {表示切り替えに 0 項目}
 			other {表示切り替えに {count} 項目}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "セカンダリパネルディバイダ",
 	"templates.primary-secondary.secondary-panel": "セカンダリパネル"
 };

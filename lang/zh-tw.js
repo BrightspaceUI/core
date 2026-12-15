@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "關閉警示",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "載入完成。",
 	"components.backdrop-stale-overlay.message": "此資料已過期。",
 	"components.breadcrumbs.breadcrumb": "導覽路徑",
@@ -252,6 +251,7 @@ export default {
 			=0 {檢視有 0 個項目的切換器}
 			other {檢視有 {count} 個項目的切換器}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "次要面板分隔線",
 	"templates.primary-secondary.secondary-panel": "次要面板"
 };

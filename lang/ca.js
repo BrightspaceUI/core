@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Tanca l’alerta",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Càrrega completa.",
 	"components.backdrop-stale-overlay.message": "Aquestes dades estan desactualitzades.",
 	"components.breadcrumbs.breadcrumb": "Breadcrumb",
@@ -262,6 +261,7 @@ export default {
 			one {Selector de vista amb {count} element}
 			other {Selector de vista amb {count} elements}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Separador de panell secundari",
 	"templates.primary-secondary.secondary-panel": "Panell secundari"
 };

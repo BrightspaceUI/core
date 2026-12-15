@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Stängningsvarning",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Inläsning slutförd.",
 	"components.backdrop-stale-overlay.message": "Dessa data är för gamla.",
 	"components.breadcrumbs.breadcrumb": "Sökväg",
@@ -262,6 +261,7 @@ export default {
 			one {Visa växlare med {count} objekt}
 			other {Visa växlare med {count} objekt}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Avgränsare för sekundär panel",
 	"templates.primary-secondary.secondary-panel": "Sekundär panel"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Cerrar alerta",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Carga completa.",
 	"components.backdrop-stale-overlay.message": "Estos datos no están actualizados.",
 	"components.breadcrumbs.breadcrumb": "Ruta de navegación",
@@ -262,6 +261,7 @@ export default {
 			one {Cambio de vista con {count} elemento}
 			other {Cambio de vista con {count} elementos}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Divisor de panel secundario",
 	"templates.primary-secondary.secondary-panel": "Panel secundario"
 };

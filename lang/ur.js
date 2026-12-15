@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "انتباہ بند کریں",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "لوڈنگ مکمل ہو گئی۔",
 	"components.backdrop-stale-overlay.message": "یہ ڈیٹا پرانا ہے۔",
 	"components.breadcrumbs.breadcrumb": "بریڈ کرمب",
@@ -262,6 +261,7 @@ export default {
 			one {{count} آئٹم کے ساتھ ویو سوئچر}
 			other {{count} آئٹمز کے ساتھ ویو سوئچر}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "ثانوی پینل ڈیوائیڈر",
 	"templates.primary-secondary.secondary-panel": "ثانوی پینل"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Pani i ka makaʻala",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Ua pau ka hoʻouka ʻana.",
 	"components.backdrop-stale-overlay.message": "Ua pau kēia ʻikepili i ka lā.",
 	"components.breadcrumbs.breadcrumb": "Palapalapala",
@@ -261,6 +260,7 @@ export default {
 			one {Nānā i ka mea hoʻololi me {count} nā mea}
 			other {Nānā i ka mea hoʻololi me {count} nā mea}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Mea hoʻokaʻawale papa lua",
 	"templates.primary-secondary.secondary-panel": "Pane lua"
 };

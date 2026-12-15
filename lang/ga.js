@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Dún an foláireamh",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Luchtú Críochnaithe.",
 	"components.backdrop-stale-overlay.message": "Tá an t-eolas seo as dáta.",
 	"components.breadcrumbs.breadcrumb": "Rian Loirg",
@@ -294,6 +293,7 @@ export default {
 			many {Malartóir Amhairc ina bhfuil {count} míreanna}
 			other {Malartóir Amhairc ina bhfuil {count} míreanna}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Deighilteoir an Phainéil Thánaistigh",
 	"templates.primary-secondary.secondary-panel": "Painéal tánaisteach"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Luk besked",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Indlæsning fuldført.",
 	"components.backdrop-stale-overlay.message": "Disse data er forældede.",
 	"components.breadcrumbs.breadcrumb": "Brødkrumme",
@@ -262,6 +261,7 @@ export default {
 			one {Vis skift med {count} element}
 			other {Vis skift med {count} elementer}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Sekundær panelskillelinje",
 	"templates.primary-secondary.secondary-panel": "Sekundært panel"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Kati Matohi",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Kua Oti te Utaina.",
 	"components.backdrop-stale-overlay.message": "Kua tawhito tēnei raraunga.",
 	"components.breadcrumbs.breadcrumb": "Pānui",
@@ -262,6 +261,7 @@ export default {
 			one {Tirohanga Whakawhiti me {count} taonga}
 			other {Tirohanga Whakawhiti me {count} taonga}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Kaiwehe paepae tuarua",
 	"templates.primary-secondary.secondary-panel": "Pae tuarua"
 };

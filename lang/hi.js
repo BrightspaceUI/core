@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "अलर्ट बंद करें",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "लोड करना पूरा हुआ।",
 	"components.backdrop-stale-overlay.message": "यह डेटा पुराना है।",
 	"components.breadcrumbs.breadcrumb": "ब्रेडक्रंब",
@@ -262,6 +261,7 @@ export default {
 			one {{count} आइटम के साथ स्विचर को देखें}
 			other {{count} आइटम के साथ स्विचर को देखें}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "सेकेंडरी पैनल डिवाइडर",
 	"templates.primary-secondary.secondary-panel": "सेकेंडरी पैनल"
 };

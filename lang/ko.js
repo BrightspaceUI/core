@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "경보 닫기",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "로드 완료.",
 	"components.backdrop-stale-overlay.message": "이 데이터는 최신 버전이 아닙니다.",
 	"components.breadcrumbs.breadcrumb": "이동 경로",
@@ -251,6 +250,7 @@ export default {
 			=0 {0개의 항목이 있는 보기 전환기}
 			other {{count}개의 항목이 있는 보기 전환기}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "보조 패널 디바이더",
 	"templates.primary-secondary.secondary-panel": "보조 패널"
 };

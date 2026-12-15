@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Waarschuwing sluiten",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Laden voltooid.",
 	"components.backdrop-stale-overlay.message": "Deze gegevens zijn verouderd.",
 	"components.breadcrumbs.breadcrumb": "Kruimelpad",
@@ -262,6 +261,7 @@ export default {
 			one {Weergaveschakelaar met {count} item}
 			other {Weergaveschakelaar met {count} items}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Scheidingslijn secundair venster",
 	"templates.primary-secondary.secondary-panel": "Secundair venster"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Zamknij alert",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Wczytywanie zakończone.",
 	"components.backdrop-stale-overlay.message": "Te dane są nieaktualne.",
 	"components.breadcrumbs.breadcrumb": "Menu okruszkowe",
@@ -283,6 +282,7 @@ export default {
 			many {Przełącznik widoków, który zawiera {count} elementów}
 			other {Przełącznik widoków, który zawiera {count} elementów}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Separator panelu dodatkowego",
 	"templates.primary-secondary.secondary-panel": "Panel dodatkowy"
 };

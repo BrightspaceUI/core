@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Đóng Cảnh Báo",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Quá trình tải hoàn tất.",
 	"components.backdrop-stale-overlay.message": "Dữ liệu này đã lỗi thời.",
 	"components.breadcrumbs.breadcrumb": "Đường dẫn",
@@ -247,6 +246,7 @@ export default {
 		`{count, plural,
 			other {Xem Trình chuyển đổi với {count} mục}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Bộ phân cách bảng phụ",
 	"templates.primary-secondary.secondary-panel": "Bảng phụ"
 };

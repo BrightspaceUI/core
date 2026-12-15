@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Kapatma Uyarısı",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Yükleme Tamamlandı.",
 	"components.backdrop-stale-overlay.message": "Bu veriler güncel değil.",
 	"components.breadcrumbs.breadcrumb": "İçerik Haritası",
@@ -262,6 +261,7 @@ export default {
 			one {{count} öğeli Değiştiriciyi görüntüle}
 			other {{count} öğeli Değiştiriciyi görüntüle}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "İkincil panel ayırıcı",
 	"templates.primary-secondary.secondary-panel": "İkincil panel"
 };

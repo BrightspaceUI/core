@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Fechar alerta",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Carregamento concluído.",
 	"components.backdrop-stale-overlay.message": "Estes dados estão desatualizados.",
 	"components.breadcrumbs.breadcrumb": "Auxiliar de navegação",
@@ -262,6 +261,7 @@ export default {
 			one {Alternador de visualização com {count} item}
 			other {Alternador de visualização com {count} itens}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Divisor do painel secundário",
 	"templates.primary-secondary.secondary-panel": "Painel secundário"
 };

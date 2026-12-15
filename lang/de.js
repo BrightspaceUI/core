@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Benachrichtigung schließen",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Ladevorgang abgeschlossen.",
 	"components.backdrop-stale-overlay.message": "Diese Daten sind veraltet.",
 	"components.breadcrumbs.breadcrumb": "Brotkrümelnavigation",
@@ -262,6 +261,7 @@ export default {
 			one {Ansichtswechsel mit {count} Element}
 			other {Ansichtswechsel mit {count} Elementen}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Sekundäre Bereichstrennung",
 	"templates.primary-secondary.secondary-panel": "Sekundärer Bereich"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "إغلاق التنبيه",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "اكتمل التحميل.",
 	"components.backdrop-stale-overlay.message": "هذه البيانات قديمة.",
 	"components.breadcrumbs.breadcrumb": "مسار التنقل",
@@ -269,6 +268,7 @@ export default {
 			many {مبدّل العرض يتضمن {count} عنصر}
 			other {مبدّل العرض يتضمن {count} عنصر}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "فاصل اللوحة الثانوية",
 	"templates.primary-secondary.secondary-panel": "اللوحة الثانوية"
 };

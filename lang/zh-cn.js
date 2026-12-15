@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "关闭提醒",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "加载完成。",
 	"components.backdrop-stale-overlay.message": "此数据已过期。",
 	"components.breadcrumbs.breadcrumb": "痕迹导航",
@@ -251,6 +250,7 @@ export default {
 			=0 {包含 0 个项目的视图切换开关}
 			other {包含 {count} 个项目的视图切换开关}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "辅助面板分隔条",
 	"templates.primary-secondary.secondary-panel": "辅助面板"
 };

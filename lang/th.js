@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "ปิดการแจ้งเตือน",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "การโหลดเสร็จสิ้น",
 	"components.backdrop-stale-overlay.message": "ข้อมูลนี้ล้าสมัยแล้ว",
 	"components.breadcrumbs.breadcrumb": "แถบนำทาง",
@@ -252,6 +251,7 @@ export default {
 			=0 {ดู Switcher ที่มี 0 รายการ}
 			other {ดู Switcher ที่มี {count} รายการ}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "ตัวแบ่งบานหน้าต่างรอง",
 	"templates.primary-secondary.secondary-panel": "บานหน้าต่างรอง"
 };

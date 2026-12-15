@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Fermer l’alerte",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Chargement terminé.",
 	"components.backdrop-stale-overlay.message": "Ces données ne sont plus à jour.",
 	"components.breadcrumbs.breadcrumb": "Chemin de navigation",
@@ -261,6 +260,7 @@ export default {
 			one {Sélecteur de vue comportant {count} élément}
 			other {Sélecteur de vue comportant {count} éléments}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Séparateur de panneau secondaire",
 	"templates.primary-secondary.secondary-panel": "Panneau secondaire"
 };

@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Закрыть предупреждение",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Загрузка завершена.",
 	"components.backdrop-stale-overlay.message": "Эти данные устарели.",
 	"components.breadcrumbs.breadcrumb": "Хлебная крошка",
@@ -285,6 +284,7 @@ export default {
 			many {Смотреть переключатель с {count} элементами}
 			other {Смотреть переключатель с {count} элемента}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Вторичный разделитель панели",
 	"templates.primary-secondary.secondary-panel": "Вторичная группа"
 };

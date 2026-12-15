@@ -1,6 +1,5 @@
 export default {
 	"components.alert.close": "Cau Hysbysiad",
-	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"components.backdrop-loading.loadingCompleteAnnouncement": "Llwytho wedi Gorffen.",
 	"components.backdrop-stale-overlay.message": "Mae’r data hwn yn hen.",
 	"components.breadcrumbs.breadcrumb": "Briwsionyn Bara",
@@ -262,6 +261,7 @@ export default {
 			one {Newidydd Gwedd gyda {count} eitem}
 			other {Newidydd Gwedd gyda {count} eitem}
 		}`,
+	"components:backdrop-loading:loadingAnnouncement": "Loading.",
 	"templates.primary-secondary.divider": "Rhannwr panel eilaidd",
 	"templates.primary-secondary.secondary-panel": "Panel eilaidd"
 };
