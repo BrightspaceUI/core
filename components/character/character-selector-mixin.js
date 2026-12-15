@@ -3,12 +3,14 @@ import { getFocusRingStyles } from '../../helpers/focus.js';
 import { labelStyles } from '../typography/styles.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
 
+const maxRecentlyUsed = 27;
 const recentlyUsedChangeListeners = {};
 
-function addRecentlyUsedChangeListener(key, listener) {
+// note: these methods are exported for testing only
+export function addRecentlyUsedChangeListener(key, listener) {
 	(recentlyUsedChangeListeners[key] ??= []).push(listener);
 }
-function removeRecentlyUsedChangeListener(key, listener) {
+export function removeRecentlyUsedChangeListener(key, listener) {
 	const listeners = recentlyUsedChangeListeners[key];
 	if (!listeners) return;
 
@@ -18,14 +20,13 @@ function removeRecentlyUsedChangeListener(key, listener) {
 	listeners.splice(index, 1);
 	if (listeners.length === 0) delete recentlyUsedChangeListeners[key];
 }
-
-function notifyRecentlyUsedChangeListeners(key) {
+export function notifyRecentlyUsedChangeListeners(key) {
 	const listeners = recentlyUsedChangeListeners[key] ?? [];
 	if (!listeners) return;
 	listeners.forEach(listener => listener());
 }
 
-function getRecentlyUsedCharacters(key) {
+export function getRecentlyUsedCharacters(key) {
 	try {
 		const chars = JSON.parse(localStorage.getItem(key));
 		return chars || [];
@@ -34,7 +35,7 @@ function getRecentlyUsedCharacters(key) {
 		return [];
 	}
 }
-function addRecentlyUsedCharacter(key, char) {
+export function addRecentlyUsedCharacter(key, char) {
 	const chars = getRecentlyUsedCharacters(key);
 
 	// remove if existing char so we effectively move it to the beginning
@@ -44,7 +45,7 @@ function addRecentlyUsedCharacter(key, char) {
 	chars.unshift(char); // insert at the beginning
 
 	try {
-		localStorage.setItem(key, JSON.stringify(chars.slice(0, 28)));
+		localStorage.setItem(key, JSON.stringify(chars.slice(0, maxRecentlyUsed)));
 		notifyRecentlyUsedChangeListeners(key);
 	} catch {
 		// do nothing if storage quota exceeded or using private browsing mode of an old Safari version

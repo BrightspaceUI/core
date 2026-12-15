@@ -9,7 +9,7 @@ import { CharacterSelectorMixin } from '../character-selector-mixin.js';
 import { defineCE } from '@brightspace-ui/testing';
 
 const testChars = {
-	'smileysAndEmotion': {
+	'smileysEmotion': {
 		'😀': { desc: 'grinning face' },
 		'😃': { desc: 'grinning face with big eyes' },
 		'😄': { desc: 'grinning face with smiling eyes' },
@@ -42,7 +42,7 @@ const testChars = {
 		'🤗': { desc: 'smiling face with open hands' },
 		'🤭': { desc: 'face with hand over mouth' }
 	},
-	'peopleAndBody': {
+	'peopleBody': {
 		'👋': { desc: 'waving hand', skinTone: 1 },
 		'🤚': { desc: 'raised back of hand', skinTone: 1 },
 		'🖐️': { desc: 'hand with fingers splayed', skinTone: 1 },
