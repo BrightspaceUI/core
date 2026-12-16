@@ -4,24 +4,26 @@ import { labelStyles } from '../typography/styles.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
 
 const maxRecentlyUsed = 27;
-const recentlyUsedChangeListeners = {};
+const recentlyUsedChangeListeners = new Map();
 
 // note: these methods are exported for testing only
 export function addRecentlyUsedChangeListener(key, listener) {
-	(recentlyUsedChangeListeners[key] ??= []).push(listener);
+	const listeners = recentlyUsedChangeListeners.get(key) ?? [];
+	listeners.push(listener);
+	recentlyUsedChangeListeners.set(key, listeners);
 }
 export function removeRecentlyUsedChangeListener(key, listener) {
-	const listeners = recentlyUsedChangeListeners[key];
+	const listeners = recentlyUsedChangeListeners.get(key);
 	if (!listeners) return;
 
 	const index = listeners.indexOf(listener);
 	if (index === -1) return;
 
 	listeners.splice(index, 1);
-	if (listeners.length === 0) delete recentlyUsedChangeListeners[key];
+	if (listeners.length === 0) recentlyUsedChangeListeners.delete(key);
 }
 export function notifyRecentlyUsedChangeListeners(key) {
-	const listeners = recentlyUsedChangeListeners[key];
+	const listeners = recentlyUsedChangeListeners.get(key);
 	if (!listeners) return;
 	listeners.forEach(listener => listener());
 }
