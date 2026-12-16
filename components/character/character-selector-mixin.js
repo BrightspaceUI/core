@@ -39,7 +39,7 @@ export function addRecentlyUsedCharacter(key, char) {
 	const chars = getRecentlyUsedCharacters(key);
 
 	// remove if existing char so we effectively move it to the beginning
-	const existingIndex = chars.findIndex(tempChar => tempChar === char);
+	const existingIndex = chars.indexOf(char);
 	if (existingIndex > -1) chars.splice(existingIndex, 1);
 
 	chars.unshift(char); // insert at the beginning
