@@ -13,7 +13,7 @@ import { styleMap } from 'lit/directives/style-map.js';
 import { tryGetIfrauBackdropService } from '../../helpers/ifrauBackdropService.js';
 import { waitForElem } from '../../helpers/internal/waitForElem.js';
 
-export const useNewPopoverPositioning = getFlag('GAUD-10698-use-new-popover-positioning');
+export const useNewPopoverPositioning = getFlag('GAUD-10698-use-new-popover-positioning', true);
 export const asyncStates = Object.freeze({
 	unloaded: 'unloaded',
 	loading: 'loading',
@@ -443,8 +443,10 @@ export const PopoverMixin = superclass => class extends superclass {
 
 			if (options.updateHeight) {
 				// force re-render to measure height
-				this._contentHeight = this._contentHeight + 1;
-				await this.updateComplete;
+				if (this._contentHeight) {
+					this._contentHeight = this._contentHeight + 1;
+					await this.updateComplete;
+				}
 
 				// calculate height available to the popover contents for overflow because that is the only area capable of scrolling
 				const availableHeight = (this._location === positionLocations.inlineStart || this._location === positionLocations.inlineEnd)

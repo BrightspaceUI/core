@@ -82,7 +82,7 @@ class DropdownMenu extends ThemeMixin(DropdownPopoverMixin(LitElement)) {
 	}
 
 	#initialResize = true;
-	#initializingHeight;
+	#initializingHeight; // Can be removed once GAUD-10698-use-new-popover-positioning is removed
 	#initiallyOpenedSuppressFocus;
 	#maxHeightNonTray;
 
