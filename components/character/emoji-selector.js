@@ -1,14 +1,58 @@
 import { CharacterSelectorMixin } from './character-selector-mixin.js';
 import { LitElement } from 'lit';
 
-let allEmojiDataPromise;
-async function getAllEmojiData({ withKeywords = false } = {}) {
-	if (!allEmojiDataPromise) {
-		allEmojiDataPromise = import('@brightspace-ui/intl/lib/emoji-data/current.js');
+let allKeywordsPromise;
+async function getAllData({ withKeywords = false } = {}) {
+	const allData = (await import('@brightspace-ui/intl/lib/emoji-data/current.js')).emojiData;
+
+	if (withKeywords && ! allKeywordsPromise) {
+		allKeywordsPromise = allData.setKeywords();
+		await allKeywordsPromise;
 	}
-	const allEmojiData = (await allEmojiDataPromise).emojiData;
-	if (withKeywords) await allEmojiData.setKeywords();
-	return [...allEmojiData];
+	return [...allData];
+}
+
+function toCamelCase(value) {
+	return value.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase());
+}
+
+let keywordsPromise;
+let dataPromise;
+
+document.addEventListener('document-emoji-data-change', () => {
+	// invalidate the cache when emoji data changes after the initial load (ex. locale change)
+	dataPromise = null;
+	keywordsPromise = null;
+});
+
+function getData({ withKeywords = false } = {}) {
+
+	if (!dataPromise || (withKeywords && !keywordsPromise)) {
+		const promise = getAllData({ withKeywords }).then(allData => {
+
+			// this check catches invalidation before processing
+			if (promise !== dataPromise) return getData({ withKeywords });
+
+			const data = [];
+
+			allData.forEach(allDataGroup => {
+				// exclude the component group (skin tone and hair style code points)
+				if (allDataGroup.id === 'component') return;
+
+				const group = { key: toCamelCase(allDataGroup.id), chars: {} };
+				allDataGroup.subgroups.forEach(subgroup => {
+					Object.entries(subgroup.items).forEach(([key, char]) => group.chars[key] = char);
+				});
+				data.push(group);
+			});
+
+			return data;
+		});
+		dataPromise = promise;
+		if (withKeywords) keywordsPromise = promise;
+	}
+
+	return dataPromise;
 }
 
 /**
@@ -19,7 +63,7 @@ class EmojiSelector extends CharacterSelectorMixin(LitElement) {
 
 	constructor() {
 		super();
-		this.#getCharacterSelectorData().then(chars => this._chars = chars);
+		this.#updateChars();
 	}
 
 	static get characterSelectorClickEventName() {
@@ -33,41 +77,32 @@ class EmojiSelector extends CharacterSelectorMixin(LitElement) {
 	connectedCallback() {
 		super.connectedCallback();
 		document.addEventListener('document-emoji-data-change', this.#handleEmojiDataChange);
+
+		// only refresh if previously disconnected (possibly missed event)
+		if (this.#wasDisconnected) {
+			this.#wasDisconnected = false;
+			this.#updateChars();
+		}
 	}
 
 	disconnectedCallback() {
 		super.disconnectedCallback();
 		document.removeEventListener('document-emoji-data-change', this.#handleEmojiDataChange);
+		this.#wasDisconnected = true;
 	}
+
+	#wasDisconnected = false;
 
 	#handleEmojiDataChange = async() => {
+		// only refresh if we've already initialized
 		if (!this._chars) return;
-		this._chars = await this.#getCharacterSelectorData();
+
+		this.#updateChars();
 	};
 
-	async #getCharacterSelectorData() {
-		const allData = await getAllEmojiData();
-		const selectorData = [];
-
-		allData.forEach(group => {
-
-			// exclude the component group (skin tone and hair style code points)
-			if (group.id === 'component') return;
-
-			const selectorGroup = { key: this.#toCamelCase(group.id), chars: {} };
-			group.subgroups.forEach(subgroup => {
-				Object.entries(subgroup.items).forEach(([key, char]) => selectorGroup.chars[key] = char);
-			});
-
-			selectorData.push(selectorGroup);
-		});
-
-		return selectorData;
-	}
-
-	#toCamelCase(value) {
-		return value.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase());
-	}
+	#updateChars = async() => {
+		this._chars = await getData();
+	};
 
 }
 
