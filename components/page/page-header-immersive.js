@@ -3,6 +3,7 @@ import '../colors/colors.js';
 import '../icons/icon.js';
 import './page-header-custom.js';
 import { bodyCompactStyles, heading3Styles, labelStyles } from '../typography/styles.js';
+import { BREAKPOINT_3, BREAKPOINT_5 } from './page-breakpoints.js';
 import { createRef, ref } from 'lit/directives/ref.js';
 import { css, html, LitElement } from 'lit';
 import { highlightBorderStyles, highlightLinkStyles } from './page-header-styles.js';
@@ -89,7 +90,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		.back-text-short {
 			display: none;
 		}
-		@media (max-width: 615px) {
+		@media (max-width: ${BREAKPOINT_3}px) {
 			.back-text-long {
 				display: none;
 			}
@@ -97,7 +98,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 				display: inline;
 			}
 		}
-		@media (max-width: 360px) {
+		@media (max-width: ${BREAKPOINT_5}px) {
 			.back-text-short {
 				display: none;
 			}
