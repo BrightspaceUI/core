@@ -15,7 +15,7 @@ describe('d2l-emoji-selector', () => {
 
 		it('dispatches the d2l-emoji-selector-click event when character is clicked', async() => {
 			const elem = await fixture(createEmojiSelector());
-			const charToClick = getCharElemByIndex(elem, 'smileysAndEmotion', 0);
+			const charToClick = getCharElemByIndex(elem, 'smileysEmotion', 0);
 			clickElem(charToClick);
 			const e = await oneEvent(elem, 'd2l-emoji-selector-click');
 			expect(e.detail.char).to.equal(charToClick.dataset.key);

@@ -18,7 +18,7 @@ describe('d2l-dropdown-emoji', () => {
 			const emojiDropdownElem = elem.querySelector(':last-child');
 			const emojiSelectorElem = getDropdownSelector(emojiDropdownElem);
 
-			const emojiToClick = getCharElemByIndex(emojiSelectorElem, 'smileysAndEmotion', 0);
+			const emojiToClick = getCharElemByIndex(emojiSelectorElem, 'smileysEmotion', 0);
 			clickElem(emojiToClick);
 
 			const events = await Promise.all([

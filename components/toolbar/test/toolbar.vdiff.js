@@ -45,6 +45,7 @@ describe('d2l-toolbar', () => {
 
 	[
 		{ name: 'normal', allColorModes: true, template: createToolbar() },
+		{ name: 'disabled', allColorModes: true, template: createToolbar({ disabled: true }) },
 		{ name: 'wrapping', template: createToolbar({ template: createToolbarItems({ count: 16 }) }) },
 		{ name: 'no-border', template: createToolbar({ noBorder: true }) },
 		{ name: 'rtl', rtl: true, template: createToolbar() },

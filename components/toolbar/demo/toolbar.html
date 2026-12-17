@@ -123,6 +123,26 @@
 				</template>
 			</d2l-demo-snippet>
 
+			<h2>Toolbar (disabled)</h2>
+
+			<d2l-demo-snippet>
+				<template>
+					<d2l-toolbar disabled label="Disabled Editor Toolbar">
+						<d2l-toolbar-button text="Undo" icon="tier1:undo"></d2l-toolbar-button>
+						<d2l-toolbar-dropdown text="Format" value-text="Heading 2">
+							<d2l-dropdown-menu align="start" no-pointer vertical-offset="-1">
+								<d2l-menu label="Format Options">
+									<d2l-toolbar-menu-item text="Heading 2"><h2 slot="text" role="none">Heading 2</h2></d2l-toolbar-menu-item>
+								</d2l-menu>
+							</d2l-dropdown-menu>
+						</d2l-toolbar-dropdown>
+						<d2l-toolbar-separator></d2l-toolbar-separator>
+						<d2l-toolbar-toggle text="Fullscreen" icon="tier1:fullscreen"></d2l-toolbar-toggle>
+						<d2l-toolbar-link text="Visit D2L" href="https://www.d2l.com" icon="tier1:new-window" target="_blank"></d2l-toolbar-link>
+					</d2l-toolbar>
+				</template>
+			</d2l-demo-snippet>
+
 			<h2>Toolbar (no border)</h2>
 
 			<d2l-demo-snippet>

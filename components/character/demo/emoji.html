@@ -64,11 +64,15 @@
 
 			<d2l-demo-snippet>
 				<template>
+					<d2l-button-subtle text="Reset Recently Used" style="margin-block-end: 1rem;"></d2l-button-subtle>
 					<d2l-emoji-selector></d2l-emoji-selector>
 					<script>
 						(demo => {
 							demo.querySelector('d2l-emoji-selector').addEventListener('d2l-emoji-selector-click', e => {
 								console.log('Emoji clicked', e.detail.char);
+							});
+							demo.querySelector('d2l-button-subtle').addEventListener('click', () => {
+								demo.querySelector('d2l-emoji-selector').characterSelectorResetRecentlyUsedCharacters();
 							});
 						})(document.currentScript.parentNode);
 					</script>

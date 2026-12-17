@@ -12,6 +12,10 @@ class EmojiSelector extends CharacterSelectorMixin(LitElement) {
 		return 'd2l-emoji-selector-click';
 	}
 
+	static get characterSelectorStorageKey() {
+		return 'd2l-emoji-selector';
+	}
+
 	render() {
 		return this._characterSelectorRender(emojis);
 	}
