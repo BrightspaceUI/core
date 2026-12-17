@@ -1,4 +1,5 @@
 import '../button/floating-buttons.js';
+import { BREAKPOINT_1, BREAKPOINT_2 } from './page-breakpoints.js';
 import { css, html, LitElement, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { DIVIDER_WIDTH } from './page-divider-internal.js';
@@ -21,8 +22,8 @@ export const supportingDefaultWidth = contentWidth => Math.floor(contentWidth / 
 export const supportingOverlayDefaultWidth = contentWidth => Math.min(400, Math.floor(0.9 * (contentWidth - DIVIDER_WIDTH - DIVIDER_GUTTER_WIDTH)));
 export const supportingMobileDefaultHeight = fullHeight => Math.floor(fullHeight / 2);
 
-const OVERLAY_MODE_BREAKPOINT = 929;
-const MOBILE_MODE_BREAKPOINT = 767;
+const OVERLAY_MODE_BREAKPOINT = BREAKPOINT_1;
+const MOBILE_MODE_BREAKPOINT = BREAKPOINT_2;
 
 const overlayModeQuery = window.matchMedia(`(max-width: ${OVERLAY_MODE_BREAKPOINT}px)`);
 const mobileModeQuery = window.matchMedia(`(max-width: ${MOBILE_MODE_BREAKPOINT}px)`);
