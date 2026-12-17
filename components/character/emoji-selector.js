@@ -30,6 +30,21 @@ class EmojiSelector extends CharacterSelectorMixin(LitElement) {
 		return 'd2l-emoji-selector';
 	}
 
+	connectedCallback() {
+		super.connectedCallback();
+		document.addEventListener('document-emoji-data-change', this.#handleEmojiDataChange);
+	}
+
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		document.removeEventListener('document-emoji-data-change', this.#handleEmojiDataChange);
+	}
+
+	#handleEmojiDataChange = async() => {
+		if (!this._chars) return;
+		this._chars = await this.#getCharacterSelectorData();
+	};
+
 	async #getCharacterSelectorData() {
 		const allData = await getAllEmojiData();
 		const selectorData = [];
