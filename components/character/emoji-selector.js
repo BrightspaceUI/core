@@ -104,6 +104,10 @@ class EmojiSelector extends CharacterSelectorMixin(LitElement) {
 		this._chars = await getData();
 	};
 
+	async _loadKeywords() {
+		this._chars = await getData({ withKeywords: true });
+	}
+
 }
 
 customElements.define('d2l-emoji-selector', EmojiSelector);

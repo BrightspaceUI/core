@@ -87,6 +87,22 @@ describe('d2l-emoji-selector', () => {
 			await waitUntil(() => elem._chars !== original, 'Data was not refreshed');
 		});
 
+		it('loads keywords when requested', async() => {
+			const elem1 = await fixture(createEmojiSelector());
+			const elem2 = await fixture(createEmojiSelector());
+			await waitUntil(() => elem1._chars && elem2._chars, 'Data was not loaded');
+
+			await elem1._loadKeywords();
+			await elem1.updateComplete;
+			await elem2.updateComplete;
+
+			const grinningFace = elem1._chars[0].chars['😀'];
+			expect(grinningFace.keywords).to.be.an('array');
+			expect(grinningFace.keywords).to.not.be.empty;
+
+			expect(elem1._chars).to.equal(elem2._chars);
+		});
+
 	});
 
 });
