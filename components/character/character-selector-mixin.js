@@ -231,7 +231,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 						@click="${this.#handleCharacterClick}"
 						data-key="${char}"
 						tabindex="${activeFocusable === char || (!activeFocusable && index === 0) ? 0 : -1}"
-						title="${props.desc}"
+						title="${props.name}"
 						type="button">
 						${char}
 					</button>`;
