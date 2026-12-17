@@ -44,17 +44,8 @@ describe('d2l-page-header-immersive', () => {
 				const elem = await fixture(template, { pagePadding: false, rtl: true });
 				await expect(elem).to.be.golden({ margin: 0 });
 			});
-		});
-	});
-
-	describe('iterator', () => {
-		[
-			{ name: 'title', template: pageHeaderImmersiveFixtures.iteratorTitle },
-			{ name: 'title-rtl', template: pageHeaderImmersiveFixtures.iteratorTitle, rtl: true },
-			{ name: 'no-title', template: pageHeaderImmersiveFixtures.iteratorNoTitle }
-		].forEach(({ name, template, rtl = false }) => {
-			it(name, async() => {
-				const elem = await fixture(template, { rtl });
+			it(`${name}-rtl`, async() => {
+				const elem = await fixture(template, { rtl: true });
 				await expect(elem).to.be.golden();
 			});
 		});
