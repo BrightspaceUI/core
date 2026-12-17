@@ -17,13 +17,13 @@ describe('d2l-page-header-immersive', () => {
 		].forEach(({ name, template }) => {
 			[1000, BREAKPOINT_5, BREAKPOINT_4, BREAKPOINT_3, BREAKPOINT_2, BREAKPOINT_1].forEach(width => {
 				it(`${name}-${width}`, async() => {
-					const elem = await fixture(template, { viewport: { width } });
-					await expect(elem).to.be.golden();
+					const elem = await fixture(template, { pagePadding: false, viewport: { width } });
+					await expect(elem).to.be.golden({ margin: 0 });
 				});
 			});
 			it(`${name}-rtl`, async() => {
-				const elem = await fixture(template, { rtl: true });
-				await expect(elem).to.be.golden();
+				const elem = await fixture(template, { pagePadding: false, rtl: true });
+				await expect(elem).to.be.golden({ margin: 0 });
 			});
 		});
 	});
@@ -38,8 +38,8 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'hidden', template: pageHeaderImmersiveFixtures.titleSubtitle, width: 200 }
 		].forEach(({ name, template, width }) => {
 			it(name, async() => {
-				const elem = await fixture(template, width ? { viewport: { width } } : undefined);
-				await expect(elem).to.be.golden();
+				const elem = await fixture(template, width ? { pagePadding: false, viewport: { width } } : { pagePadding: false });
+				await expect(elem).to.be.golden({ margin: 0 });
 			});
 		});
 	});
@@ -55,11 +55,11 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'focus', template: pageHeaderImmersiveFixtures.backOnly, action: focusElem }
 		].forEach(({ name, template, action, width }) => {
 			it(name, async() => {
-				const elem = await fixture(template, width ? { viewport: { width } } : undefined);
+				const elem = await fixture(template, width ? { pagePadding: false, viewport: { width } } : { pagePadding: false });
 				if (action) {
 					await action(getBackLink(elem));
 				}
-				await expect(elem).to.be.golden();
+				await expect(elem).to.be.golden({ margin: 0 });
 			});
 		});
 
@@ -68,8 +68,8 @@ describe('d2l-page-header-immersive', () => {
 	describe('error', () => {
 
 		it('no-parent-page', async() => {
-			const elem = await fixture(html`<d2l-page-header-immersive></d2l-page-header-immersive>`);
-			await expect(elem).to.be.golden();
+			const elem = await fixture(html`<d2l-page-header-immersive></d2l-page-header-immersive>`, { pagePadding: false });
+			await expect(elem).to.be.golden({ margin: 0 });
 		});
 
 	});
@@ -82,9 +82,9 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'fullscreen' },
 		].forEach(({ name }) => {
 			it(name, async() => {
-				const elem = await fixture(pageHeaderImmersiveFixtures.actionsIteratorTitle, { viewport: { width: 1700 } });
+				const elem = await fixture(pageHeaderImmersiveFixtures.actionsIteratorTitle, { pagePadding: false, viewport: { width: 1700 } });
 				elem.setAttribute('width-type', name);
-				await expect(elem).to.be.golden();
+				await expect(elem).to.be.golden({ margin: 0 });
 			});
 		});
 
