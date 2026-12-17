@@ -28,7 +28,7 @@ export function notifyRecentlyUsedChangeListeners(key) {
 	listeners.forEach(listener => listener());
 }
 
-export function getRecentlyUsedCharacters(key) {
+export function getRecentlyUsedFromLocalStorage(key) {
 	try {
 		const chars = JSON.parse(localStorage.getItem(key));
 		return chars || [];
@@ -37,8 +37,8 @@ export function getRecentlyUsedCharacters(key) {
 		return [];
 	}
 }
-export function addRecentlyUsedCharacter(key, char) {
-	const chars = getRecentlyUsedCharacters(key);
+export function addRecentlyUsedToLocalStorage(key, char) {
+	const chars = getRecentlyUsedFromLocalStorage(key);
 
 	// remove if existing char so we effectively move it to the beginning
 	const existingIndex = chars.indexOf(char);
@@ -58,7 +58,9 @@ export function addRecentlyUsedCharacter(key, char) {
 export const CharacterSelectorMixin = superclass => class extends LocalizeCoreElement(superclass) {
 
 	static properties = {
-		_activeFocusables: { state: true }
+		_activeFocusables: { state: true },
+		_chars: { state: true },
+		_recentlyUsedChars: { state: true }
 	};
 
 	static styles = [labelStyles, css`
@@ -116,8 +118,28 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		removeRecentlyUsedChangeListener(this.constructor.characterSelectorStorageKey, this.#handleRecentlyUsedChange);
 	}
 
+	render() {
+		if (!this._chars) return;
+		return html`
+			<div class="char-groups">
+				${Object.keys(this._recentlyUsedChars).length > 0 ? this.#renderCharacterGroup('recentlyUsed', this._recentlyUsedChars) : nothing }
+				${this._chars.map(({ key, chars }) => this.#renderCharacterGroup(key, chars))}
+			</div>
+		`;
+	}
+
+	willUpdate(changedProperties) {
+		super.willUpdate(changedProperties);
+		if (changedProperties.has('_chars') && this._chars) {
+			if (!this._activeFocusables) {
+				this.characterSelectorResetActiveFocusables();
+			}
+			this._recentlyUsedChars = this.#getRecentlyUsedCharacters();
+		}
+	}
+
 	characterSelectorResetActiveFocusables() {
-		Object.keys(this._activeFocusables).forEach(groupKey => this._activeFocusables[groupKey] = null);
+		this._activeFocusables = Object.fromEntries([['recentlyUsed', null], ...this._chars.map(({ key }) => [key, null])]);
 		this.requestUpdate();
 	}
 
@@ -131,26 +153,16 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 	}
 
 	#handleRecentlyUsedChange = () => {
-		this.requestUpdate();
+		this._recentlyUsedChars = this.#getRecentlyUsedCharacters();
 	};
 
-	_characterSelectorRender(chars) {
-		this._activeFocusables ??= Object.fromEntries(Object.keys(chars).map(groupKey => [groupKey, null]));
-
-		// todo: optimize once we integrate localization data
-		const allChars = Object.assign({}, ...Object.values(chars));
-		const recentlyUsedChars = Object.fromEntries(
-			getRecentlyUsedCharacters(this.constructor.characterSelectorStorageKey)
-				.filter(char => allChars[char])
-				.map(char => [char, allChars[char]])
+	#getRecentlyUsedCharacters() {
+		if (!this._chars) return {};
+		const allChars = Object.assign({}, ...this._chars.map(({ chars }) => chars));
+		return Object.fromEntries(getRecentlyUsedFromLocalStorage(this.constructor.characterSelectorStorageKey)
+			.filter(char => Object.hasOwn(allChars, char))
+			.map(char => [char, allChars[char]])
 		);
-
-		return html`
-			<div class="char-groups">
-				${Object.keys(recentlyUsedChars).length > 0 ? this.#renderCharacterGroup('recentlyUsed', recentlyUsedChars) : nothing }
-				${Object.entries(chars).map(([groupKey, chars]) => this.#renderCharacterGroup(groupKey, chars))}
-			</div>
-		`;
 	}
 
 	#handleCharacterClick(e) {
@@ -159,7 +171,7 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 		this._activeFocusables[groupKey] = e.target.dataset.key;
 		this.requestUpdate();
 
-		addRecentlyUsedCharacter(this.constructor.characterSelectorStorageKey, char);
+		addRecentlyUsedToLocalStorage(this.constructor.characterSelectorStorageKey, char);
 
 		const eventName = this.constructor.characterSelectorClickEventName;
 
@@ -206,12 +218,13 @@ export const CharacterSelectorMixin = superclass => class extends LocalizeCoreEl
 
 	}
 
-	#renderCharacterGroup(groupKey, chars) {
-		const id = `char-group-${groupKey}`;
-		const activeFocusable = this._activeFocusables[groupKey];
+	#renderCharacterGroup(key, chars) {
+		const id = `char-group-${key}`;
+		const activeFocusable = this._activeFocusables[key];
+
 		return html`
-			<div class="d2l-label-text" id="${id}">${this.localize(`components.char-selector.${groupKey}`)}</div>
-			<div aria-labelledby="${id}" class="char-group" data-key="${groupKey}" @keydown="${this.#handleCharacterKeyDown}" role="group">
+			<div class="d2l-label-text" id="${id}">${this.localize(`components.char-selector.${key}`)}</div>
+			<div aria-labelledby="${id}" class="char-group" data-key="${key}" @keydown="${this.#handleCharacterKeyDown}" role="group">
 				${Object.entries(chars).map(([char, props], index) => {
 					return html`<button
 						class="char"
