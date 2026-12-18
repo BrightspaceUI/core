@@ -1,9 +1,9 @@
 import '../tag-list.js';
 import '../tag-list-item.js';
 import './tag-list-item-mixin-consumer.js';
-import { clickAt, clickElem, expect, fixture, focusElem, hoverElem, html, nextFrame, oneEvent, sendKeys, sendKeysElem, waitUntil } from '@brightspace-ui/testing';
+import { clickAt, clickElem, defineCE, expect, fixture, focusElem, hoverElem, html, nextFrame, oneEvent, sendKeys, sendKeysElem } from '@brightspace-ui/testing';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { nothing } from 'lit';
+import { LitElement } from 'lit';
 import { resetHasDisplayedKeyboardTooltip } from '../tag-list-item-mixin.js';
 
 const viewport = { width: 1500 };
@@ -15,19 +15,28 @@ const tagListFirstItemLong = html`
 	</d2l-tag-list>
 `;
 
+const defaultItems = [
+	{ key: 'one', text: 'Example Tag' },
+	{ key: 'longer', text: 'Longer Example Tag - much much much much much much much much longer' },
+	{ key: 'another', text: 'Another Example Tag' },
+	{ key: 'custom', custom: html`<d2l-tag-list-item-mixin-consumer name="Custom Tag List Item" class="vdiff-include"></d2l-tag-list-item-mixin-consumer>` },
+	{ key: '5', text: 'Example Tag 5 - a longer tag' },
+	{ key: '6', text: 'Example Tag 6 - another longer tag', clearable: true },
+	{ key: '7', text: 'Example Tag 7' }
+];
+
+function renderTagListItems(items) {
+	return items.map(item => {
+		if (item.custom) return item.custom;
+		else return html`<d2l-tag-list-item key="${item.key}" text="${item.text}" class="vdiff-include" ?clearable=${item.clearable}></d2l-tag-list-item>`;
+	});
+}
 function createTagList(opts) {
 	const { clearable, shorter, style } = { clearable: false, shorter: false, ...opts };
+	const items = shorter ? defaultItems.slice(4) : defaultItems;
 	return html`
 		<d2l-tag-list style="${ifDefined(style)}" description="A bunch of example tags" ?clearable="${clearable}">
-			${shorter ? nothing : html`
-				<d2l-tag-list-item text="Example Tag" class="vdiff-include"></d2l-tag-list-item>
-				<d2l-tag-list-item text="Longer Example Tag - much much much much much much much much longer" class="vdiff-include"></d2l-tag-list-item>
-				<d2l-tag-list-item text="Another Example Tag"></d2l-tag-list-item>
-				<d2l-tag-list-item-mixin-consumer name="Custom Tag List Item" class="vdiff-include"></d2l-tag-list-item-mixin-consumer>
-			`}
-			<d2l-tag-list-item text="Example Tag 5 - a longer tag"></d2l-tag-list-item>
-			<d2l-tag-list-item text="Example Tag 6 - another longer tag" ?clearable="${!clearable}"></d2l-tag-list-item>
-			<d2l-tag-list-item text="Example Tag 7"></d2l-tag-list-item>
+			${renderTagListItems(items)}
 		</d2l-tag-list>
 	`;
 }
@@ -150,41 +159,57 @@ describe('tag-list', () => {
 			});
 		});
 	});
+	const clearableTagName = defineCE(class extends LitElement {
+		static properties = {
+			items: { state: true }
+		};
+		constructor() {
+			super();
+			this.items = [...defaultItems];
+		}
+		render() {
+			return html`<d2l-tag-list
+				description="A bunch of example tags"
+				clearable
+				@d2l-tag-list-clear=${this.#handleClearAll}
+				@d2l-tag-list-item-clear=${this.#handleItemClear}>
+				${renderTagListItems(this.items)}
+			</d2l-tag-list>`;
+		}
+
+		#handleClearAll() {
+			this.items = [];
+		}
+		#handleItemClear(e) {
+			this.items = this.items.filter(i => i.key !== e.detail.key);
+		}
+	});
 
 	describe('clearable behavior', () => {
-		let elem;
+		let elem, tagList;
 		beforeEach(async() => {
-			elem = await fixture(createTagList({ clearable: true }), { viewport });
-			elem.addEventListener('d2l-tag-list-item-clear', (e) => {
-				e.target.parentNode.removeChild(e.target);
-			});
-			elem.addEventListener('d2l-tag-list-clear', (e) => {
-				[...e.target.children].forEach(tag => {
-					e.target.removeChild(tag);
-				});
-			});
+			elem = await fixture(`<${clearableTagName}></${clearableTagName}>`, { viewport });
+			tagList = elem.shadowRoot.querySelector('d2l-tag-list');
 		});
 
 		it('delete last visible item', async() => {
-			await clickElem(elem.children[4].shadowRoot.querySelector('d2l-button-icon'));
-			await expect(elem).to.be.golden();
+			await clickElem(tagList.children[4].shadowRoot.querySelector('d2l-button-icon'));
+			await expect(tagList).to.be.golden();
 		});
 
 		it('delete first item', async() => {
-			sendKeysElem(elem, 'press', 'Delete');
-			await oneEvent(elem, 'd2l-tag-list-item-clear');
-			await oneEvent(elem, 'd2l-tooltip-show');
-			await expect(elem).to.be.golden();
+			sendKeysElem(tagList, 'press', 'Delete');
+			await oneEvent(tagList, 'd2l-tag-list-item-clear');
+			await oneEvent(tagList, 'd2l-tooltip-show');
+			await expect(tagList).to.be.golden();
 		});
 
 		it('click clear all', async() => {
-			const button = elem.shadowRoot.querySelector('d2l-button-subtle.d2l-tag-list-clear-button');
-			await clickElem(button);
+			const button = tagList.shadowRoot.querySelector('d2l-button-subtle.d2l-tag-list-clear-button');
+			clickElem(button);
+			await oneEvent(tagList, 'd2l-tag-list-clear');
 			await elem.updateComplete;
-
-			await waitUntil(() => elem.querySelector('d2l-tag-list-item, d2l-tag-list-item-mixin-consumer') === null, 'Element did not remove children', { timeout: 2000 });
-			await nextFrame();
-			await expect(elem).to.be.golden();
+			await expect(tagList).to.be.golden();
 		});
 	});
 
