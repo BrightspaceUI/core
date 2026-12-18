@@ -10,7 +10,8 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'iterator-no-title', template: pageHeaderImmersiveFixtures.actionsIteratorNoTitle },
 			{ name: 'title', template: pageHeaderImmersiveFixtures.actionsTitle },
 			{ name: 'title-rtl', template: pageHeaderImmersiveFixtures.actionsTitle, rtl: true },
-			{ name: 'no-title', template: pageHeaderImmersiveFixtures.actionsNoTitle }
+			{ name: 'no-title', template: pageHeaderImmersiveFixtures.actionsNoTitle },
+			{ name: 'hidden', template: pageHeaderImmersiveFixtures.actionsHidden }
 		].forEach(({ name, template, rtl = false }) => {
 			it(name, async() => {
 				const elem = await fixture(template, { rtl });
