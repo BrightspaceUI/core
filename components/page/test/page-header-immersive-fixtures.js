@@ -42,5 +42,5 @@ export const pageHeaderImmersiveFixtures = {
 	titleCustom: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveCustomTitleDemo}</d2l-page-header-immersive>`),
 	titleOnly: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1"></d2l-page-header-immersive>`),
 	titleSubtitle: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1" subtitle-text="Introduction to Economics"></d2l-page-header-immersive>`),
-	titleOverflow: wrap(html`<d2l-page-header-immersive slot="header" title-text="Title with a very long title that should overflow and be truncated with an ellipsis" subtitle-text="Subtitle with a very very very extra long subtitle that should overflow and be truncated with an ellipsis"></d2l-page-header-immersive>`)
+	titleOverflow: wrap(html`<d2l-page-header-immersive slot="header" title-text="Title with a very long title that should overflow and be truncated with an ellipsis" subtitle-text="Subtitle with a very very very very very extra long subtitle that should overflow and be truncated with an ellipsis"></d2l-page-header-immersive>`)
 };
