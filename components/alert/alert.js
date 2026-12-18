@@ -4,7 +4,10 @@ import '../colors/colors.js';
 import { bodyCompactStyles, bodyStandardStyles } from '../typography/styles.js';
 import { css, html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
+import { getFlag } from '../../helpers/flags.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
+
+const removeMaxWidthFlag = getFlag('alert-remove-max-width', true);
 
 /**
  * A component for communicating important information relating to the state of the system and the user's work flow.
@@ -56,7 +59,7 @@ class Alert extends LocalizeCoreElement(LitElement) {
 			box-sizing: border-box;
 			display: flex;
 			flex: 1;
-			max-width: 710px;
+			${removeMaxWidthFlag ? css`` : css`max-width: 710px`}; /* remove this line when cleaning up alert-remove-max-width */
 			position: relative;
 			width: 100%;
 		}
