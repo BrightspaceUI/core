@@ -2,12 +2,12 @@
 	"browsers": [
 		{
 			"name": "Chromium",
-			"version": 159
+			"version": 160
 		}
 	],
 	"system": {
 		"platform": "linux",
-		"release": "7.0.0-1020-azure",
+		"release": "7.0.0-1024-azure",
 		"arch": "x64"
 	}
 }
