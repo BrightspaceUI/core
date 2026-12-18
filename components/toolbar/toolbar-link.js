@@ -1,5 +1,6 @@
 import '../tooltip/tooltip.js';
-import { html, LitElement } from 'lit';
+import { html, LitElement, nothing } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import { FocusMixin } from '../../mixins/focus/focus-mixin.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
@@ -38,28 +39,30 @@ class ToolbarLink extends LocalizeCoreElement(SlottedIconMixin(FocusMixin(Toolba
 	}
 
 	render() {
-		const opensInNewWindow = !this.disabled && this.target === '_blank';
+		const disabled = this.disabled || this._disabledByToolbar;
+		const opensInNewWindow = !disabled && this.target === '_blank';
 		return html`
 			<a
 				aria-description="${ifDefined(opensInNewWindow ? this.localize('components.link.open-in-new-window') : undefined)}"
-				aria-disabled="${ifDefined(this.disabled ? 'true' : undefined)}"
-				class="item"
+				aria-disabled="${ifDefined(disabled ? 'true' : undefined)}"
+				aria-label="${this.text}"
+				class="${classMap(this._itemClasses)}"
 				@click="${this.#handleClick}"
-				href="${ifDefined(this.disabled ? undefined : this.href)}"
+				href="${ifDefined(disabled ? undefined : this.href)}"
 				id="action-link"
 				rel="${ifDefined(opensInNewWindow ? 'noopener noreferrer' : undefined)}"
-				role="${ifDefined(this.disabled ? 'link' : undefined)}"
-				tabindex="${this._activeFocusable ? 0 : -1}"
+				role="${ifDefined(disabled ? 'link' : undefined)}"
+				tabindex="${ifDefined(this._disabledByToolbar ? undefined : (this._activeFocusable ? 0 : -1))}"
 				target="${ifDefined(this.target)}">
 				<span class="background"></span>
 				${this._renderIcon()}
 			</a>
-			<d2l-tooltip class="vdiff-target" for="action-link" for-type="label">${this.text}</d2l-tooltip>
+			${this._disabledByToolbar ? nothing : html`<d2l-tooltip class="vdiff-target" for="action-link" for-type="label">${this.text}</d2l-tooltip>`}
 		`;
 	}
 
 	#handleClick(event) {
-		if (!this.disabled) return;
+		if (!this.disabled && !this._disabledByToolbar) return;
 		event.preventDefault();
 		event.stopPropagation();
 	}

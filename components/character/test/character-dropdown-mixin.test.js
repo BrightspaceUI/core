@@ -12,7 +12,7 @@ describe('CharacterDropdownMixin', () => {
 			const selectorElem = getDropdownSelector(charDropdownElem);
 
 			// initialize active focusable to something other than the default
-			['smileysAndEmotion', 'peopleAndBody'].forEach(groupKey => {
+			['smileysEmotion', 'peopleBody'].forEach(groupKey => {
 				const groupElem = getCharGroupElem(selectorElem, groupKey);
 				const initialFocusableElem = groupElem.children[1];
 				setActiveFocusable(selectorElem, groupKey, initialFocusableElem.dataset.key);
@@ -20,14 +20,14 @@ describe('CharacterDropdownMixin', () => {
 
 			await selectorElem.updateComplete;
 
-			expect(getActiveFocusable(selectorElem, 'smileysAndEmotion')).to.equal('😃');
-			expect(getActiveFocusable(selectorElem, 'peopleAndBody')).to.equal('🤚');
+			expect(getActiveFocusable(selectorElem, 'smileysEmotion')).to.equal('😃');
+			expect(getActiveFocusable(selectorElem, 'peopleBody')).to.equal('🤚');
 
 			charDropdownElem.opened = false;
 			await oneEvent(charDropdownElem, 'd2l-dropdown-close');
 
-			expect(getActiveFocusable(selectorElem, 'smileysAndEmotion')).to.be.null;
-			expect(getActiveFocusable(selectorElem, 'peopleAndBody')).to.be.null;
+			expect(getActiveFocusable(selectorElem, 'smileysEmotion')).to.be.null;
+			expect(getActiveFocusable(selectorElem, 'peopleBody')).to.be.null;
 
 		});
 

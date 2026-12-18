@@ -1,7 +1,12 @@
+import { addRecentlyUsedChangeListener, addRecentlyUsedCharacter, getRecentlyUsedCharacters, notifyRecentlyUsedChangeListeners, removeRecentlyUsedChangeListener } from '../character-selector-mixin.js';
 import { clickElem, expect, fixture, focusElem, html, nextFrame, oneEvent, sendKeysElem } from '@brightspace-ui/testing';
-import { createTestSelector, getActiveFocusable, getCharElemByIndex, getCharGroupElem, setActiveFocusable } from './character-fixtures.js';
+import { createTestSelector, getActiveFocusable, getCharElemByIndex, getCharGroupElem, setActiveFocusable, storageKey } from './character-fixtures.js';
 
 describe('CharacterSelectorMixin', () => {
+
+	beforeEach(() => {
+		localStorage.removeItem(storageKey);
+	});
 
 	describe('general', () => {
 
@@ -18,7 +23,7 @@ describe('CharacterSelectorMixin', () => {
 
 		it('dispatches the d2l-test-selector-click event when character is clicked', async() => {
 			const elem = await fixture(createTestSelector());
-			const charToClick = getCharElemByIndex(elem, 'smileysAndEmotion', 0);
+			const charToClick = getCharElemByIndex(elem, 'smileysEmotion', 0);
 			clickElem(charToClick);
 			const e = await oneEvent(elem, 'd2l-test-selector-click');
 			expect(e.detail.char).to.equal(charToClick.dataset.key);
@@ -51,7 +56,7 @@ describe('CharacterSelectorMixin', () => {
 			`);
 			const initialElem = elem.querySelector('div[tabindex]');
 			const selectorElem = elem.querySelector(':last-child');
-			const groupKey = 'smileysAndEmotion';
+			const groupKey = 'smileysEmotion';
 			const expectedElem = getCharElemByIndex(selectorElem, groupKey, 1);
 
 			await setActiveFocusable(selectorElem, groupKey, expectedElem.dataset.key);
@@ -71,7 +76,7 @@ describe('CharacterSelectorMixin', () => {
 
 			const expectedElem = elem.querySelector('div[tabindex]');
 			const selectorElem = elem.querySelector(':first-child');
-			const groupKey = 'peopleAndBody';
+			const groupKey = 'peopleBody';
 			const initialElem = getCharElemByIndex(selectorElem, groupKey, 2);
 
 			await setActiveFocusable(selectorElem, groupKey, initialElem.dataset.key);
@@ -98,7 +103,7 @@ describe('CharacterSelectorMixin', () => {
 		].forEach(({ name, rtl, initialIndex, key, expectedIndex }) => {
 			it(name, async() => {
 				const elem = await fixture(createTestSelector(), { rtl });
-				const groupKey = 'smileysAndEmotion';
+				const groupKey = 'smileysEmotion';
 				const groupElem = getCharGroupElem(elem, groupKey);
 				const initialElem = initialIndex === Number.POSITIVE_INFINITY ? groupElem.lastElementChild : groupElem.children[initialIndex];
 				const expectedElem = expectedIndex === Number.POSITIVE_INFINITY ? groupElem.lastElementChild : groupElem.children[expectedIndex];
@@ -111,6 +116,70 @@ describe('CharacterSelectorMixin', () => {
 				expect(expectedElem.getAttribute('tabindex')).to.equal('0');
 				expect(elem.shadowRoot.activeElement).to.equal(expectedElem);
 			});
+		});
+
+	});
+
+	describe('recently used', () => {
+
+		it('adds a character to an empty list', () => {
+			addRecentlyUsedCharacter(storageKey, '😀');
+			expect(getRecentlyUsedCharacters(storageKey)).to.deep.equal(['😀']);
+		});
+
+		it('moves an existing character to the beginning without duplicates', () => {
+			localStorage.setItem(storageKey, JSON.stringify(['😀', '😃', '😄']));
+			addRecentlyUsedCharacter(storageKey, '😃');
+			expect(getRecentlyUsedCharacters(storageKey)).to.deep.equal(['😃', '😀', '😄']);
+		});
+
+		it('limits the stored characters to 27', () => {
+			for (let i = 1; i <= 28; i++) {
+				addRecentlyUsedCharacter(storageKey, `char${i}`);
+			}
+			const chars = getRecentlyUsedCharacters(storageKey);
+			expect(chars).to.have.lengthOf(27);
+			expect(chars[0]).to.equal('char28');
+			expect(chars).to.not.include('char1');
+		});
+
+		it('adds to an empty list when stored data is invalid', () => {
+			localStorage.setItem(storageKey, 'invalid json');
+			addRecentlyUsedCharacter(storageKey, '😀');
+			expect(getRecentlyUsedCharacters(storageKey)).to.deep.equal(['😀']);
+		});
+
+		it('notifies listeners for a matching key', () => {
+			let notificationCount = 0;
+			const listener = () => notificationCount++;
+			addRecentlyUsedChangeListener(storageKey, listener);
+
+			notifyRecentlyUsedChangeListeners(storageKey);
+
+			expect(notificationCount).to.equal(1);
+			removeRecentlyUsedChangeListener(storageKey, listener);
+		});
+
+		it('does not notify listeners for a different key', () => {
+			let notificationCount = 0;
+			const listener = () => notificationCount++;
+			addRecentlyUsedChangeListener(storageKey, listener);
+
+			notifyRecentlyUsedChangeListeners('d2l-test-different-selector');
+
+			expect(notificationCount).to.equal(0);
+			removeRecentlyUsedChangeListener(storageKey, listener);
+		});
+
+		it('does not notify a removed listener', () => {
+			let notificationCount = 0;
+			const listener = () => notificationCount++;
+			addRecentlyUsedChangeListener(storageKey, listener);
+			removeRecentlyUsedChangeListener(storageKey, listener);
+
+			notifyRecentlyUsedChangeListeners(storageKey);
+
+			expect(notificationCount).to.equal(0);
 		});
 
 	});

@@ -1,3 +1,4 @@
+import { BACK_HIDE_BREAKPOINT, BACK_REDUCE_BREAKPOINT } from '../page-header-immersive.js';
 import { expect, fixture, focusElem, hoverElem, html } from '@brightspace-ui/testing';
 import { getBackLink, pageHeaderImmersiveFixtures } from './page-header-immersive-fixtures.js';
 import { IMMERSIVE_ACTION_PADDING_MD_BREAKPOINT, IMMERSIVE_ACTION_PADDING_SM_BREAKPOINT, IMMERSIVE_BACK_HIDE_BREAKPOINT, IMMERSIVE_BACK_REDUCE_BREAKPOINT, IMMERSIVE_LAYOUT_PADDING_MD_BREAKPOINT, IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT, PAGE_PADDING_SM_BREAKPOINT } from '../page-breakpoints.js';
@@ -75,8 +76,8 @@ describe('d2l-page-header-immersive', () => {
 	describe('error', () => {
 
 		it('no-parent-page', async() => {
-			const elem = await fixture(html`<d2l-page-header-immersive></d2l-page-header-immersive>`);
-			await expect(elem).to.be.golden();
+			const elem = await fixture(html`<d2l-page-header-immersive></d2l-page-header-immersive>`, { pagePadding: false });
+			await expect(elem).to.be.golden({ margin: 0 });
 		});
 
 	});
