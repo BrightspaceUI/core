@@ -29,11 +29,12 @@ describe('alert', () => {
 		{ name: 'button-close', template: createAlertWithCloseButton() },
 		{ name: 'rtl', rtl: true, template: createAlertWithCloseButton() },
 		{ name: 'hidden', rtl: true, template: html`<div style="height: 10px; width: 10px;"><d2l-alert type="default" hidden>A hidden message.</d2l-alert></div>` },
+		{ name: 'no-max-width', template:  html`<d2l-alert type="default" has-close-button>A message.</d2l-alert>`, viewport: { width: 1200 } },
 		{ name: 'no-padding', template: createAlertWithCloseButton({ noPadding: true }) },
 		{ name: 'no-padding-rtl', rtl: true, template: createAlertWithCloseButton({ noPadding: true }) }
-	].forEach(({ name, rtl, template }) => {
+	].forEach(({ name, rtl, template, viewport }) => {
 		it(name, async() => {
-			const elem = await fixture(template, { rtl });
+			const elem = await fixture(template, { rtl, viewport });
 			await expect(elem).to.be.golden();
 		});
 	});
