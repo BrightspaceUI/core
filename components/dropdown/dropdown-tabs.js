@@ -42,9 +42,13 @@ class DropdownTabs extends DropdownPopoverMixin(LitElement) {
 			height: e.detail.height + tabListRect.height + 52,
 			width: e.detail.width
 		};
-		if (!useNewPopoverPositioning || !this.#initialResize) this.position(rect, { updateLocation: this.#initializingHeight });
-		this.#initializingHeight = false;
-		this.#initialResize = false;
+		if (useNewPopoverPositioning) {
+			if (!this.#initialResize) this.position();
+			this.#initialResize = false;
+		} else {
+			this.position(rect, { updateLocation: this.#initializingHeight });
+			this.#initializingHeight = false;
+		}
 	}
 
 	#handleOpen(e) {

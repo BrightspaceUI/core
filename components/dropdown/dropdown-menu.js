@@ -134,11 +134,13 @@ class DropdownMenu extends ThemeMixin(DropdownPopoverMixin(LitElement)) {
 		} else {
 			this.maxHeight = this.#maxHeightNonTray;
 		}
-
-		if (!useNewPopoverPositioning || !this.#initialResize) this.position(undefined, { updateLocation: this.#initializingHeight });
-		this.#initialResize = false;
-		this.#initializingHeight = false;
-
+		if (useNewPopoverPositioning) {
+			if (!this.#initialResize) this.position();
+			this.#initialResize = false;
+		} else {
+			this.position(undefined, { updateLocation: this.#initializingHeight });
+			this.#initializingHeight = false;
+		}
 		const menu = this.#getMenuElement();
 		if (menu.getMenuType() === 'menu-radio') {
 			const selected = menu.querySelector('[selected]');
