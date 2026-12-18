@@ -1,6 +1,6 @@
 import '../button/floating-buttons.js';
-import { BREAKPOINT_1, BREAKPOINT_2 } from './page-breakpoints.js';
 import { css, html, LitElement, nothing } from 'lit';
+import { PAGE_HIDE_ARROWS_BREAKPOINT, PAGE_MOBILE_MODE_BREAKPOINT, PAGE_OVERLAY_MODE_BREAKPOINT } from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { DIVIDER_WIDTH } from './page-divider-internal.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
@@ -22,13 +22,8 @@ export const supportingDefaultWidth = contentWidth => Math.floor(contentWidth / 
 export const supportingOverlayDefaultWidth = contentWidth => Math.min(400, Math.floor(0.9 * (contentWidth - DIVIDER_WIDTH - DIVIDER_GUTTER_WIDTH)));
 export const supportingMobileDefaultHeight = fullHeight => Math.floor(fullHeight / 2);
 
-const OVERLAY_MODE_BREAKPOINT = BREAKPOINT_1;
-const MOBILE_MODE_BREAKPOINT = BREAKPOINT_2;
-
-const overlayModeQuery = window.matchMedia(`(max-width: ${OVERLAY_MODE_BREAKPOINT}px)`);
-const mobileModeQuery = window.matchMedia(`(max-width: ${MOBILE_MODE_BREAKPOINT}px)`);
-
-export const HIDE_ARROWS_BREAKPOINT = 400;
+const overlayModeQuery = window.matchMedia(`(max-width: ${PAGE_OVERLAY_MODE_BREAKPOINT}px)`);
+const mobileModeQuery = window.matchMedia(`(max-width: ${PAGE_MOBILE_MODE_BREAKPOINT}px)`);
 
 class PanelStateController {
 	constructor(host, panelConfigs) {
@@ -206,12 +201,12 @@ class Page extends ProviderMixin(LocalizeCoreElement(LitElement)) {
 			--d2l-page-footer-max-width: 100%;
 		}
 
-		@media (max-width: ${OVERLAY_MODE_BREAKPOINT}px) {
+		@media (max-width: ${PAGE_OVERLAY_MODE_BREAKPOINT}px) {
 			:host {
 				--d2l-page-padding: 24px;
 			}
 		}
-		@media (max-width: ${MOBILE_MODE_BREAKPOINT}px) {
+		@media (max-width: ${PAGE_MOBILE_MODE_BREAKPOINT}px) {
 			:host {
 				--d2l-page-padding: 18px;
 			}
@@ -350,7 +345,7 @@ class Page extends ProviderMixin(LocalizeCoreElement(LitElement)) {
 			position: absolute;
 			z-index: 14; /* To be over d2l-page-main panel header and sticky content of our core components */
 		}
-		@media (max-width: ${OVERLAY_MODE_BREAKPOINT}px) {
+		@media (max-width: ${PAGE_OVERLAY_MODE_BREAKPOINT}px) {
 			.content.has-panels {
 				overflow-x: clip; /* Needed for iOS to properly calculate content size, not only for scrimming */
 			}
@@ -598,7 +593,7 @@ class Page extends ProviderMixin(LocalizeCoreElement(LitElement)) {
 				max-size="${this._panelState.getMaxSize(panelKey)}"
 				min-size="${this._panelState.getMinSize(panelKey)}"
 				panel-position="${ifDefined(panelPosition)}"
-				?hide-arrows="${this._contentWidth < HIDE_ARROWS_BREAKPOINT}"
+				?hide-arrows="${this._contentWidth < PAGE_HIDE_ARROWS_BREAKPOINT}"
 				@d2l-page-divider-resize="${this.#handleDividerResize}"
 				@d2l-page-divider-resize-live="${this.#handleDividerResizeLive}"
 				@d2l-page-divider-toggle="${this.#handleDividerToggle}"

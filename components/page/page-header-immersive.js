@@ -3,10 +3,10 @@ import '../colors/colors.js';
 import '../icons/icon.js';
 import './page-header-custom.js';
 import { bodyCompactStyles, heading3Styles, labelStyles } from '../typography/styles.js';
-import { BREAKPOINT_3, BREAKPOINT_5 } from './page-breakpoints.js';
 import { createRef, ref } from 'lit/directives/ref.js';
 import { css, html, LitElement } from 'lit';
 import { highlightBorderStyles, highlightLinkStyles } from './page-header-styles.js';
+import { IMMERSIVE_BACK_HIDE_BREAKPOINT, IMMERSIVE_BACK_REDUCE_BREAKPOINT } from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
 import { offscreenStyles } from '../offscreen/offscreen.js';
@@ -90,7 +90,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		.back-text-short {
 			display: none;
 		}
-		@media (max-width: ${BREAKPOINT_3}px) {
+		@media (max-width: ${IMMERSIVE_BACK_REDUCE_BREAKPOINT}px) {
 			.back-text-long {
 				display: none;
 			}
@@ -98,7 +98,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 				display: inline;
 			}
 		}
-		@media (max-width: ${BREAKPOINT_5}px) {
+		@media (max-width: ${IMMERSIVE_BACK_HIDE_BREAKPOINT}px) {
 			.back-text-short {
 				display: none;
 			}
