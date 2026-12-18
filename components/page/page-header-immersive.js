@@ -12,6 +12,7 @@ import { offscreenStyles } from '../offscreen/offscreen.js';
 import { overflowEllipsisDeclarations } from '../../helpers/overflow.js';
 import { RequesterMixin } from '../../mixins/provider/provider-mixin.js';
 
+const ACTION_GAP = 12;
 const CONTAINER_GAP = 24;
 const MINIMUM_TITLE_WIDTH = 100;
 
@@ -24,6 +25,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		subtitleText: { attribute: 'subtitle-text', type: String },
 		_error: { state: true },
 		_hasActions: { state: true },
+		_hasIterator: { state: true },
 		_hasTitleSlot: { state: true },
 		_titleHidden: { state: true }
 	};
@@ -33,7 +35,9 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			display: block;
 		}
 		:host([hidden]),
-		.actions[hidden] {
+		.actions[hidden],
+		.actions-iterator-wrapper[hidden],
+		.iterator[hidden] {
 			display: none;
 		}
 		.container {
@@ -51,15 +55,15 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			height: 100%;
 		}
 		.back,
-		.actions {
+		.actions-iterator-wrapper {
 			flex: 0 0 auto;
 		}
 		.title,
-		.actions.has-title {
+		.actions-iterator-wrapper.has-title {
 			border-inline-start: 1px solid var(--d2l-color-gypsum);
 		}
 		.title.has-title,
-		.actions.has-title {
+		.actions-iterator-wrapper.has-title {
 			padding-inline-start: ${CONTAINER_GAP}px;
 		}
 		.title h1 {
@@ -69,10 +73,15 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			justify-content: center;
 			margin: 0;
 		}
-		.actions {
+		.actions,
+		.actions-iterator-wrapper {
 			align-items: center;
 			display: flex;
-			gap: 0.6rem;
+			gap: ${ACTION_GAP}px;
+		}
+		.iterator {
+			align-items: center;
+			display: flex;
 		}
 		.title h1 .d2l-heading-3 {
 			margin: 0;
@@ -105,6 +114,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		super();
 		this._error = false;
 		this._hasActions = false;
+		this._hasIterator = false;
 		this._hasTitleSlot = false;
 		this._titleHidden = false;
 	}
@@ -133,18 +143,12 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 
 	render() {
 		if (this._error) return this.#renderError();
-		const actionsClasses = {
-			'actions': true,
-			'has-title': this.#hasVisibleTitle()
-		};
 		return html`
 			<d2l-page-header-custom>
 				<div class="container" slot="top">
 					${this.#renderBack()}
 					${this.#renderTitle()}
-					<div class="${classMap(actionsClasses)}" ?hidden="${!this._hasActions}">
-						<slot name="actions" @slotchange="${this.#handleActionsSlotChange}"></slot>
-					</div>
+					${this.#renderActionsIterator()}
 				</div>
 			</d2l-page-header-custom>
 		`;
@@ -166,16 +170,37 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		);
 	}
 
+	#handleIteratorSlotChange(e) {
+		this._hasIterator = e.target.assignedNodes({ flatten: true })?.length > 0;
+	}
+
 	#handleTitleSlotChange(e) {
 		this._hasTitleSlot = e.target.assignedNodes({ flatten: true })?.length > 0;
 	}
 
 	#hasTitle() {
-		return this._hasTitleSlot || this.titleText || this.subtitleText;
+		return !!(this._hasTitleSlot || this.titleText || this.subtitleText);
 	}
 
 	#hasVisibleTitle() {
 		return !this._titleHidden && this.#hasTitle();
+	}
+
+	#renderActionsIterator() {
+		const actionsIteratorWrapperClasses = {
+			'actions-iterator-wrapper': true,
+			'has-title': this.#hasVisibleTitle()
+		};
+		return html`
+			<div class="${classMap(actionsIteratorWrapperClasses)}" ?hidden="${!this._hasActions && !this._hasIterator}">
+				<div class="actions" ?hidden="${!this._hasActions}">
+					<slot name="actions" @slotchange="${this.#handleActionsSlotChange}"></slot>
+				</div>
+				<div class="iterator" ?hidden="${!this._hasIterator}">
+					<slot name="iterator" @slotchange="${this.#handleIteratorSlotChange}"></slot>
+				</div>
+			</div>
+		`;
 	}
 
 	#renderBack() {
