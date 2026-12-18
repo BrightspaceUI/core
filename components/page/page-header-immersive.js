@@ -158,7 +158,10 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 	#resizeObserver = new ResizeObserver((entries) => this.#updateSizes(entries));
 
 	#handleActionsSlotChange(e) {
-		this._hasActions = e.target.assignedNodes({ flatten: true })?.length > 0;
+		this._hasActions = e.target
+			.assignedElements({ flatten: true })
+			.filter(node => !node.hasAttribute('hidden')) /* this can likely go away once actions implement an interface */
+			.length > 0;
 	}
 
 	#handleBackClick() {
@@ -171,7 +174,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 	}
 
 	#handleIteratorSlotChange(e) {
-		this._hasIterator = e.target.assignedNodes({ flatten: true })?.length > 0;
+		this._hasIterator = e.target.assignedElements({ flatten: true }).length > 0;
 	}
 
 	#handleTitleSlotChange(e) {
