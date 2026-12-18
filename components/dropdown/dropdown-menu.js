@@ -1,6 +1,7 @@
 import { css, LitElement } from 'lit';
 import { DropdownPopoverMixin } from './dropdown-popover-mixin.js';
 import { ThemeMixin } from '../../mixins/theme/theme-mixin.js';
+import { useNewPopoverPositioning } from '../popover/popover-mixin.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dropdownDelay = 300;
@@ -80,7 +81,8 @@ class DropdownMenu extends ThemeMixin(DropdownPopoverMixin(LitElement)) {
 		this.addEventListener('focus', this.#handleFocus);
 	}
 
-	#initializingHeight;
+	#initialResize = true;
+	#initializingHeight; // Can be removed once GAUD-10698-use-new-popover-positioning is removed
 	#initiallyOpenedSuppressFocus;
 	#maxHeightNonTray;
 
@@ -132,10 +134,13 @@ class DropdownMenu extends ThemeMixin(DropdownPopoverMixin(LitElement)) {
 		} else {
 			this.maxHeight = this.#maxHeightNonTray;
 		}
-
-		this.position(undefined, { updateLocation: this.#initializingHeight });
-		this.#initializingHeight = false;
-
+		if (useNewPopoverPositioning) {
+			if (!this.#initialResize) this.position();
+			this.#initialResize = false;
+		} else {
+			this.position(undefined, { updateLocation: this.#initializingHeight });
+			this.#initializingHeight = false;
+		}
 		const menu = this.#getMenuElement();
 		if (menu.getMenuType() === 'menu-radio') {
 			const selected = menu.querySelector('[selected]');
@@ -148,6 +153,7 @@ class DropdownMenu extends ThemeMixin(DropdownPopoverMixin(LitElement)) {
 	#handleOpen(e) {
 		if (e.target !== this) return;
 
+		this.#initialResize = true;
 		this.#initializingHeight = true;
 		this._closeRadio = false;
 

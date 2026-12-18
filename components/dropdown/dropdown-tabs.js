@@ -1,5 +1,6 @@
 import { css, LitElement } from 'lit';
 import { DropdownPopoverMixin } from './dropdown-popover-mixin.js';
+import { useNewPopoverPositioning } from '../popover/popover-mixin.js';
 
 /**
  * A container for a "d2l-tabs" component. It provides additional support on top of "d2l-dropdown-content" for automatic resizing when the tab changes.
@@ -24,7 +25,8 @@ class DropdownTabs extends DropdownPopoverMixin(LitElement) {
 		this.addEventListener('d2l-tab-selected', this.#handleTabSelected);
 	}
 
-	#initializingHeight;
+	#initialResize = true;
+	#initializingHeight; // can be removed once GAUD-10698-use-new-popover-positioning is removed
 
 	#handleMenuResize(e) {
 
@@ -40,13 +42,19 @@ class DropdownTabs extends DropdownPopoverMixin(LitElement) {
 			height: e.detail.height + tabListRect.height + 52,
 			width: e.detail.width
 		};
-		this.position(rect, { updateLocation: this.#initializingHeight });
-		this.#initializingHeight = false;
+		if (useNewPopoverPositioning) {
+			if (!this.#initialResize) this.position();
+			this.#initialResize = false;
+		} else {
+			this.position(rect, { updateLocation: this.#initializingHeight });
+			this.#initializingHeight = false;
+		}
 	}
 
 	#handleOpen(e) {
 		if (e.target !== this) return;
 		this.#initializingHeight = true;
+		this.#initialResize = true;
 	}
 
 	#handleTabSelected() {
