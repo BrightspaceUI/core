@@ -11,17 +11,22 @@ import { PagePanelMixin, pagePanelStyles } from './page-panel-mixin.js';
 class PageIframe extends PagePanelMixin(LitElement) {
 
 	static styles = [pagePanelStyles, css`
-		:host {
-			/*--d2l-page-padding: 0px;*/
-		}
 		.panel-header {
 			top: var(--d2l-page-header-height, 0);
 		}
 		.panel {
-			height: calc(100vh - var(--d2l-page-header-height) - 71px);
+			height: calc(100vh - var(--d2l-page-header-height) - var(--d2l-page-panel-header-height, 0));
 			line-height: 0;
-			min-height: calc(100vh - var(--d2l-page-header-height) - 71px);
-			padding: 0px;
+			min-height: calc(100vh - var(--d2l-page-header-height) - var(--d2l-page-panel-header-height, 0));
+			padding: 0;
+		}
+		:host(:not([_can-resize])) .panel {
+			height: calc(100vh
+				- var(--d2l-page-header-height, 0)
+				- var(--d2l-page-panel-header-height, 0)
+				- var(--d2l-page-footer-height, 0)
+			);
+			min-height: unset;
 		}
 		iframe {
 			border: 0;
@@ -30,10 +35,36 @@ class PageIframe extends PagePanelMixin(LitElement) {
 		}
 	`];
 
+	#resizeObserver;
+
+	constructor() {
+		super();
+		this._canResize = false;
+
+		this.#resizeObserver = new ResizeObserver(entries => {
+			for (const entry of entries) {
+				if (entry.target.classList.contains('panel-header')) {
+					this.style.setProperty('--d2l-page-panel-header-height', `${entry.target.offsetHeight}px`);
+				}
+			}
+		});
+	}
+
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		this.#resizeObserver.disconnect();
+	}
+
 	static properties = {
 		src: { type: String, attribute: 'src' },
 		srcdoc: { type: Object, attribute: 'srcdoc' },
+		_canResize: { type: Boolean, attribute: '_can-resize', reflect: true },
 		_srcdoc: { state: true }
+	}
+
+	firstUpdated() {
+		const header = this.shadowRoot.querySelector('.panel-header');
+		if (header) this.#resizeObserver.observe(header);
 	}
 
 	willUpdate(changedProperties) {
@@ -44,8 +75,19 @@ class PageIframe extends PagePanelMixin(LitElement) {
 
 	render() {
 		return this._renderPanel(html`
-			<iframe id="iframe" src="${this.src}" srcdoc="${ifDefined(this._srcdoc)}"></iframe>
+			<iframe @load="${this.#handleIframeLoad}" id="iframe" src="${this.src}" srcdoc="${ifDefined(this._srcdoc)}"></iframe>
 		`);
+	}
+
+	#handleIframeLoad({ target }) {
+		debugger;
+		this.shadowRoot.querySelector('.panel').style.height = 'revert-rule';
+		this._canResize = Boolean(target.contentDocument);
+		this.#initResizing(target);
+	}
+
+	#initResizing(iframe) {
+		this.shadowRoot.querySelector('.panel').style.height = `${iframe.contentDocument.documentElement.scrollHeight + 1}px`;
 	}
 
 	#toHtmlString(value) {
