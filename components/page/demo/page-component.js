@@ -28,6 +28,7 @@ import '../../switch/switch-visibility.js';
 import '../../switch/switch.js';
 import '../../table/table-controls.js';
 import '../page-footer.js';
+import '../page-iframe.js';
 import '../page-main.js';
 import '../page-side-nav.js';
 import '../page-supporting.js';
@@ -47,6 +48,7 @@ class PageDemo extends LitElement {
 	static properties = {
 		demoMode: { type: Boolean, attribute: 'demo-mode' },
 		hasFooter: { type: Boolean, attribute: 'has-footer' },
+		hasIframe: { type: Boolean, attribute: 'has-iframe' },
 		hasImmersiveHeaderActions: { type: Boolean, attribute: 'has-immersive-header-actions' },
 		hasImmersiveHeaderIterator: { type: Boolean, attribute: 'has-immersive-header-iterator' },
 		hasMainHeader: { type: Boolean, attribute: 'has-main-header' },
@@ -55,6 +57,7 @@ class PageDemo extends LitElement {
 		header: { type: String, attribute: 'header' },
 		immersiveHeaderTitleType: { type: String, attribute: 'immersive-header-title-type' },
 		layout: { type: String, attribute: 'layout' },
+		sourceType: { type: String, attribute: 'source-type' },
 		widthType: { type: String, attribute: 'width-type' },
 		_mainDialogOpened: { state: true },
 		_mainToastOpened: { state: true },
@@ -82,6 +85,7 @@ class PageDemo extends LitElement {
 		const urlParams = new URLSearchParams(window.location.search);
 		this.demoMode = false;
 		this.hasFooter = urlParams.has('hasFooter');
+		this.hasIframe = urlParams.get('hasIframe');
 		this.hasImmersiveHeaderActions = urlParams.has('hasImmersiveHeaderActions');
 		this.hasImmersiveHeaderIterator = urlParams.has('hasImmersiveHeaderIterator');
 		this.hasMainHeader = urlParams.has('hasMainHeader');
@@ -91,6 +95,7 @@ class PageDemo extends LitElement {
 		this.immersiveHeaderTitleType = urlParams.get('immersiveHeaderTitleType') || 'title-subtitle';
 		this.layout = urlParams.get('layout') || 'main-only';
 		this.widthType = urlParams.get('widthType') || 'normal';
+		this.sourceType = urlParams.get('sourceType') || 'url';
 		this._mainDialogOpened = false;
 		this._mainToastOpened = false;
 		this._sideNavDialogOpened = false;
@@ -169,6 +174,11 @@ class PageDemo extends LitElement {
 
 	#handleSideNavToastClose() {
 		this._sideNavToastOpened = false;
+	}
+
+	#handleSourceTypeChange(e) {
+		this.sourceType = e.target.value;
+		this.#updateUrlParam('sourceType', this.sourceType);
 	}
 
 	#handleSupportingDialogClose() {
@@ -263,6 +273,9 @@ class PageDemo extends LitElement {
 								${this.layout === 'side-nav' ? html`<d2l-switch text="Side Nav" data-key="hasSideNavHeader" @change="${this.#handleVisibilityChange}" ?on="${this.hasSideNavHeader}"></d2l-switch>` : nothing}
 								${this.layout === 'supporting' ? html`<d2l-switch text="Supporting" data-key="hasSupportingHeader" @change="${this.#handleVisibilityChange}" ?on="${this.hasSupportingHeader}"></d2l-switch>` : nothing}
 							</d2l-input-fieldset>
+							<d2l-input-fieldset label="iframe">
+								<d2l-switch text="On" data-key="hasIframe" @change="${this.#handleVisibilityChange}" ?on="${this.hasIframe}"></d2l-switch>
+							</d2l-input-fieldset>
 							<d2l-input-fieldset label="State Storage">
 								<d2l-button-subtle text="Clear" @click="${this.#handleClearStateStorage}"></d2l-button-subtle>
 							</d2l-input-fieldset>
@@ -304,184 +317,198 @@ class PageDemo extends LitElement {
 	}
 
 	#renderMainPanel() {
-		return html`
-			<d2l-page-main>
-				${this.hasMainHeader ? html`
-					<d2l-switch-visibility slot="header-start"></d2l-switch-visibility>
-					<d2l-filter slot="header-end">
-						<d2l-filter-dimension-set key="type" text="Activity Type" select-all>
-							<d2l-filter-dimension-set-value key="assignments" text="Assignments" selected></d2l-filter-dimension-set-value>
-							<d2l-filter-dimension-set-value key="quizzes" text="Quizzes" selected></d2l-filter-dimension-set-value>
-							<d2l-filter-dimension-set-value key="discussions" text="Discussions"></d2l-filter-dimension-set-value>
-							<d2l-filter-dimension-set-value key="content" text="Content Topics"></d2l-filter-dimension-set-value>
-						</d2l-filter-dimension-set>
-					</d2l-filter>
-					<d2l-button slot="header-end" primary @click="${this.#handleMainDialogOpen}">New Assignment</d2l-button>
-				` : nothing	}
-				
-				${this.#renderDemoMainControls()}
+		const mainContent = html`
+			${this.hasMainHeader ? html`
+				<d2l-switch-visibility slot="header-start"></d2l-switch-visibility>
+				<d2l-filter slot="header-end">
+					<d2l-filter-dimension-set key="type" text="Activity Type" select-all>
+						<d2l-filter-dimension-set-value key="assignments" text="Assignments" selected></d2l-filter-dimension-set-value>
+						<d2l-filter-dimension-set-value key="quizzes" text="Quizzes" selected></d2l-filter-dimension-set-value>
+						<d2l-filter-dimension-set-value key="discussions" text="Discussions"></d2l-filter-dimension-set-value>
+						<d2l-filter-dimension-set-value key="content" text="Content Topics"></d2l-filter-dimension-set-value>
+					</d2l-filter-dimension-set>
+				</d2l-filter>
+				<d2l-button slot="header-end" primary @click="${this.#handleMainDialogOpen}">New Assignment</d2l-button>
+			` : nothing	}
 
-				<h3>List with Sticky Controls (extend-separators)</h3>
-				<d2l-list extend-separators>
-					<d2l-list-controls slot="controls">
-						<d2l-selection-action icon="tier1:bookmark-hollow" text="Bookmark" requires-selection></d2l-selection-action>
-						<d2l-selection-action icon="tier1:gear" text="Settings"></d2l-selection-action>
-					</d2l-list-controls>
-					<d2l-list-item key="item-1" label="Introduction to Economics" selectable>
-						<d2l-list-item-content>
-							<div>Introduction to Economics</div>
-							<div slot="secondary">Chapter 1 — Fundamentals</div>
-							<div slot="supporting-info">Due: May 15, 2026</div>
-						</d2l-list-item-content>
-					</d2l-list-item>
-					<d2l-list-item key="item-2" label="Supply and Demand" selectable>
-						<d2l-list-item-content>
-							<div>Supply and Demand</div>
-							<div slot="secondary">Chapter 2 — Market Forces</div>
-							<div slot="supporting-info">Due: May 22, 2026</div>
-						</d2l-list-item-content>
-					</d2l-list-item>
-					<d2l-list-item key="item-3" label="Market Equilibrium" selectable>
-						<d2l-list-item-content>
-							<div>Market Equilibrium</div>
-							<div slot="secondary">Chapter 3 — Price Discovery</div>
-							<div slot="supporting-info">Due: May 29, 2026</div>
-						</d2l-list-item-content>
-					</d2l-list-item>
-				</d2l-list>
+			${this.#renderDemoMainControls()}
 
-				<h3>List with Sticky Controls (no extend-separators)</h3>
-				<d2l-list>
-					<d2l-list-controls slot="controls">
-						<d2l-selection-action icon="tier1:plus-default" text="Add"></d2l-selection-action>
-						<d2l-selection-action icon="tier1:delete" text="Delete" requires-selection></d2l-selection-action>
-					</d2l-list-controls>
-					<d2l-list-item key="assign-1" label="Assignment 1" selectable>
-						<d2l-list-item-content>
-							<div>Assignment 1: Research Proposal</div>
-							<div slot="secondary">Weight: 20%</div>
-							<div slot="supporting-info">Submissions: 14/30</div>
-						</d2l-list-item-content>
-					</d2l-list-item>
-					<d2l-list-item key="assign-2" label="Assignment 2" selectable>
-						<d2l-list-item-content>
-							<div>Assignment 2: Literature Review</div>
-							<div slot="secondary">Weight: 30%</div>
-							<div slot="supporting-info">Submissions: 8/30</div>
-						</d2l-list-item-content>
-					</d2l-list-item>
-					<d2l-list-item key="assign-3" label="Assignment 3" selectable>
-						<d2l-list-item-content>
-							<div>Assignment 3: Final Paper</div>
-							<div slot="secondary">Weight: 50%</div>
-							<div slot="supporting-info">Submissions: 0/30</div>
-						</d2l-list-item-content>
-					</d2l-list-item>
-				</d2l-list>
+			<h3>List with Sticky Controls (extend-separators)</h3>
+			<d2l-list extend-separators>
+				<d2l-list-controls slot="controls">
+					<d2l-selection-action icon="tier1:bookmark-hollow" text="Bookmark" requires-selection></d2l-selection-action>
+					<d2l-selection-action icon="tier1:gear" text="Settings"></d2l-selection-action>
+				</d2l-list-controls>
+				<d2l-list-item key="item-1" label="Introduction to Economics" selectable>
+					<d2l-list-item-content>
+						<div>Introduction to Economics</div>
+						<div slot="secondary">Chapter 1 — Fundamentals</div>
+						<div slot="supporting-info">Due: May 15, 2026</div>
+					</d2l-list-item-content>
+				</d2l-list-item>
+				<d2l-list-item key="item-2" label="Supply and Demand" selectable>
+					<d2l-list-item-content>
+						<div>Supply and Demand</div>
+						<div slot="secondary">Chapter 2 — Market Forces</div>
+						<div slot="supporting-info">Due: May 22, 2026</div>
+					</d2l-list-item-content>
+				</d2l-list-item>
+				<d2l-list-item key="item-3" label="Market Equilibrium" selectable>
+					<d2l-list-item-content>
+						<div>Market Equilibrium</div>
+						<div slot="secondary">Chapter 3 — Price Discovery</div>
+						<div slot="supporting-info">Due: May 29, 2026</div>
+					</d2l-list-item-content>
+				</d2l-list-item>
+			</d2l-list>
 
-				<h3>Table with Sticky Controls</h3>
-				<d2l-table-wrapper>
-					<d2l-table-controls slot="controls">
-						<d2l-selection-action icon="tier1:download" text="Export"></d2l-selection-action>
-						<d2l-selection-action icon="tier1:email" text="Email" requires-selection></d2l-selection-action>
-					</d2l-table-controls>
-					<table class="d2l-table">
-						<thead>
-							<tr>
-								<th>Course</th>
-								<th>Enrolled</th>
-								<th>Completion Rate</th>
-								<th>Avg Grade</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<th scope="row">Introduction to Biology</th>
-								<td>145</td>
-								<td>87%</td>
-								<td>B+</td>
-							</tr>
-							<tr>
-								<th scope="row">Advanced Chemistry</th>
-								<td>62</td>
-								<td>79%</td>
-								<td>B</td>
-							</tr>
-							<tr>
-								<th scope="row">World History</th>
-								<td>98</td>
-								<td>92%</td>
-								<td>A-</td>
-							</tr>
-						</tbody>
-					</table>
-				</d2l-table-wrapper>
+			<h3>List with Sticky Controls (no extend-separators)</h3>
+			<d2l-list>
+				<d2l-list-controls slot="controls">
+					<d2l-selection-action icon="tier1:plus-default" text="Add"></d2l-selection-action>
+					<d2l-selection-action icon="tier1:delete" text="Delete" requires-selection></d2l-selection-action>
+				</d2l-list-controls>
+				<d2l-list-item key="assign-1" label="Assignment 1" selectable>
+					<d2l-list-item-content>
+						<div>Assignment 1: Research Proposal</div>
+						<div slot="secondary">Weight: 20%</div>
+						<div slot="supporting-info">Submissions: 14/30</div>
+					</d2l-list-item-content>
+				</d2l-list-item>
+				<d2l-list-item key="assign-2" label="Assignment 2" selectable>
+					<d2l-list-item-content>
+						<div>Assignment 2: Literature Review</div>
+						<div slot="secondary">Weight: 30%</div>
+						<div slot="supporting-info">Submissions: 8/30</div>
+					</d2l-list-item-content>
+				</d2l-list-item>
+				<d2l-list-item key="assign-3" label="Assignment 3" selectable>
+					<d2l-list-item-content>
+						<div>Assignment 3: Final Paper</div>
+						<div slot="secondary">Weight: 50%</div>
+						<div slot="supporting-info">Submissions: 0/30</div>
+					</d2l-list-item-content>
+				</d2l-list-item>
+			</d2l-list>
 
-				<h3>Sticky Table</h3>
-				<d2l-table-wrapper sticky-headers sticky-headers-scroll-wrapper>
-					<table class="d2l-table">
-						<thead>
-							<tr>
-								<th>Student</th>
-								<th>Assignment 1</th>
-								<th>Assignment 2</th>
-								<th>Final Exam</th>
-								<th>Total</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<th scope="row">Alice Johnson</th>
-								<td>92</td>
-								<td>88</td>
-								<td>95</td>
-								<td>91.7</td>
-							</tr>
-							<tr>
-								<th scope="row">Bob Smith</th>
-								<td>85</td>
-								<td>79</td>
-								<td>82</td>
-								<td>82.0</td>
-							</tr>
-							<tr>
-								<th scope="row">Carol Davis</th>
-								<td>78</td>
-								<td>91</td>
-								<td>87</td>
-								<td>85.3</td>
-							</tr>
-							<tr>
-								<th scope="row">David Lee</th>
-								<td>95</td>
-								<td>93</td>
-								<td>90</td>
-								<td>92.7</td>
-							</tr>
-							<tr>
-								<th scope="row">Emily Chen</th>
-								<td>88</td>
-								<td>84</td>
-								<td>91</td>
-								<td>87.7</td>
-							</tr>
-						</tbody>
-					</table>
-				</d2l-table-wrapper>
-				<div style="align-items: end; display: flex; height: 500px;">End of Content</div>
-				<d2l-dialog id="main-dialog" title-text="New Assignment" ?opened="${this._mainDialogOpened}" @d2l-dialog-close="${this.#handleMainDialogClose}">
-					<div style="display: flex; flex-direction: column; gap: 0.75rem;">
-						<d2l-input-text label="Assignment Name" value=""></d2l-input-text>
-						<d2l-input-number label="Points" value="100"></d2l-input-number>
-						<d2l-input-date label="Due Date"></d2l-input-date>
-						<d2l-input-checkbox>Allow late submissions</d2l-input-checkbox>
-					</div>
-					<d2l-button slot="footer" primary data-dialog-action="create">Create</d2l-button>
-					<d2l-button slot="footer" data-dialog-action>Cancel</d2l-button>
-				</d2l-dialog>
-				<d2l-alert-toast type="success" ?open="${this._mainToastOpened}" @d2l-alert-toast-close="${this.#handleMainToastClose}">Assignment saved.</d2l-alert-toast>
-			</d2l-page-main>
+			<h3>Table with Sticky Controls</h3>
+			<d2l-table-wrapper>
+				<d2l-table-controls slot="controls">
+					<d2l-selection-action icon="tier1:download" text="Export"></d2l-selection-action>
+					<d2l-selection-action icon="tier1:email" text="Email" requires-selection></d2l-selection-action>
+				</d2l-table-controls>
+				<table class="d2l-table">
+					<thead>
+						<tr>
+							<th>Course</th>
+							<th>Enrolled</th>
+							<th>Completion Rate</th>
+							<th>Avg Grade</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Introduction to Biology</th>
+							<td>145</td>
+							<td>87%</td>
+							<td>B+</td>
+						</tr>
+						<tr>
+							<th scope="row">Advanced Chemistry</th>
+							<td>62</td>
+							<td>79%</td>
+							<td>B</td>
+						</tr>
+						<tr>
+							<th scope="row">World History</th>
+							<td>98</td>
+							<td>92%</td>
+							<td>A-</td>
+						</tr>
+					</tbody>
+				</table>
+			</d2l-table-wrapper>
+
+			<h3>Sticky Table</h3>
+			<d2l-table-wrapper sticky-headers sticky-headers-scroll-wrapper>
+				<table class="d2l-table">
+					<thead>
+						<tr>
+							<th>Student</th>
+							<th>Assignment 1</th>
+							<th>Assignment 2</th>
+							<th>Final Exam</th>
+							<th>Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Alice Johnson</th>
+							<td>92</td>
+							<td>88</td>
+							<td>95</td>
+							<td>91.7</td>
+						</tr>
+						<tr>
+							<th scope="row">Bob Smith</th>
+							<td>85</td>
+							<td>79</td>
+							<td>82</td>
+							<td>82.0</td>
+						</tr>
+						<tr>
+							<th scope="row">Carol Davis</th>
+							<td>78</td>
+							<td>91</td>
+							<td>87</td>
+							<td>85.3</td>
+						</tr>
+						<tr>
+							<th scope="row">David Lee</th>
+							<td>95</td>
+							<td>93</td>
+							<td>90</td>
+							<td>92.7</td>
+						</tr>
+						<tr>
+							<th scope="row">Emily Chen</th>
+							<td>88</td>
+							<td>84</td>
+							<td>91</td>
+							<td>87.7</td>
+						</tr>
+					</tbody>
+				</table>
+			</d2l-table-wrapper>
+			<div style="align-items: end; display: flex; height: 500px;">End of Content</div>
+			<d2l-dialog id="main-dialog" title-text="New Assignment" ?opened="${this._mainDialogOpened}" @d2l-dialog-close="${this.#handleMainDialogClose}">
+				<div style="display: flex; flex-direction: column; gap: 0.75rem;">
+					<d2l-input-text label="Assignment Name" value=""></d2l-input-text>
+					<d2l-input-number label="Points" value="100"></d2l-input-number>
+					<d2l-input-date label="Due Date"></d2l-input-date>
+					<d2l-input-checkbox>Allow late submissions</d2l-input-checkbox>
+				</div>
+				<d2l-button slot="footer" primary data-dialog-action="create">Create</d2l-button>
+				<d2l-button slot="footer" data-dialog-action>Cancel</d2l-button>
+			</d2l-dialog>
+			<d2l-alert-toast type="success" ?open="${this._mainToastOpened}" @d2l-alert-toast-close="${this.#handleMainToastClose}">Assignment saved.</d2l-alert-toast>
 		`;
+
+		const srcdoc = this.sourceType === 'html' ? html`${mainContent}<script type="module" src="./page-component.js"></script>` : null;
+
+		return this.hasIframe ?
+			html`
+				<d2l-page-iframe src="http://localhost:8001" .srcdoc="${srcdoc}">
+					<d2l-switch slot="header-start" text="iframe" data-key="hasIframe" @change="${this.#handleVisibilityChange}" ?on="${this.hasIframe}"></d2l-switch>
+					<label slot="header-end">
+						<span class="d2l-input-label">Source Type</span>
+						<select class="d2l-input-select" @change="${this.#handleSourceTypeChange}">
+							<option value="url" ?selected="${this.sourceType === 'url'}">URL (src)</option>
+							<option value="html" ?selected="${this.sourceType === 'html'}">HTML (srcdoc)</option>
+						</select>
+					</label>
+				</d2l-page-iframe>
+			` : html`<d2l-page-main>${mainContent}</d2l-page-main>`;
 	}
 
 	#renderSideNavPanel() {
