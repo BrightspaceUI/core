@@ -59,11 +59,14 @@ class PageIframe extends PagePanelMixin(LitElement) {
 
 		switch (event.data?.type) {
 			case MESSAGE_TYPES.ready:
+				iframe.setAttribute('scrolling', 'no');
 				this.#postInit(event.source, event.origin);
 				this.#handleNavigation(event.data);
 				break;
 			case MESSAGE_TYPES.resize:
 				if (!Number.isFinite(event.data.height)) return;
+				// ready can arrive before the iframe's load event resets the attribute, so set it again here
+				iframe.setAttribute('scrolling', 'no');
 				this._canResize = true;
 				this.shadowRoot.querySelector('.panel').style.height = `${event.data.height}px`;
 				this.#applyScrollRestore();
@@ -149,8 +152,11 @@ class PageIframe extends PagePanelMixin(LitElement) {
 	#handleIframeLoad({ target }) {
 		this._canResize = Boolean(target.contentDocument); // null when cross-origin
 		if (this._canResize && this.resize) {
+			target.setAttribute('scrolling', 'no');
 			this.#injectLoader(target.contentDocument);
 		} else {
+			// cross-origin pages get this back once they report in
+			target.removeAttribute('scrolling');
 			this.shadowRoot.querySelector('.panel').style.height = 'revert-rule';
 		}
 		// Cross-origin pages include the loader themselves, so always invite them to start reporting
