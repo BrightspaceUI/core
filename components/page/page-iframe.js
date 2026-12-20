@@ -29,7 +29,8 @@ class PageIframe extends PagePanelMixin(LitElement) {
 			min-height: calc(100vh - var(--d2l-page-header-height, 0) - var(--d2l-page-panel-header-height, 0));
 			padding: 0;
 		}
-		:host(:not([_can-resize])) .panel {
+		:host(:not([_can-resize])) .panel,
+		:host(:not([resize])) .panel {
 			height: calc(100vh
 				- var(--d2l-page-header-height, 0)
 				- var(--d2l-page-panel-header-height, 0)

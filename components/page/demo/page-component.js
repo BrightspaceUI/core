@@ -273,7 +273,7 @@ class PageDemo extends LitElement {
 								${this.layout === 'side-nav' ? html`<d2l-switch text="Side Nav" data-key="hasSideNavHeader" @change="${this.#handleVisibilityChange}" ?on="${this.hasSideNavHeader}"></d2l-switch>` : nothing}
 								${this.layout === 'supporting' ? html`<d2l-switch text="Supporting" data-key="hasSupportingHeader" @change="${this.#handleVisibilityChange}" ?on="${this.hasSupportingHeader}"></d2l-switch>` : nothing}
 							</d2l-input-fieldset>
-							<d2l-input-fieldset label="iframe">
+							<d2l-input-fieldset label="Framed">
 								<d2l-switch text="On" data-key="hasIframe" @change="${this.#handleVisibilityChange}" ?on="${this.hasIframe}"></d2l-switch>
 							</d2l-input-fieldset>
 							<d2l-input-fieldset label="State Storage">
@@ -499,7 +499,7 @@ class PageDemo extends LitElement {
 		return this.hasIframe ?
 			html`
 				<d2l-page-iframe src="http://localhost:8001" .srcdoc="${srcdoc}" resize>
-					<d2l-switch slot="header-start" text="iframe" data-key="hasIframe" @change="${this.#handleVisibilityChange}" ?on="${this.hasIframe}"></d2l-switch>
+					<d2l-switch slot="header-start" text="Framed" data-key="hasIframe" @change="${this.#handleVisibilityChange}" ?on="${this.hasIframe}"></d2l-switch>
 					<label slot="header-end">
 						<span class="d2l-input-label">Source Type</span>
 						<select class="d2l-input-select" @change="${this.#handleSourceTypeChange}">
