@@ -8,6 +8,9 @@ const MESSAGE_TYPES = {
 	resize: 'd2l-page-iframe-resize'
 };
 
+// How long to keep retrying a back/forward scroll restore while the iframe content grows to its full height
+const SCROLL_RESTORE_TIMEOUT = 2000;
+
 /**
  * Component to be placed in the main default slot of d2l-page, providing a panel with optional header
  * @slot - The main content of the main page panel
@@ -41,7 +44,12 @@ class PageIframe extends PagePanelMixin(LitElement) {
 		}
 	`];
 
+	#currentUrl;
+	#lastRestoredY = 0;
+	#pendingRestore;
 	#resizeObserver;
+	#restoreTimeout;
+	#scrollPositions = new Map();
 
 	#handleMessage = event => {
 		if (!this.resize) return;
@@ -52,13 +60,23 @@ class PageIframe extends PagePanelMixin(LitElement) {
 		switch (event.data?.type) {
 			case MESSAGE_TYPES.ready:
 				this.#postInit(event.source, event.origin);
+				this.#handleNavigation(event.data);
 				break;
 			case MESSAGE_TYPES.resize:
 				if (!Number.isFinite(event.data.height)) return;
 				this._canResize = true;
 				this.shadowRoot.querySelector('.panel').style.height = `${event.data.height}px`;
+				this.#applyScrollRestore();
 				break;
 		}
+	};
+
+	#handleScroll = () => {
+		// While restoring, a scroll that doesn't match our last programmatic one means the user took over
+		if (this.#pendingRestore && Math.abs(window.scrollY - this.#lastRestoredY) > 1) this.#cancelScrollRestore();
+		// Don't record intermediate positions while restoring: content may not be tall enough yet
+		if (this.#pendingRestore || this.#currentUrl === undefined) return;
+		this.#scrollPositions.set(this.#currentUrl, window.scrollY);
 	};
 
 	constructor() {
@@ -78,11 +96,14 @@ class PageIframe extends PagePanelMixin(LitElement) {
 	connectedCallback() {
 		super.connectedCallback();
 		window.addEventListener('message', this.#handleMessage);
+		window.addEventListener('scroll', this.#handleScroll, { passive: true });
 	}
 
 	disconnectedCallback() {
 		super.disconnectedCallback();
 		window.removeEventListener('message', this.#handleMessage);
+		window.removeEventListener('scroll', this.#handleScroll);
+		this.#cancelScrollRestore();
 		this.#resizeObserver.disconnect();
 	}
 
@@ -111,6 +132,20 @@ class PageIframe extends PagePanelMixin(LitElement) {
 		`);
 	}
 
+	#applyScrollRestore() {
+		if (!this.#pendingRestore) return;
+		const { top } = this.#pendingRestore;
+		window.scrollTo({ top, behavior: 'instant' });
+		// the browser clamps to what is currently scrollable, so remember where we actually ended up
+		this.#lastRestoredY = window.scrollY;
+		if (Math.abs(this.#lastRestoredY - top) < 1) this.#cancelScrollRestore();
+	}
+
+	#cancelScrollRestore() {
+		clearTimeout(this.#restoreTimeout);
+		this.#pendingRestore = undefined;
+	}
+
 	#handleIframeLoad({ target }) {
 		this._canResize = Boolean(target.contentDocument); // null when cross-origin
 		if (this._canResize && this.resize) {
@@ -120,6 +155,25 @@ class PageIframe extends PagePanelMixin(LitElement) {
 		}
 		// Cross-origin pages include the loader themselves, so always invite them to start reporting
 		if (this.resize) this.#postInit(target.contentWindow, '*');
+	}
+
+	#handleNavigation({ url, navigationType }) {
+		if (typeof url !== 'string') return;
+		const isInitialLoad = this.#currentUrl === undefined;
+		this.#cancelScrollRestore();
+		// set before scrolling so the resulting scroll event is recorded against the new page
+		this.#currentUrl = url;
+
+		if (navigationType === 'back_forward') {
+			const top = this.#scrollPositions.get(url);
+			if (top === undefined) return;
+			this.#pendingRestore = { top };
+			this.#restoreTimeout = setTimeout(() => this.#cancelScrollRestore(), SCROLL_RESTORE_TIMEOUT);
+			this.#applyScrollRestore();
+		} else if (navigationType === 'navigate' && !isInitialLoad) {
+			// The iframe is sized to its content, so the host scrolls; a new page should start at the top
+			window.scrollTo({ top: 0, behavior: 'instant' });
+		}
 	}
 
 	#injectLoader(doc) {
