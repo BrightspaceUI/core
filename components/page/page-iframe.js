@@ -24,9 +24,9 @@ class PageIframe extends PagePanelMixin(LitElement) {
 			top: var(--d2l-page-header-height, 0);
 		}
 		.panel {
-			height: calc(100vh - var(--d2l-page-header-height) - var(--d2l-page-panel-header-height, 0));
+			height: calc(100vh - var(--d2l-page-header-height, 0) - var(--d2l-page-panel-header-height, 0));
 			line-height: 0;
-			min-height: calc(100vh - var(--d2l-page-header-height) - var(--d2l-page-panel-header-height, 0));
+			min-height: calc(100vh - var(--d2l-page-header-height, 0) - var(--d2l-page-panel-header-height, 0));
 			padding: 0;
 		}
 		:host(:not([_can-resize])) .panel {
