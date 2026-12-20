@@ -2,6 +2,44 @@ import { css, html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { PagePanelMixin, pagePanelStyles } from './page-panel-mixin.js';
 
+const RESIZE_MESSAGE_TYPE = 'd2l-page-iframe-resize';
+
+/**
+ * Runs inside the iframe (injected as a script). Reports the content height to the host
+ * whenever it changes. Must be fully self-contained since it is serialized via toString().
+ */
+function observeContentHeight({ type, hostOrigin }) {
+	const root = document.documentElement;
+	const body = document.body;
+	if (!body) return;
+
+	let lastHeight;
+
+	const getHeight = () => {
+		// scrollHeight is never smaller than the viewport, so only trust it when content overflows;
+		// otherwise the bounding rects let the height shrink back down.
+		const rootScrollHeight = root.scrollHeight > root.clientHeight ? root.scrollHeight : 0;
+		const bodyScrollHeight = body.scrollHeight > body.clientHeight ? body.scrollHeight : 0;
+		return Math.ceil(Math.max(
+			rootScrollHeight,
+			bodyScrollHeight,
+			root.getBoundingClientRect().height,
+			body.getBoundingClientRect().height
+		));
+	};
+
+	const report = () => {
+		const height = getHeight();
+		if (height === lastHeight) return;
+		lastHeight = height;
+		window.parent.postMessage({ type, height }, hostOrigin);
+	};
+
+	const observer = new ResizeObserver(report);
+	observer.observe(root);
+	observer.observe(body);
+}
+
 /**
  * Component to be placed in the main default slot of d2l-page, providing a panel with optional header
  * @slot - The main content of the main page panel
@@ -37,9 +75,17 @@ class PageIframe extends PagePanelMixin(LitElement) {
 
 	#resizeObserver;
 
+	#handleMessage = event => {
+		const iframe = this.shadowRoot?.querySelector('iframe');
+		if (!iframe || event.source !== iframe.contentWindow || event.origin !== window.location.origin) return;
+		if (event.data?.type !== RESIZE_MESSAGE_TYPE || !Number.isFinite(event.data.height)) return;
+		this.shadowRoot.querySelector('.panel').style.height = `${event.data.height}px`;
+	};
+
 	constructor() {
 		super();
 		this._canResize = false;
+		this.resize = false;
 
 		this.#resizeObserver = new ResizeObserver(entries => {
 			for (const entry of entries) {
@@ -50,12 +96,19 @@ class PageIframe extends PagePanelMixin(LitElement) {
 		});
 	}
 
+	connectedCallback() {
+		super.connectedCallback();
+		window.addEventListener('message', this.#handleMessage);
+	}
+
 	disconnectedCallback() {
 		super.disconnectedCallback();
+		window.removeEventListener('message', this.#handleMessage);
 		this.#resizeObserver.disconnect();
 	}
 
 	static properties = {
+		resize: { type: Boolean, attribute: 'resize' },
 		src: { type: String, attribute: 'src' },
 		srcdoc: { type: Object, attribute: 'srcdoc' },
 		_canResize: { type: Boolean, attribute: '_can-resize', reflect: true },
@@ -80,14 +133,19 @@ class PageIframe extends PagePanelMixin(LitElement) {
 	}
 
 	#handleIframeLoad({ target }) {
-		debugger;
-		this.shadowRoot.querySelector('.panel').style.height = 'revert-rule';
-		this._canResize = Boolean(target.contentDocument);
-		this.#initResizing(target);
+		this._canResize = Boolean(target.contentDocument); // null when cross-origin
+		if (this._canResize && this.resize) {
+			this.#initResizing(target.contentDocument);
+		} else {
+			this.shadowRoot.querySelector('.panel').style.height = 'revert-rule';
+		}
 	}
 
-	#initResizing(iframe) {
-		this.shadowRoot.querySelector('.panel').style.height = `${iframe.contentDocument.documentElement.scrollHeight + 1}px`;
+	#initResizing(doc) {
+		const script = doc.createElement('script');
+		script.textContent = `(${observeContentHeight})(${JSON.stringify({ type: RESIZE_MESSAGE_TYPE, hostOrigin: window.location.origin })});`;
+		(doc.head ?? doc.documentElement).appendChild(script);
+		script.remove();
 	}
 
 	#toHtmlString(value) {
