@@ -2,7 +2,7 @@
 	"browsers": [
 		{
 			"name": "Chromium",
-			"version": 159
+			"version": 160
 		}
 	],
 	"system": {
