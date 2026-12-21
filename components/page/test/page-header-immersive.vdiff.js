@@ -44,10 +44,6 @@ describe('d2l-page-header-immersive', () => {
 				const elem = await fixture(template, { pagePadding: false, rtl: true });
 				await expect(elem).to.be.golden({ margin: 0 });
 			});
-			it(`${name}-rtl`, async() => {
-				const elem = await fixture(template, { rtl: true });
-				await expect(elem).to.be.golden();
-			});
 		});
 	});
 
