@@ -32,7 +32,8 @@ describe('d2l-page-header-immersive', () => {
 				PAGE_PADDING_SM_BREAKPOINT,
 				IMMERSIVE_ACTION_PADDING_MD_BREAKPOINT,
 				IMMERSIVE_LAYOUT_PADDING_MD_BREAKPOINT,
-				IMMERSIVE_ACTION_PADDING_SM_BREAKPOINT
+				IMMERSIVE_ACTION_PADDING_SM_BREAKPOINT,
+				320
 			].forEach(width => {
 				it(`${name}-${width}`, async() => {
 					const elem = await fixture(template, { pagePadding: false, viewport: { width } });
