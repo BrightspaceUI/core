@@ -33,6 +33,7 @@ export const pageHeaderImmersiveFixtures = {
 	actionsNoTitle: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveActionsDemo}</d2l-page-header-immersive>`),
 	actionsIteratorTitle: wrap(html`<d2l-page-header-immersive slot="header" title-text="Assignment 1" subtitle-text="Introduction to Economics">${pageHeaderImmersiveActionsDemo}${pageHeaderImmersiveIteratorDemo}</d2l-page-header-immersive>`),
 	actionsIteratorNoTitle: wrap(html`<d2l-page-header-immersive slot="header">${pageHeaderImmersiveActionsDemo}${pageHeaderImmersiveIteratorDemo}</d2l-page-header-immersive>`),
+	actionsHidden: wrap(html`<d2l-page-header-immersive title-text="Assignment 1" slot="header"><d2l-button-icon icon="tier1:edit" text="Edit" slot="actions" hidden></d2l-button-icon></d2l-page-header-immersive>`),
 	backCustomText: wrap(html`<d2l-page-header-immersive slot="header" back-custom-text="Back to Course"></d2l-page-header-immersive>`),
 	backHref: wrap(html`<d2l-page-header-immersive slot="header" back-href="/go/back"></d2l-page-header-immersive>`),
 	backOnly: wrap(html`<d2l-page-header-immersive slot="header"></d2l-page-header-immersive>`),

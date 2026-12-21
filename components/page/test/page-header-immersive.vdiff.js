@@ -4,6 +4,17 @@ import { IMMERSIVE_ACTION_PADDING_MD_BREAKPOINT, IMMERSIVE_ACTION_PADDING_SM_BRE
 
 describe('d2l-page-header-immersive', () => {
 
+	describe('actions', () => {
+		[
+			{ name: 'hidden', template: pageHeaderImmersiveFixtures.actionsHidden }
+		].forEach(({ name, template }) => {
+			it(name, async() => {
+				const elem = await fixture(template, { pagePadding: false });
+				await expect(elem).to.be.golden({ margin: 0 });
+			});
+		});
+	});
+
 	describe('layout', () => {
 		[
 			{ name: 'title-actions-iterator', template: pageHeaderImmersiveFixtures.actionsIteratorTitle },
