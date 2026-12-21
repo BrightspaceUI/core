@@ -59,7 +59,7 @@ class Alert extends LocalizeCoreElement(LitElement) {
 			box-sizing: border-box;
 			display: flex;
 			flex: 1;
-			${removeMaxWidthFlag ? css`` : css`max-width: 710px`}; /* remove this line when cleaning up alert-remove-max-width */
+			${removeMaxWidthFlag ? css`` : css`max-width: 710px;`} /* remove this line when cleaning up alert-remove-max-width */
 			position: relative;
 			width: 100%;
 		}
