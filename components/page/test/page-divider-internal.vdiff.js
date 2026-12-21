@@ -2,7 +2,8 @@ import { addMarkers, clearStoredPanelState, openPanel, scrollBody, scrollPanel, 
 import { AUTO_COLLAPSE_WIDTH_FACTOR, AUTO_EXPAND_WIDTH_FACTOR, DIVIDER_WIDTH, KEYBOARD_STEP, KEYBOARD_STEP_LARGE } from '../page-divider-internal.js';
 import { clickAt, expect, fixture, nextFrame } from '@brightspace-ui/testing';
 import { clickDivider, clickDividerArrow, clickDividerHandle, dragDividerBy, dragDividerHandleBy, focusDivider, forceDividerActive, hoverDivider, hoverDividerArrow, hoverDividerHandle, pageDividerFixtures, pressKeyDivider } from './page-divider-internal-fixtures.js';
-import { DIVIDER_GUTTER_WIDTH, HIDE_ARROWS_BREAKPOINT, MAIN_MIN_WIDTH, PANEL_MIN_WIDTH, SIDE_NAV_DEFAULT_WIDTH, supportingDefaultWidth, supportingOverlayDefaultWidth } from '../page.js';
+import { DIVIDER_GUTTER_WIDTH, MAIN_MIN_WIDTH, PANEL_MIN_WIDTH, SIDE_NAV_DEFAULT_WIDTH, supportingDefaultWidth, supportingOverlayDefaultWidth } from '../page.js';
+import { PAGE_HIDE_ARROWS_BREAKPOINT } from '../page-breakpoints.js';
 
 describe('page-divider-internal', () => {
 
@@ -777,7 +778,7 @@ describe('page-divider-internal', () => {
 
 			].forEach(test => {
 				it(test.name, async() => {
-					const elem = await fixture(test.fixture, { pagePadding: false, viewport: { width: HIDE_ARROWS_BREAKPOINT - 1, height: 400 } });
+					const elem = await fixture(test.fixture, { pagePadding: false, viewport: { width: PAGE_HIDE_ARROWS_BREAKPOINT - 1, height: 400 } });
 					await openPanel(elem, 'side-nav-overlay');
 					await focusDivider(elem, 'side-nav-overlay');
 					await expect(elem).to.be.golden({ margin: 0 });
