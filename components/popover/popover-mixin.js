@@ -507,7 +507,6 @@ export const PopoverMixin = superclass => class extends superclass {
 
 			/** @ignore */
 			this.dispatchEvent(new CustomEvent('d2l-popover-position', { bubbles: true, composed: true }));
-
 			return;
 		}
 
@@ -744,6 +743,7 @@ export const PopoverMixin = superclass => class extends superclass {
 	#firstOpen = true;
 	#ifrauContextInfo;
 	#mediaQueryList;
+	#openerResizeObserver;
 
 	#handleAncestorMutation = (mutations) => {
 		if (!this._opener) return;
@@ -885,6 +885,14 @@ export const PopoverMixin = superclass => class extends superclass {
 		}, { threshold: 0 }); // 0-1 (0 -> intersection requires any pixel visible, 1 -> intersection requires all pixels visible)
 		if (this._opener) {
 			this._openerIntersectionObserver.observe(this._opener);
+		}
+		if (useNewPopoverPositioning && this._opener) {
+			let initial = true;
+			this.#openerResizeObserver = new ResizeObserver(() => {
+				if (!initial) this.#reposition();
+				initial = false;
+			});
+			this.#openerResizeObserver.observe(this._opener);
 		}
 
 	}
@@ -1357,6 +1365,7 @@ export const PopoverMixin = superclass => class extends superclass {
 		if (this._opener) {
 			this._openerIntersectionObserver?.unobserve(this._opener);
 		}
+		this.#openerResizeObserver?.disconnect();
 		this._scrollablesObserved?.forEach(node => {
 			node.removeEventListener('scroll', this.#reposition);
 		});
