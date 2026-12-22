@@ -1,6 +1,15 @@
 import { expect, fixture, focusElem, hoverElem, html } from '@brightspace-ui/testing';
 import { getBackLink, pageHeaderImmersiveFixtures } from './page-header-immersive-fixtures.js';
-import { IMMERSIVE_ACTION_PADDING_MD_BREAKPOINT, IMMERSIVE_ACTION_PADDING_SM_BREAKPOINT, IMMERSIVE_BACK_HIDE_BREAKPOINT, IMMERSIVE_BACK_REDUCE_BREAKPOINT, IMMERSIVE_LAYOUT_PADDING_MD_BREAKPOINT, IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT, PAGE_PADDING_SM_BREAKPOINT } from '../page-breakpoints.js';
+import {
+	IMMERSIVE_ACTION_PADDING_MD_BREAKPOINT,
+	IMMERSIVE_ACTION_PADDING_SM_BREAKPOINT,
+	IMMERSIVE_BACK_HIDE_BREAKPOINT,
+	IMMERSIVE_BACK_REDUCE_BREAKPOINT,
+	IMMERSIVE_LAYOUT_PADDING_MD_BREAKPOINT,
+	IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT,
+	IMMERSIVE_TITLE_FONT_REDUCE_BREAKPOINT,
+	PAGE_PADDING_SM_BREAKPOINT
+} from '../page-breakpoints.js';
 
 describe('d2l-page-header-immersive', () => {
 
@@ -20,7 +29,7 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'title-actions-iterator', template: pageHeaderImmersiveFixtures.actionsIteratorTitle },
 			{ name: 'title-actions', template: pageHeaderImmersiveFixtures.actionsTitle },
 			{ name: 'title-iterator', template: pageHeaderImmersiveFixtures.iteratorTitle },
-			{ name: 'title', template: pageHeaderImmersiveFixtures.titleOnly },
+			{ name: 'title-only', template: pageHeaderImmersiveFixtures.titleOnly },
 			{ name: 'actions-iterator', template: pageHeaderImmersiveFixtures.actionsIteratorNoTitle },
 			{ name: 'actions-only', template: pageHeaderImmersiveFixtures.actionsNoTitle },
 			{ name: 'iterator-only', template: pageHeaderImmersiveFixtures.iteratorNoTitle },
@@ -54,6 +63,7 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'title-only', template: pageHeaderImmersiveFixtures.titleOnly },
 			{ name: 'overflow', template: pageHeaderImmersiveFixtures.titleOverflow },
 			{ name: 'title-subtitle', template: pageHeaderImmersiveFixtures.titleSubtitle },
+			{ name: 'title-subtitle-font-decrease', template: pageHeaderImmersiveFixtures.titleSubtitle, width: IMMERSIVE_TITLE_FONT_REDUCE_BREAKPOINT },
 			{ name: 'hidden', template: pageHeaderImmersiveFixtures.titleSubtitle, width: 200 }
 		].forEach(({ name, template, width }) => {
 			it(name, async() => {
@@ -66,10 +76,9 @@ describe('d2l-page-header-immersive', () => {
 	describe('back', () => {
 
 		[
-			{ name: 'custom-text', template: pageHeaderImmersiveFixtures.backCustomText },
-			{ name: 'only', template: pageHeaderImmersiveFixtures.backOnly },
-			{ name: 'short', template: pageHeaderImmersiveFixtures.backCustomText, width: IMMERSIVE_BACK_REDUCE_BREAKPOINT },
-			{ name: 'compact', template: pageHeaderImmersiveFixtures.backOnly, width: IMMERSIVE_BACK_HIDE_BREAKPOINT },
+			{ name: 'custom-text-wide', template: pageHeaderImmersiveFixtures.backCustomText, width: WIDTH_WIDEST },
+			{ name: 'custom-text-reduced', template: pageHeaderImmersiveFixtures.backCustomText, width: IMMERSIVE_BACK_REDUCE_BREAKPOINT },
+			{ name: 'text-hidden', template: pageHeaderImmersiveFixtures.backOnly, width: IMMERSIVE_BACK_HIDE_BREAKPOINT },
 			{ name: 'hover', template: pageHeaderImmersiveFixtures.backOnly, action: hoverElem },
 			{ name: 'focus', template: pageHeaderImmersiveFixtures.backOnly, action: focusElem }
 		].forEach(({ name, template, action, width }) => {
