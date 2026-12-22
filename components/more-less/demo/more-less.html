@@ -8,7 +8,6 @@
 			import '../../demo/demo-page.js';
 			import '../more-less.js';
 			import './more-less-test.js';
-			import './more-less-dynamic-height-test.js';
 		</script>
 	</head>
 	<body unresolved>
@@ -55,19 +54,18 @@
 				</template>
 			</d2l-demo-snippet>
 
-			<h2>More-less dynamic height change (breakpoints)</h2>
+			<h2>More-less dynamic height change</h2>
 
 			<d2l-demo-snippet>
 				<template>
-					<d2l-more-less-dynamic-height-test breakpoints></d2l-more-less-dynamic-height-test>
-				</template>
-			</d2l-demo-snippet>
+					<button id="change-height" onclick="document.getElementById('dynamic').height='15rem';">Change Height</button>
+					<button id="reset-height" onclick="document.getElementById('dynamic').height='4em';">Reset Height</button>
+					<hr>
+					<d2l-more-less id="dynamic">
+						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
 
-			<h2>More-less dynamic height change (buttons)</h2>
-
-			<d2l-demo-snippet>
-				<template>
-					<d2l-more-less-dynamic-height-test></d2l-more-less-dynamic-height-test>
+						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+					</d2l-more-less>
 				</template>
 			</d2l-demo-snippet>
 
