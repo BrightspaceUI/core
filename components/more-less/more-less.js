@@ -34,7 +34,7 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		 * The maximum height of the content when in "less" state
 		 * @type {string}
 		 */
-		height: { type: String },
+		height: { type: String, reflect: true },
 
 		/**
 		 * Whether the component is active or inactive
@@ -150,6 +150,11 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 				h-align="${ifDefined(this.hAlign)}">
 			</d2l-button-subtle>
 		`;
+	}
+
+	setHeight(height) {
+		this.height = height;
+		if (!this.expanded) this.__maxHeight = this.height;
 	}
 
 	__adjustToContent() {

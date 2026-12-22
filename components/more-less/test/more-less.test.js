@@ -60,6 +60,13 @@ describe('d2l-more-less', () => {
 			adjustToContentSpy.restore();
 		});
 
+		it('should change the height of collapsed state', async() => {
+			expect(elem.height).to.equal('4em'); // default height
+			elem.setHeight('16em');
+			await elem.updateComplete;
+			expect(elem.height).to.equal('16em');
+		});
+
 	});
 
 });
