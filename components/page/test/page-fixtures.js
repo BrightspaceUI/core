@@ -4,6 +4,7 @@ import '../page-header-immersive.js';
 import '../page-main.js';
 import '../page-side-nav.js';
 import '../page-supporting.js';
+import '../demo/page-header-immersive-demo.js';
 import { html, nothing, render } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { nextFrame } from '@brightspace-ui/testing';
@@ -67,7 +68,7 @@ const fullHeader = html`
 `;
 
 const immersiveHeader = html`
-	<d2l-page-header-immersive slot="header" title-text="Assignment 1" subtitle-text="Introduction to Economics"></d2l-page-header-immersive>
+	<d2l-page-header-immersive-demo slot="header"></d2l-page-header-immersive-demo>
 `;
 
 const panelContents = (color, height, label) => {
