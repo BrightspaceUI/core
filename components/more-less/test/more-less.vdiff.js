@@ -81,6 +81,13 @@ describe('more-less', () => {
 		await expect(elem).to.be.golden();
 	});
 
+	it('with custom height after rendered', async() => {
+		const elem = await fixture(html`<d2l-more-less>${content()}</d2l-more-less>`, { viewport });
+		elem.height = '8em';
+		await nextFrame();
+		await expect(elem).to.be.golden();
+	});
+
 	it('with custom blur', async() => {
 		const elem = await fixture(html`
 			<div style="background-color: #ff0000; padding: 10px;">

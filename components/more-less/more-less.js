@@ -34,7 +34,7 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		 * The maximum height of the content when in "less" state
 		 * @type {string}
 		 */
-		height: { type: String, reflect: true },
+		height: { type: String },
 
 		/**
 		 * Whether the component is active or inactive
@@ -152,9 +152,10 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		`;
 	}
 
-	setHeight(height) {
-		this.height = height;
-		if (!this.expanded) this.__maxHeight = this.height;
+	willUpdate(changedProperties) {
+		if (changedProperties.has('height')) {
+			if (!this.expanded) this.__maxHeight = this.height;
+		}
 	}
 
 	__adjustToContent() {
