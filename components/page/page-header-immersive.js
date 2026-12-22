@@ -6,7 +6,7 @@ import { bodyCompactStyles, heading3Styles, labelStyles } from '../typography/st
 import { createRef, ref } from 'lit/directives/ref.js';
 import { css, html, LitElement } from 'lit';
 import { highlightBorderStyles, highlightLinkStyles } from './page-header-styles.js';
-import { IMMERSIVE_BACK_HIDE_BREAKPOINT, IMMERSIVE_BACK_REDUCE_BREAKPOINT } from './page-breakpoints.js';
+import { IMMERSIVE_BACK_HIDE_BREAKPOINT, IMMERSIVE_BACK_REDUCE_BREAKPOINT, IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT } from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
 import { offscreenStyles } from '../offscreen/offscreen.js';
@@ -42,10 +42,18 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			display: none;
 		}
 		.container {
+			--d2l-page-header-immersive-container-separator: 1px solid var(--d2l-color-gypsum);
+			--d2l-page-header-immersive-container-gap: ${CONTAINER_GAP}px;
 			align-items: stretch;
 			display: flex;
 			gap: ${CONTAINER_GAP}px;
 			height: 3.1rem;
+		}
+		@media (max-width: ${IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT}px) {
+			.container {
+				--d2l-page-header-immersive-container-separator: none;
+				--d2l-page-header-immersive-container-gap: 0;
+			}
 		}
 		.title {
 			flex: 0 1 auto;
@@ -61,11 +69,11 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		}
 		.title,
 		.actions-iterator-wrapper.has-title {
-			border-inline-start: 1px solid var(--d2l-color-gypsum);
+			border-inline-start: var(--d2l-page-header-immersive-container-separator);
 		}
 		.title.has-title,
 		.actions-iterator-wrapper.has-title {
-			padding-inline-start: ${CONTAINER_GAP}px;
+			padding-inline-start: var(--d2l-page-header-immersive-container-gap);
 		}
 		.title h1 {
 			display: flex;
