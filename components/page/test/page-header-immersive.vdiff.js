@@ -11,6 +11,9 @@ import {
 	PAGE_PADDING_SM_BREAKPOINT
 } from '../page-breakpoints.js';
 
+const WIDTH_WIDEST = 1000;
+const WIDTH_NARROWEST = 320;
+
 describe('d2l-page-header-immersive', () => {
 
 	describe('actions', () => {
@@ -18,7 +21,7 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'hidden', template: pageHeaderImmersiveFixtures.actionsHidden }
 		].forEach(({ name, template }) => {
 			it(name, async() => {
-				const elem = await fixture(template, { pagePadding: false });
+				const elem = await fixture(template, { pagePadding: false, viewport: { width: WIDTH_WIDEST } });
 				await expect(elem).to.be.golden({ margin: 0 });
 			});
 		});
@@ -36,13 +39,13 @@ describe('d2l-page-header-immersive', () => {
 			{ name: 'back-only', template: pageHeaderImmersiveFixtures.backOnly },
 		].forEach(({ name, template }) => {
 			[
-				1000,
+				WIDTH_WIDEST,
 				IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT,
 				PAGE_PADDING_SM_BREAKPOINT,
 				IMMERSIVE_ACTION_PADDING_MD_BREAKPOINT,
 				IMMERSIVE_LAYOUT_PADDING_MD_BREAKPOINT,
 				IMMERSIVE_ACTION_PADDING_SM_BREAKPOINT,
-				320
+				WIDTH_NARROWEST
 			].forEach(width => {
 				it(`${name}-${width}`, async() => {
 					const elem = await fixture(template, { pagePadding: false, viewport: { width } });
