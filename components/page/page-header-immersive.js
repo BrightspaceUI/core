@@ -6,14 +6,18 @@ import { bodyCompactStyles, heading3Styles, labelStyles } from '../typography/st
 import { createRef, ref } from 'lit/directives/ref.js';
 import { css, html, LitElement } from 'lit';
 import { highlightBorderStyles, highlightLinkStyles } from './page-header-styles.js';
-import { IMMERSIVE_BACK_HIDE_BREAKPOINT, IMMERSIVE_BACK_REDUCE_BREAKPOINT, IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT } from './page-breakpoints.js';
+import {
+	IMMERSIVE_ACTION_GAP_REDUCE_BREAKPOINT,
+	IMMERSIVE_BACK_HIDE_BREAKPOINT,
+	IMMERSIVE_BACK_REDUCE_BREAKPOINT,
+	IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT
+} from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
 import { offscreenStyles } from '../offscreen/offscreen.js';
 import { overflowEllipsisDeclarations } from '../../helpers/overflow.js';
 import { RequesterMixin } from '../../mixins/provider/provider-mixin.js';
 
-const ACTION_GAP = 12;
 const CONTAINER_GAP = 24;
 const MINIMUM_TITLE_WIDTH = 100;
 
@@ -42,6 +46,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			display: none;
 		}
 		.container {
+			--d2l-page-header-immersive-actions-gap: 12px;
 			--d2l-page-header-immersive-container-separator: 1px solid var(--d2l-color-gypsum);
 			--d2l-page-header-immersive-container-gap: ${CONTAINER_GAP}px;
 			align-items: stretch;
@@ -53,6 +58,11 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			.container {
 				--d2l-page-header-immersive-container-separator: none;
 				--d2l-page-header-immersive-container-gap: 0;
+			}
+		}
+		@media (max-width: ${IMMERSIVE_ACTION_GAP_REDUCE_BREAKPOINT}px) {
+			.container {
+				--d2l-page-header-immersive-actions-gap: 6px;
 			}
 		}
 		.title {
@@ -86,7 +96,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		.actions-iterator-wrapper {
 			align-items: center;
 			display: flex;
-			gap: ${ACTION_GAP}px;
+			gap: var(--d2l-page-header-immersive-actions-gap);
 		}
 		.iterator {
 			align-items: center;
