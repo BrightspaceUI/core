@@ -7,9 +7,9 @@ import { createRef, ref } from 'lit/directives/ref.js';
 import { css, html, LitElement } from 'lit';
 import { highlightBorderStyles, highlightLinkStyles } from './page-header-styles.js';
 import {
+	IMMERSIVE_ACTION_GAP_REDUCE_BREAKPOINT,
 	IMMERSIVE_BACK_HIDE_BREAKPOINT,
 	IMMERSIVE_BACK_REDUCE_BREAKPOINT,
-	IMMERSIVE_ACTION_GAP_REDUCE_BREAKPOINT,
 	IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT
 } from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
