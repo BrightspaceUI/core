@@ -11,6 +11,7 @@ import {
 	IMMERSIVE_BACK_HIDE_BREAKPOINT,
 	IMMERSIVE_BACK_REDUCE_BREAKPOINT,
 	IMMERSIVE_LAYOUT_GAP_REDUCE_1_BREAKPOINT,
+	IMMERSIVE_LAYOUT_GAP_REDUCE_2_BREAKPOINT,
 	IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT
 } from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -69,6 +70,11 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		@media (max-width: ${IMMERSIVE_LAYOUT_GAP_REDUCE_1_BREAKPOINT}px) {
 			.container {
 				--d2l-page-header-immersive-container-gap: 18px;
+			}
+		}
+		@media (max-width: ${IMMERSIVE_LAYOUT_GAP_REDUCE_2_BREAKPOINT}px) {
+			.container {
+				--d2l-page-header-immersive-container-gap: 12px;
 			}
 		}
 		.title {
