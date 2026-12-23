@@ -88,6 +88,8 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		this.height = '4em';
 		this.inactive = false;
 
+		this.#baseHeightPending = false;
+
 		this.__transitionAdded = false;
 		this.__maxHeight = this.height;
 		this.__baseHeight = 0;
@@ -168,6 +170,8 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 			this.__transitionAdded = false;
 		}
 	}
+
+	#baseHeightPending;
 
 	__adjustToContent() {
 		if (this.__baseHeight === 0) {
@@ -277,12 +281,12 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 
 	__init_setBaseHeight() {
 		if (changeHeightDynamically) {
-			if (this.__baseHeightPending) return;
-			this.__baseHeightPending = true;
+			if (this.#baseHeightPending) return;
+			this.#baseHeightPending = true;
 			this.__maxHeight = this.height;
 
 			requestAnimationFrame(() => {
-				this.__baseHeightPending = false;
+				this.#baseHeightPending = false;
 				this.__init_measureBaseHeight();
 			});
 		} else {
@@ -290,7 +294,6 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 			this.__maxHeight = this.height;
 
 			requestAnimationFrame(() => {
-				this.__baseHeightPending = false;
 				this.__init_measureBaseHeight();
 			});
 		}
