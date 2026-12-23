@@ -10,6 +10,7 @@ import {
 	IMMERSIVE_ACTION_GAP_REDUCE_BREAKPOINT,
 	IMMERSIVE_BACK_HIDE_BREAKPOINT,
 	IMMERSIVE_BACK_REDUCE_BREAKPOINT,
+	IMMERSIVE_LAYOUT_GAP_REDUCE_1_BREAKPOINT,
 	IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT
 } from './page-breakpoints.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -18,7 +19,6 @@ import { offscreenStyles } from '../offscreen/offscreen.js';
 import { overflowEllipsisDeclarations } from '../../helpers/overflow.js';
 import { RequesterMixin } from '../../mixins/provider/provider-mixin.js';
 
-const CONTAINER_GAP = 24;
 const MINIMUM_TITLE_WIDTH = 100;
 
 class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)) {
@@ -48,21 +48,27 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		.container {
 			--d2l-page-header-immersive-actions-gap: 12px;
 			--d2l-page-header-immersive-container-separator: 1px solid var(--d2l-color-gypsum);
-			--d2l-page-header-immersive-container-gap: ${CONTAINER_GAP}px;
+			--d2l-page-header-immersive-container-separator-gap: var(--d2l-page-header-immersive-container-gap);
+			--d2l-page-header-immersive-container-gap: 24px;
 			align-items: stretch;
 			display: flex;
-			gap: ${CONTAINER_GAP}px;
+			gap: var(--d2l-page-header-immersive-container-gap);
 			height: 3.1rem;
 		}
 		@media (max-width: ${IMMERSIVE_LAYOUT_SEPARATOR_HIDE_BREAKPOINT}px) {
 			.container {
 				--d2l-page-header-immersive-container-separator: none;
-				--d2l-page-header-immersive-container-gap: 0;
+				--d2l-page-header-immersive-container-separator-gap: 0;
 			}
 		}
 		@media (max-width: ${IMMERSIVE_ACTION_GAP_REDUCE_BREAKPOINT}px) {
 			.container {
 				--d2l-page-header-immersive-actions-gap: 6px;
+			}
+		}
+		@media (max-width: ${IMMERSIVE_LAYOUT_GAP_REDUCE_1_BREAKPOINT}px) {
+			.container {
+				--d2l-page-header-immersive-container-gap: 18px;
 			}
 		}
 		.title {
@@ -83,7 +89,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 		}
 		.title.has-title,
 		.actions-iterator-wrapper.has-title {
-			padding-inline-start: var(--d2l-page-header-immersive-container-gap);
+			padding-inline-start: var(--d2l-page-header-immersive-container-separator-gap);
 		}
 		.title h1 {
 			display: flex;
@@ -273,7 +279,7 @@ class PageHeaderImmersive extends RequesterMixin(LocalizeCoreElement(LitElement)
 			if (entry.target === this.#refTitle.value) {
 				if (this.#hasTitle()) {
 					if (this._titleHidden) {
-						const extraSpace = this._hasActions ? (CONTAINER_GAP * 2 + 1) : (CONTAINER_GAP + 1);
+						const extraSpace = this._hasActions ? (24 * 2 + 1) : (24 + 1);
 						this._titleHidden = entry.contentRect.width - extraSpace < MINIMUM_TITLE_WIDTH;
 					} else {
 						this._titleHidden = entry.contentRect.width < MINIMUM_TITLE_WIDTH;
