@@ -84,7 +84,21 @@ describe('more-less', () => {
 	it('with custom height after rendered', async() => {
 		const elem = await fixture(html`<d2l-more-less>${content()}</d2l-more-less>`, { viewport });
 		elem.height = '8em';
-		await nextFrame();
+		await elem.updateComplete;
+		await expect(elem).to.be.golden();
+	});
+
+	it('expanded and updated height', async() => {
+		const elem = await fixture(html`<d2l-more-less expanded>${content()}</d2l-more-less>`, { viewport });
+		elem.height = '8em';
+		await elem.updateComplete;
+		await expect(elem).to.be.golden();
+	});
+
+	it('inactive when height is larger than content', async() => {
+		const elem = await fixture(html`<d2l-more-less>${content()}</d2l-more-less>`, { viewport });
+		elem.height = '30em';
+		await elem.updateComplete;
 		await expect(elem).to.be.golden();
 	});
 
