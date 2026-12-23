@@ -69,16 +69,9 @@
 					</d2l-more-less>
 					<script>
 						(demo => {
-							console.log(demo.querySelector('button#large-height'));
-							demo.querySelector('button#large-height').addEventListener('click', () => {
-								document.querySelector('d2l-more-less#dynamic').height = '30em';
-							});
-							demo.querySelector('button#medium-height').addEventListener('click', () => {
-								document.querySelector('d2l-more-less#dynamic').height = '15em';
-							});
-							demo.querySelector('button#reset-height').addEventListener('click', () => {
-								document.querySelector('d2l-more-less#dynamic').height = '4em';
-							});
+							demo.querySelector('button#large-height').addEventListener('click', () => document.querySelector('d2l-more-less#dynamic').height = '30em');
+							demo.querySelector('button#medium-height').addEventListener('click', () => document.querySelector('d2l-more-less#dynamic').height = '15em');
+							demo.querySelector('button#reset-height').addEventListener('click', () => document.querySelector('d2l-more-less#dynamic').height = '4em');
 						})(document.currentScript.parentNode);
 					</script>
 				</template>
