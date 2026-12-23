@@ -155,7 +155,8 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 	updated(changedProperties) {
 		super.updated(changedProperties);
 		if (changedProperties.has('height') && this.__content !== null) {
-			this.__init_measureBaseHeight();
+			this.__baseHeight = 0;
+			this.__init_setBaseHeight();
 		}
 	}
 
@@ -273,9 +274,12 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 	}
 
 	__init_setBaseHeight() {
+		if (this.__baseHeightPending) return;
+		this.__baseHeightPending = true;
 		this.__maxHeight = this.height;
 
 		requestAnimationFrame(() => {
+			this.__baseHeightPending = false;
 			this.__init_measureBaseHeight();
 		});
 	}
