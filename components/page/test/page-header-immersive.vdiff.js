@@ -14,6 +14,9 @@ import {
 const WIDTH_WIDEST = 1000;
 const WIDTH_NARROWEST = 320;
 
+const WIDTH_WIDEST = 1000;
+const WIDTH_NARROWEST = 320;
+
 describe('d2l-page-header-immersive', () => {
 
 	describe('actions', () => {
