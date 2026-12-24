@@ -3,6 +3,7 @@ import { css, html, LitElement } from 'lit';
 import { isComposedAncestor, isVisible } from '../../helpers/dom.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { getComposedActiveElement } from '../../helpers/focus.js';
+import { getFlag } from '../../helpers/flags.js';
 import { getUniqueId } from '../../helpers/uniqueId.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { LocalizeCoreElement } from '../../helpers/localize-core-element.js';
@@ -10,6 +11,7 @@ import { overflowHiddenDeclarations } from '../../helpers/overflow.js';
 import { styleMap } from 'lit/directives/style-map.js';
 
 const transitionDur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400;
+const changeHeightDynamically = getFlag('more-less-change-height-dynamically', true);
 
 /**
  * A component used to minimize the display of long content, while providing a way to reveal the full content.
@@ -152,6 +154,19 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		`;
 	}
 
+	willUpdate(changedProperties) {
+		if (changeHeightDynamically && changedProperties.has('height')) {
+			if (!this.expanded) this.__maxHeight = this.height;
+			this.__transitionAdded = false;
+			if (this.__content !== null) {
+				this.__baseHeight = 0;
+				this.__init_setBaseHeight();
+			}
+		}
+	}
+
+	#baseHeightPending = false;
+
 	__adjustToContent() {
 		if (this.__baseHeight === 0) {
 			this.__init_setBaseHeight();
@@ -259,11 +274,23 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 	}
 
 	__init_setBaseHeight() {
-		this.__maxHeight = this.height;
+		if (changeHeightDynamically) {
+			if (this.#baseHeightPending) return;
+			this.#baseHeightPending = true;
+			this.__maxHeight = this.height;
 
-		requestAnimationFrame(() => {
-			this.__init_measureBaseHeight();
-		});
+			requestAnimationFrame(() => {
+				this.#baseHeightPending = false;
+				this.__init_measureBaseHeight();
+			});
+		} else {
+			// remove this else code block when cleaning up the more-less-change-height-dynamically
+			this.__maxHeight = this.height;
+
+			requestAnimationFrame(() => {
+				this.__init_measureBaseHeight();
+			});
+		}
 	}
 
 	__reactToChanges() {
