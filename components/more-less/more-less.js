@@ -88,8 +88,6 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		this.height = '4em';
 		this.inactive = false;
 
-		this.#baseHeightPending = false;
-
 		this.__transitionAdded = false;
 		this.__maxHeight = this.height;
 		this.__baseHeight = 0;
@@ -167,7 +165,7 @@ class MoreLess extends LocalizeCoreElement(LitElement) {
 		}
 	}
 
-	#baseHeightPending;
+	#baseHeightPending = false;
 
 	__adjustToContent() {
 		if (this.__baseHeight === 0) {
