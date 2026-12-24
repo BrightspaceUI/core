@@ -90,8 +90,9 @@ describe('more-less', () => {
 
 	it('expanded and updated height', async() => {
 		const elem = await fixture(html`<d2l-more-less expanded>${content()}</d2l-more-less>`, { viewport });
-		elem.height = '9em';
+		elem.height = '2em';
 		await elem.updateComplete;
+		await nextFrame();
 		await expect(elem).to.be.golden();
 	});
 
