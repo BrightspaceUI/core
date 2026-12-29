@@ -226,6 +226,8 @@ class HtmlBlock extends LoadingCompleteMixin(LitElement) {
 	static styles = [htmlBlockContentStyles, css`
 		:host {
 			display: block;
+			margin-inline-start: -3px;
+			padding-inline-start: 3px;
 		}
 		${_generateHtmlBlockRootStyles(':host')}
 		:host([inline]),
