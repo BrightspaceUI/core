@@ -63,7 +63,7 @@
     "eslint-plugin-unicorn": "^65",
     "messageformat-validator": "^3.0.0-beta",
     "mocha": "^12",
-    "rollup": "^4",
+    "rollup": "^5",
     "rollup-plugin-copy": "^3",
     "rollup-plugin-delete": "^3",
     "sinon": "^22",
