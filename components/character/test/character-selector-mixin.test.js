@@ -1,4 +1,4 @@
-import { addRecentlyUsedChangeListener, addRecentlyUsedCharacter, getRecentlyUsedCharacters, notifyRecentlyUsedChangeListeners, removeRecentlyUsedChangeListener } from '../character-selector-mixin.js';
+import { addRecentlyUsedChangeListener, addRecentlyUsedToLocalStorage, getRecentlyUsedFromLocalStorage, notifyRecentlyUsedChangeListeners, removeRecentlyUsedChangeListener } from '../character-selector-mixin.js';
 import { clickElem, expect, fixture, focusElem, html, nextFrame, oneEvent, sendKeysElem } from '@brightspace-ui/testing';
 import { createTestSelector, getActiveFocusable, getCharElemByIndex, getCharGroupElem, setActiveFocusable, storageKey } from './character-fixtures.js';
 
@@ -123,21 +123,21 @@ describe('CharacterSelectorMixin', () => {
 	describe('recently used', () => {
 
 		it('adds a character to an empty list', () => {
-			addRecentlyUsedCharacter(storageKey, '😀');
-			expect(getRecentlyUsedCharacters(storageKey)).to.deep.equal(['😀']);
+			addRecentlyUsedToLocalStorage(storageKey, '😀');
+			expect(getRecentlyUsedFromLocalStorage(storageKey)).to.deep.equal(['😀']);
 		});
 
 		it('moves an existing character to the beginning without duplicates', () => {
 			localStorage.setItem(storageKey, JSON.stringify(['😀', '😃', '😄']));
-			addRecentlyUsedCharacter(storageKey, '😃');
-			expect(getRecentlyUsedCharacters(storageKey)).to.deep.equal(['😃', '😀', '😄']);
+			addRecentlyUsedToLocalStorage(storageKey, '😃');
+			expect(getRecentlyUsedFromLocalStorage(storageKey)).to.deep.equal(['😃', '😀', '😄']);
 		});
 
 		it('limits the stored characters to 27', () => {
 			for (let i = 1; i <= 28; i++) {
-				addRecentlyUsedCharacter(storageKey, `char${i}`);
+				addRecentlyUsedToLocalStorage(storageKey, `char${i}`);
 			}
-			const chars = getRecentlyUsedCharacters(storageKey);
+			const chars = getRecentlyUsedFromLocalStorage(storageKey);
 			expect(chars).to.have.lengthOf(27);
 			expect(chars[0]).to.equal('char28');
 			expect(chars).to.not.include('char1');
@@ -145,8 +145,8 @@ describe('CharacterSelectorMixin', () => {
 
 		it('adds to an empty list when stored data is invalid', () => {
 			localStorage.setItem(storageKey, 'invalid json');
-			addRecentlyUsedCharacter(storageKey, '😀');
-			expect(getRecentlyUsedCharacters(storageKey)).to.deep.equal(['😀']);
+			addRecentlyUsedToLocalStorage(storageKey, '😀');
+			expect(getRecentlyUsedFromLocalStorage(storageKey)).to.deep.equal(['😀']);
 		});
 
 		it('notifies listeners for a matching key', () => {
