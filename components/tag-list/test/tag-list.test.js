@@ -129,6 +129,8 @@ describe('d2l-tag-list-item', () => {
 			const childButtonIcon = child.shadowRoot.querySelector('d2l-button-icon');
 			clickElem(childButtonIcon);
 			const { detail } = await oneEvent(child, 'd2l-tag-list-item-clear');
+			const message = child.localize('components.tag-list.cleared-item', { value: child._plainText });
+			expect(message).to.be.announced();
 			expect(detail.key).to.equal('tag');
 		});
 
@@ -138,6 +140,8 @@ describe('d2l-tag-list-item', () => {
 			const child = elem._items[1];
 			sendKeysElem(child, 'press', 'Backspace');
 			const { detail } = await oneEvent(child, 'd2l-tag-list-item-clear');
+			const message = child.localize('components.tag-list.cleared-item', { value: child._plainText });
+			expect(message).to.be.announced();
 			expect(detail.key).to.equal('another-tag');
 		});
 
@@ -147,6 +151,8 @@ describe('d2l-tag-list-item', () => {
 			const child = elem._items[2];
 			sendKeysElem(child, 'press', 'Delete');
 			const { detail } = await oneEvent(child, 'd2l-tag-list-item-clear');
+			const message = child.localize('components.tag-list.cleared-item', { value: child._plainText });
+			expect(message).to.be.announced();
 			expect(detail.key).to.equal('long-tag');
 		});
 
@@ -157,6 +163,8 @@ describe('d2l-tag-list-item', () => {
 			expect(child.key).to.be.undefined;
 			sendKeysElem(child, 'press', 'Delete');
 			const { detail } = await oneEvent(child, 'd2l-tag-list-item-clear');
+			const message = child.localize('components.tag-list.cleared-item', { value: child._plainText });
+			expect(message).to.be.announced();
 			expect(detail.key).to.be.undefined;
 		});
 	});
