@@ -410,6 +410,7 @@ export const PopoverMixin = superclass => class extends superclass {
 			const content = this.#getContentContainer();
 			// don't let popover content horizontally overflow viewport
 			this._width = null;
+			await this.updateComplete;
 
 			const scrollHeight = document.documentElement.scrollHeight;
 			const openerRect = this._opener.getBoundingClientRect();
