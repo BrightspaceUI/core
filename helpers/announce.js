@@ -1,12 +1,9 @@
 let timeoutId = null;
 let container = null;
-if (!globalThis.d2lAnnouncedMessages) {
-	globalThis.d2lAnnouncedMessages = new Set();
-}
 
 export function announce(message) {
 	if (!message) return;
-	globalThis.d2lAnnouncedMessages.add(message);
+	globalThis.d2lAnnouncedMessages?.add(message);
 
 	/* Reuse the existing aria-live container if possible, since multiple live regions
 	announcing at the same time will cause one or more messages to be ignored, regardless
