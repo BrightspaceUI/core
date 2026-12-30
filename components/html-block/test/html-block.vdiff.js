@@ -143,7 +143,7 @@ describe('d2l-html-block', () => {
 	});
 
 	[false, true].forEach((rtl) => {
-		it(` ${rtl ? 'ltr' : 'rtl'} mode focus content anchor element`, async() => {
+		it(`focus content anchor element in ${rtl ? 'right-to-left' : 'left-to-right' } mode`, async() => {
 			const elem = await fixture(html`<d2l-html-block html="${content}" compact></d2l-html-block>`, { viewport, rtl });
 			await elem.loadingComplete;
 			const anchor = elem.shadowRoot.querySelector('.d2l-html-block-rendered a');
