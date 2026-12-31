@@ -410,6 +410,7 @@ export const PopoverMixin = superclass => class extends superclass {
 			const content = this.#getContentContainer();
 			// don't let popover content horizontally overflow viewport
 			this._width = null;
+			await this.updateComplete;
 
 			const scrollHeight = document.documentElement.scrollHeight;
 			const openerRect = this._opener.getBoundingClientRect();
@@ -446,6 +447,7 @@ export const PopoverMixin = superclass => class extends superclass {
 				if (this._contentHeight) {
 					this._contentHeight = this._contentHeight + 1;
 					await this.updateComplete;
+					await new Promise(resolve => requestAnimationFrame(resolve)); // need some extra time for layout to stabilize and remove any h-scrolling that should not be present
 				}
 
 				// calculate height available to the popover contents for overflow because that is the only area capable of scrolling
